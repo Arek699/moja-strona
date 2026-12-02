@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="description" content="Bezpłatny katalog łazienkowy Akademii. Sprawdź modele, dobierz wyposażenie i porównaj je z wyceną.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdź przed zakupem | Łazienka Na Lata™</title>
+<meta name="theme-color" content="#0A1A2F">
+<style>
+:root{--paper:#FBFAF7;--ink:#12161C;--navy:#0A1A2F;--mid:#475261;--gold:#E4CE97;--soft-gold:#F5EFDF;--line:#D9D6CF}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main{max-width:1080px;padding:24px;margin:auto}header{background:var(--navy);color:white;padding:clamp(24px,6vw,65px);border-radius:24px}h1{font-size:clamp(2rem,7vw,4rem);line-height:1.04;margin:.25em 0}h2{line-height:1.15}form,.links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}label{flex:1;min-width:220px}input,select{display:block;width:100%;padding:12px;font:inherit;border:1px solid #989FA7;border-radius:8px;background:white;color:var(--ink)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}article{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}li+li{margin-top:8px}a{color:var(--navy);text-underline-offset:3px}.links a{background:var(--soft-gold);padding:9px 13px;border-radius:8px}footer{margin-top:24px}
+.group{margin:28px 0}.number{font-size:.77em;color:var(--mid)}h3{line-height:1.25}h4{margin-bottom:0}[id]{scroll-margin-top:16px}
+.shopping{padding:16px;background:var(--soft-gold);border-radius:12px}.shopping h4{margin-top:0}summary{cursor:pointer;font-weight:650}textarea,button{font:inherit;border:1px solid #989FA7;border-radius:8px;padding:8px}textarea{display:block;width:100%;margin:8px 0;resize:vertical}button{background:var(--navy);color:white;cursor:pointer}#copy-status:empty{display:none}
+.guide{margin:24px 0;padding:24px;border:1px solid var(--line);border-radius:18px;background:white}.guide-link{display:inline-block;background:var(--soft-gold);padding:9px 13px;border-radius:8px}.guide label,.tick{display:block;margin:12px 0 4px;min-width:0}.tick input{display:inline;width:auto;margin-right:5px}.shopping+.shopping{margin-top:12px}[hidden]{display:none!important}
+.product-photo{margin:0 0 16px}.product-photo img{display:block;width:100%;height:220px;object-fit:contain;background:#fff}.product-photo figcaption{font-size:.82rem;color:var(--mid)}
+
+header .guide-link{background:var(--gold);color:var(--navy);margin:4px 4px 0 0}.shopping{border-left:3px solid #C9A961}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #987536;outline-offset:3px}input[type=checkbox]{accent-color:var(--navy)}
+</style>
+<main>
+<header><div><a style="color:inherit" href="https://www.xn--azienkanalata-vhc.com/">Łazienka Na Lata™</a></div><h1>Sprawdź przed zakupem</h1><p>Bezpłatny katalog dla osób remontujących łazienkę. Znajdź model z wyceny i zobacz, co zmierzyć oraz o co zapytać ekipę.</p><a class="guide-link" href="#pomoz-wybrac">Pomóż mi wybrać</a> <a class="guide-link" href="#jak-powstaje">Jak powstaje łazienka</a></header>
+<section id="pomoz-wybrac" aria-labelledby="guide-title" class="guide">
+<h2 id="guide-title">Pomóż mi wybrać</h2>
+<p>Wybierz, co kupujesz. Przy każdej odpowiedzi „Nie wiem” przygotujemy pytanie do ekipy lub sprzedawcy.</p>
+<label for="guide-category">Co kupujesz?</label>
+<select id="guide-category"><option value="">Wybierz produkt</option><option value="umywalka">Umywalkę i szafkę</option><option value="miski">Miskę WC</option><option value="odplyw">Odpływ liniowy</option></select>
+<div id="guide-questions"></div>
+<div id="guide-result" hidden>
+<p id="guide-progress" role="status"></p>
+<div id="guide-copy" hidden>
+<label for="guide-message">Gotowa wiadomość</label>
+<textarea id="guide-message" rows="6" readonly></textarea>
+<button type="button" data-copy="guide-message" data-status="guide-copy-status">Skopiuj wiadomość</button>
+<p id="guide-copy-status" role="status"></p>
+</div>
+<p><a id="guide-catalog" href="#dzial-umywalka">Zobacz produkty w katalogu</a></p>
+</div>
+</section>
+<form role="search">
+<label>Wyszukaj produkt<input id="search" type="search" placeholder="Np. umywalka, Duofix lub 111.320.00.6"></label>
+<label>Kategoria<select id="category"><option value="">Wszystkie produkty</option><option value="umywalka">01 · Umywalki</option><option value="szafki">02 · Szafki i lustra</option><option value="miski">03 · Miski WC i deski</option><option value="wc">04 · Stelaże i przyciski WC</option><option value="odplyw">05 · Odpływy prysznicowe i zestawy montażowe</option></select></label>
+<label>Marka<select id="brand"><option value="">Wszystkie marki</option><option value="geberit">Geberit</option></select></label>
+</form>
+<nav aria-label="Spis kategorii"><h2>Spis kategorii</h2><div class="links"><a href="#dzial-umywalka" data-section="umywalka">01 · Umywalki (2)</a><a href="#dzial-szafki" data-section="szafki">02 · Szafki i lustra (2)</a><a href="#dzial-miski" data-section="miski">03 · Miski WC i deski (2)</a><a href="#dzial-wc" data-section="wc">04 · Stelaże i przyciski WC (2)</a><a href="#dzial-odplyw" data-section="odplyw">05 · Odpływy prysznicowe i zestawy montażowe (3)</a></div></nav>
+<p id="status" role="status"></p>
+<section class="group" id="dzial-umywalka"><h2>01 · Umywalki</h2><div class="cards"><article data-category="umywalka"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/70/45/DAS_387045_20210128_142120.jpg" alt="Geberit Selnova Square 55 cm"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Umywalki · Geberit</div>
+<h3><span class="number">01.01</span> Selnova Square 55 cm</h3>
+<p><strong>500.290.01.7</strong> · Biała ceramika, centralny otwór na baterię, widoczny przelew.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Zmierz dostępną szerokość po wykończeniu ścian. Jeśli obok są drzwi, sprawdź, czy skrzydło swobodnie się otworzy.</li><li>Jeżeli chcesz szafkę pod spodem, pokaż ekipie oba modele. Ustal sposób mocowania i sprawdź, czy syfon zmieści się nad szufladą lub za nią.</li><li>Sprawdź zawartość zamówienia. Geberit podaje jako zakres dostawy samą umywalkę. Ustal osobno baterię, odpływ i syfon.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_335163">Zdjęcia i dokumenty Geberit</a><a href="https://cdn.data.geberit.com/overviews/PL-pl/DAS_1539945.pdf#page=1">Porównaj warianty (PDF)</a></div>
+<p>W katalogu producenta odszukaj numer 500.290.01.7 w sekcji „Artykuły”.</p>
+<details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź szerokość i głębokość wybranego wariantu. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_335163">Wymiary i dokumentacja producenta</a><p><a href="https://cdn.data.geberit.com/overviews/PL-pl/DAS_1539945.pdf#page=1">Otwórz zestawienie wariantów Geberit (PDF)</a></p></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Potwierdziłem model 500.290.01.7 i miejsce na umywalkę.</label><label class="tick"><input type="checkbox"> Mam ustalone mocowanie, baterię, odpływ i syfon.</label></details></article><article id="selnova-60" data-category="umywalka"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/14/12/DAS_2611412_20261014_144948.jpg" alt="Geberit Selnova Square, umywalka meblowa 500.994.00.1"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Umywalki · Geberit</div>
+<h3><span class="number">01.02</span> Selnova Square meblowa 60 × 48 cm</h3>
+<p><strong>500.994.00.1</strong> · Biała, z centralnym otworem na baterię i widocznym przelewem. Geberit podaje szerokość szafki 58,8 cm.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Sprawdź numer szafki i zestawienie producenta. Sama szerokość szafki nie wystarczy do potwierdzenia, że umywalka do niej pasuje.</li><li>Zmierz, ile przejścia zostanie przed umywalką i ile miejsca potrzebują otwarte drzwiczki lub szuflada.</li><li>Poproś ekipę, żeby porównała miejsce wyjścia odpływu ze środkiem szafki i pokazała, którędy przebiegnie syfon.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1469716">Karta umywalki Geberit</a><a href="https://catalog.geberit.pl/pl-PL/spare-part/SPT_1772238">Wymiary i zestawy</a></div>
+<details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Na wycenie jest dokładny numer umywalki i szafki.</label><label class="tick"><input type="checkbox"> Ustaliliśmy, czy cena obejmuje baterię, odpływ i syfon.</label><label class="tick"><input type="checkbox"> Ekipa potwierdziła, że syfon zmieści się przy szufladzie.</label></details><div class="shopping"><h4>Co jeszcze muszę dokupić?</h4><p>Geberit wymienia tę umywalkę i szafkę 501.221.00.1 w zestawieniu części zestawu 501.253.00.1. Szafkę producent opisuje jako część do tego zestawu. Przed zakupem osobnych części potwierdź dostępność u sprzedawcy.</p><a href="#selnova-szafka" data-show-product>Zobacz szafkę podumywalkową</a></div><details class="shopping"><summary>Lista do sklepu</summary><label for="basin-list">Pozycje do sprawdzenia na wycenie</label><textarea id="basin-list" rows="5" readonly>Zestaw Geberit Selnova Square lava — 501.253.00.1
+Elementy zestawu: umywalka 500.994.00.1, szafka 501.221.00.1.
+Potwierdź w ofercie baterię, odpływ i syfon.</textarea><button type="button" data-copy="basin-list" data-status="basin-status">Skopiuj listę do sklepu</button><p id="basin-status" role="status"></p></details><details class="shopping"><summary>Pokaż na rysunku</summary><p>Porównaj szerokość szafki i położenie odpływu. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1469716">Wymiary i dokumentacja producenta</a><p><a href="https://catalog.geberit.pl/pl-PL/spare-part/SPT_1772238">Otwórz wymiary i części zestawu</a></p></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p></article></div></section>
+<section class="group" id="dzial-szafki"><h2>02 · Szafki i lustra</h2><div class="cards"><article id="szafka-lustro" data-category="szafki"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/00/44/DAS_1780044_20200429_115721.jpg" alt="Geberit Selnova Square — szafka z lustrem"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Geberit</div>
+<h3><span class="number">02.01</span> Selnova Square — szafka z lustrem</h3>
+<p><strong>501.264.00.1</strong> · Szerokość 58,8 cm, biały lakier na wysoki połysk, dwoje drzwi i dwie szklane półki.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Zmierz miejsce nad umywalką i sprawdź, czy skrzydła otworzą się swobodnie przy bocznej ścianie.</li><li>Ustal z ekipą wysokość dolnej krawędzi i sposób mocowania do Twojej ściany.</li><li>Jeśli chcesz oświetlenie nad lustrem, uwzględnij je przed wykończeniem ściany.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1470739">Dokumenty i zdjęcia Geberit</a></div>
+<details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź szerokość korpusu oraz miejsce potrzebne do otwarcia skrzydeł. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1470739">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Potwierdziłem numer 501.264.00.1 i wykończenie.</label><label class="tick"><input type="checkbox"> Sprawdziłem miejsce na otwarcie drzwi i ustaliłem mocowanie.</label></details></article><article id="selnova-szafka" data-category="szafki"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/82/60/DAS_1508260_20190722_074022.jpg" alt="Zestaw Geberit 501.253.00.1 z umywalką i szafką"><figcaption>Zdjęcie Geberit przedstawia zestaw 501.253.00.1 z umywalką i szafką.</figcaption></figure><div>Geberit</div><h3><span class="number">02.02</span> Selnova Square — szafka podumywalkowa lava</h3><p><strong>501.221.00.1</strong> · Jednodrzwiowa szafka o szerokości 58,8 cm. Producent wskazuje ją jako część zestawu 501.253.00.1. Sprawdź dostęp do syfonu oraz miejsce na otwarcie drzwi.</p><div class="links"><a href="https://catalog.geberit.pl/pl-PL/spare-part/SPT_1772238">Dokumentacja producenta</a><a href="#selnova-60" data-show-product>Zobacz umywalkę z zestawu</a><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1470729">Karta pełnego zestawu</a></div><details class="shopping"><summary>Pokaż na rysunku</summary><p>Porównaj szczegóły mocowania i miejsce na syfon. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/spare-part/SPT_1772238">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Mam zapisany numer pełnego zestawu lub potwierdzoną dostępność części.</label><label class="tick"><input type="checkbox"> Sprawdziłem miejsce na drzwi, przyłącza i syfon.</label></details></article></div></section>
+<section class="group" id="dzial-miski"><h2>03 · Miski WC i deski</h2><div class="cards"><article id="selnova-rimfree" data-category="miski"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/72/99/DAS_387299_20170925_152047.jpg" alt="Geberit Selnova Rimfree — miska wisząca"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Geberit</div>
+<h3><span class="number">03.01</span> Selnova Rimfree — miska wisząca</h3>
+<p><strong>500.265.01.1</strong> · Biała ceramika bez rantu, szerokość 35,5 cm, rozstaw mocowań 18 cm. Deskę zamawia się oddzielnie.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Sprawdź głębokość miski na karcie produktu i zmierz wolne miejsce od frontu gotowej zabudowy.</li><li>Poproś ekipę o potwierdzenie zgodności ze stelażem i przyłączami przed zakupem.</li><li>Wybierz deskę z listy „Można łączyć z” i wpisz jej numer do zamówienia.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_335220">Dokumenty i zdjęcia Geberit</a></div>
+<div class="shopping">
+<h4>Co jeszcze muszę dokupić?</h4>
+<p>Deskę zamawia się osobno. Geberit wymienia deskę <strong>500.331.01.1</strong> jako pasującą do tej miski.</p>
+<p><a href="#selnova-deska" data-show-product>Przejdź do karty deski</a></p>
+<details>
+<summary>Lista do sklepu</summary>
+<label for="wc-list">Pozycje do sprawdzenia na wycenie</label>
+<textarea id="wc-list" rows="4" readonly>Geberit Selnova Rimfree — miska wisząca, 500.265.01.1
+Geberit Selnova — deska mocowana od dołu, 500.331.01.1 (zamawiana osobno)</textarea>
+<button type="button" data-copy="wc-list" data-status="copy-status">Skopiuj listę do sklepu</button>
+<p id="copy-status" role="status"></p>
+</details>
+</div>
+<details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Na wycenie jest dokładny numer miski.</label><label class="tick"><input type="checkbox"> Mam numer pasującej deski i wiem, czy jest w cenie.</label><label class="tick"><input type="checkbox"> Ekipa potwierdziła zgodność miski ze stelażem.</label></details><details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź wysunięcie miski od gotowej ściany. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_335220">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p></article>
+<article id="selnova-deska" data-category="miski"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/90/13/DAS_1559013_20191001_110754.jpg" alt="Geberit Selnova — deska mocowana od dołu"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Deski WC · Geberit</div>
+<h3><span class="number">03.02</span> Selnova — deska mocowana od dołu</h3>
+<p><strong>500.331.01.1</strong> · Biała, błyszcząca, z duroplastu. Ten wariant nie ma funkcji wolnego opadania.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Sprawdź numer miski. Geberit wskazuje zgodność tej deski z miską Selnova Rimfree 500.265.01.1.</li><li>Jeśli miska już wisi, sprawdź z ekipą, czy od spodu jest dostęp do mocowań.</li><li>Jeżeli chcesz wolne opadanie, porównaj pozostałe deski z listy „Można łączyć z” na karcie miski.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1554748">Karta i zgodność według Geberit</a><a href="#selnova-rimfree" data-show-product>Wróć do miski WC</a></div>
+<details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź rozstaw mocowań deski i dostęp od dołu. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_1554748">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-07">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Potwierdziłem numer miski i deski.</label><label class="tick"><input type="checkbox"> Mam dostęp do mocowań od dołu i wiem, że ten wariant nie ma wolnego opadania.</label></details></article></div></section>
+<section class="group" id="dzial-wc"><h2>04 · Stelaże i przyciski WC</h2><div class="cards"><article id="duofix" data-category="wc"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/25/69/DAS_3952569_20240306_110234.jpg" alt="Stelaż Geberit Duofix Sigma 111.320.00.6"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>WC i stelaże · Geberit</div>
+<h3><span class="number">04.01</span> Duofix Sigma 112 cm</h3>
+<p><strong>111.320.00.6</strong> · Stelaż WC o szerokości 50 cm, ze spłuczką Sigma 12 cm. Zastępuje 111.320.00.5.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Poproś ekipę, żeby wyznaczyła front gotowej zabudowy z płytkami. Sprawdź, ile miejsca zostanie przed miską.</li><li>Zapisz numer wybranego przycisku i sprawdź z ekipą jego zgodność ze spłuczką.</li><li>Ustal wysokość miski od gotowej posadzki. Poproś o zaznaczenie tego poziomu, jeśli podłoga jest jeszcze surowa.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_3931873">Karta, instrukcja i filmy Geberit</a><a href="#sigma01" data-show-product>Pasujący przycisk w katalogu</a></div>
+<p>Zapytaj ekipę, który wariant montażu odpowiada zabudowie w Twojej łazience. <a href="https://catalog.geberit.pl/pl-PL/product/PRO_3931873?video=mam-31-87-80-9-cs-3187809-16">Film producenta: zabudowa o częściowej wysokości</a>.</p>
+<details class="shopping"><summary>Lista do sklepu</summary><label for="frame-list">Pozycje do sprawdzenia na wycenie</label><textarea id="frame-list" rows="5" readonly>Stelaż Geberit Duofix Sigma — 111.320.00.6
+Biały przycisk Geberit Sigma01 — 115.770.11.5
+Potwierdź zawartość oferty i dobór miski.</textarea><button type="button" data-copy="frame-list" data-status="frame-status">Skopiuj listę do sklepu</button><p id="frame-status" role="status"></p></details><details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź wymiary stelaża oraz sposób mocowania do zabudowy. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_3931873">Wymiary i dokumentacja producenta</a><p><a href="https://assets.cermag24.pl/files/shop/armatura/2644100570/karta%20techniczna%20111.320.00.6.pdf#page=2">Otwórz kartę Geberit (PDF, kopia u dystrybutora)</a></p></details><p><a href="#etap-04">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Potwierdziłem numer stelaża oraz zgodność przycisku i miski.</label><label class="tick"><input type="checkbox"> Ekipa zaznaczyła poziom gotowej posadzki i front zabudowy.</label></details></article><article id="sigma01" data-category="wc"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/34/20/DAS_4083420_20240502_083225.jpg" alt="Geberit Sigma01, biały błyszczący"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Przyciski WC · Geberit</div>
+<h3><span class="number">04.02</span> Sigma01, biały błyszczący</h3>
+<p><strong>115.770.11.5</strong> · Przycisk do podtynkowych spłuczek Sigma. Umożliwia wybór małego lub dużego spłukania.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Poproś o zdjęcie etykiety spłuczki i sprawdź jej serię. Jeśli na wycenie widnieje Delta lub Omega, dobierz przycisk według katalogu tej serii.</li><li>Porównaj numer artykułu i wykończenie na wycenie oraz na opakowaniu. Sigma01 jest dostępny w kilku kolorach.</li><li>Jeśli nad przyciskiem będzie szafka lub półka, poproś ekipę o pokazanie, czy po montażu będzie można zdjąć przycisk i dostać się do spłuczki.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_100555">Karta przycisku Geberit</a><a href="#duofix" data-show-product>Pasujący stelaż w katalogu</a></div>
+<details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź wymiary płytki przycisku i położenie otworu serwisowego. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_100555">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-04">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Potwierdziłem serię spłuczki i numer przycisku.</label><label class="tick"><input type="checkbox"> Mam miejsce na zdjęcie przycisku do serwisu.</label></details></article></div></section>
+<section class="group" id="dzial-odplyw"><h2>05 · Odpływy prysznicowe i zestawy montażowe</h2><div class="cards"><article id="cleanline20" data-category="odplyw"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/41/77/DAS_1824177_20200626_081044.jpg" alt="Geberit CleanLine20, 30–90 cm"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Odpływy prysznicowe · Geberit</div>
+<h3><span class="number">05.01</span> CleanLine20, 30–90 cm</h3>
+<p><strong>154.450.KS.1</strong> · Rynna liniowa ze szczotkowaną powierzchnią ze stali nierdzewnej. Geberit wymienia zestawy montażowe jako zamawiane oddzielnie.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Poproś ekipę o pomiar miejsca pod odpływem i dobór konkretnego zestawu montażowego. Wpisz jego numer osobno do zamówienia.</li><li>Ustal na rysunku, gdzie odpływ wypadnie względem szyby i płytek, zanim zamówisz materiał.</li><li>Poproś ekipę, żeby przed płytkami pokazała i sfotografowała połączenie odpływu z hydroizolacją.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170946">Instrukcja i zestawy montażowe Geberit</a><a href="#cleanline-zestaw" data-show-product>Zobacz zestaw 65–90 mm</a></div>
+<details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Na wycenie jest numer rynny.</label><label class="tick"><input type="checkbox"> Mam numer zestawu montażowego dobranego do pomiaru przez ekipę.</label><label class="tick"><input type="checkbox"> Wiem, czy cena obejmuje rynnę i zestaw.</label></details><div class="shopping"><h4>Co jeszcze muszę dokupić?</h4><p>Dobór zestawu zależy od pomiaru u Ciebie. Przy wartości granicznej 90 mm poproś ekipę o wskazanie wariantu według instrukcji. Poniżej są dwa warianty do jastrychu.</p><div class="links"><a href="#cleanline-zestaw" data-show-product>65–90 mm</a><a href="#cleanline-90" data-show-product>90–220 mm</a></div></div><details class="shopping"><summary>Lista do sklepu</summary><label for="drain-list">Pozycje do sprawdzenia na wycenie</label><textarea id="drain-list" rows="5" readonly>Rynna Geberit CleanLine20 — 154.450.KS.1
+Zestaw montażowy zamawiany osobno. Numer potwierdza ekipa po pomiarze.
+Warianty do sprawdzenia: 154.152.00.1 (65–90 mm) lub 154.150.00.1 (90–220 mm).</textarea><button type="button" data-copy="drain-list" data-status="drain-status">Skopiuj listę do sklepu</button><p id="drain-status" role="status"></p></details><details class="shopping"><summary>Pokaż na rysunku</summary><p>Sprawdź długość rynny i wymagania zestawu montażowego. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170946">Wymiary i dokumentacja producenta</a><p><a href="https://www.heima24.de/shop/images/products/media/db-GE154461KS1.pdf#page=1">Otwórz zestawienie CleanLine20 (PDF, kopia u dystrybutora)</a></p></details><p><a href="#etap-05">Co sprawdzić na etapie remontu</a></p></article><article id="cleanline-zestaw" data-category="odplyw"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/95/23/DAS_179523_20170925_165555.jpg" alt="Geberit CleanLine — zestaw montażowy 65–90 mm"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure>
+<div>Geberit</div>
+<h3><span class="number">05.02</span> CleanLine — zestaw montażowy 65–90 mm</h3>
+<p><strong>154.152.00.1</strong> · Wariant do wysokości jastrychu przy wpuście od 65 do 90 mm. Geberit wymienia go wśród zestawów do CleanLine20.</p>
+<h4>Zanim kupisz</h4>
+<ul><li>Poproś ekipę, żeby wyjaśniła na rysunku producenta, od którego miejsca bierze pomiar wysokości.</li><li>Zapisz w zamówieniu zarówno numer zestawu montażowego, jak i numer widocznej rynny.</li><li>Jeżeli pomiar wypada poza tym zakresem, dobierz zestaw z ekipą przed zamówieniem.</li></ul>
+<div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170944">Dokumenty i zdjęcia Geberit</a><a href="#cleanline20" data-show-product>Zobacz rynnę CleanLine20</a></div>
+<details class="shopping"><summary>Pokaż na rysunku</summary><p>Odszukaj sposób odczytu wysokości jastrychu przy wpuście. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170944">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-05">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Ekipa potwierdziła wysokość przy wpuście i numer zestawu.</label><label class="tick"><input type="checkbox"> Wycena wymienia osobno zestaw i rynnę.</label></details></article><article id="cleanline-90" data-category="odplyw"><figure class="product-photo"><img loading="lazy" decoding="async" src="https://images.data.geberit.com/image/upload/f_auto,t_ProductMedium/95/22/DAS_179522_20170925_165551.jpg" alt="Geberit CleanLine — zestaw montażowy 90–220 mm"><figcaption>Zdjęcie katalogowe Geberit</figcaption></figure><div>Geberit</div><h3><span class="number">05.03</span> CleanLine — zestaw montażowy 90–220 mm</h3><p><strong>154.150.00.1</strong> · Wariant opisany przez producenta dla wysokości jastrychu przy wpuście 90–220 mm. Poproś ekipę o odczyt wymiaru z rysunku i potwierdzenie doboru przed zamówieniem.</p><div class="links"><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170941">Dokumentacja producenta</a><a href="#cleanline20" data-show-product>Wróć do rynny CleanLine20</a></div><details class="shopping"><summary>Pokaż na rysunku</summary><p>Odszukaj sposób odczytu wysokości jastrychu przy wpuście. Otwórz dokumentację i wybierz dokładny numer artykułu.</p><a href="https://catalog.geberit.pl/pl-PL/product/PRO_170941">Wymiary i dokumentacja producenta</a></details><p><a href="#etap-05">Co sprawdzić na etapie remontu</a></p><details class="shopping"><summary>Porównaj z wyceną</summary><label class="tick"><input type="checkbox"> Ekipa potwierdziła wysokość przy wpuście i numer zestawu.</label><label class="tick"><input type="checkbox"> Wycena wymienia osobno zestaw i rynnę.</label></details></article></div></section>
+<section id="jak-powstaje" class="guide"><h2>Jak powstaje łazienka</h2><div class="links"> <a href="#etap-01">Dopiero planuję</a> <a href="#etap-03">Ekipa już pracuje</a> <a href="#etap-08">Widzę usterkę</a></div><p>Poproś o zdjęcie opakowania i pełną nazwę użytego produktu. W karcie konkretnego wariantu znajdź przeznaczenie, wymagania wobec podłoża, sposób wykonania i warunki przejścia do następnej pracy. Zachowaj dokument razem ze zdjęciami i ustaleniami.</p><details id="etap-01" class="shopping"><summary>01 · Surowe ściany i posadzka</summary><p>Piony, płaszczyzny, kąty potrzebne przy szybie i meblach, otwór drzwiowy oraz poziom gotowej podłogi.</p><p><strong>Co sprawdzić</strong> Poproś o zapis miejsc wymagających wyrównania, zanim otrzymasz wycenę.</p><h3>O co poprosić podczas oględzin</h3><ul><li>Pokaż mi, gdzie ściany wymagają wyrównania. Zaznacz miejsca, od których zależy montaż szyby, szafki i drzwi.</li><li>Zaznacz na ścianie poziom gotowej podłogi i powiedz, jak wpłynie na próg oraz otwór drzwiowy.</li><li>Rozpisz w wycenie, które podłoża przygotowujesz, czym je wyrównujesz i jakie prace zależą od dalszych oględzin.</li></ul></details><details id="etap-02" class="shopping"><summary>02 · Podłoga i podłoże</summary><p>Grunt, naprawy, masy wyrównujące i samopoziomujące, XPS i płyty budowlane.</p><p><strong>Co sprawdzić</strong> Ustal rodzaj istniejącego podłoża oraz co znajdzie się pod płytkami. W karcie sprawdź dopuszczalne podłoża, warstwę i czas dalszych prac.</p><a href="https://www.atlas.com.pl/produkt/atlas-sam-100/">Przykład dokumentacji masy ATLAS SAM 100</a><p><a href="https://www.swisspor.com/pl-pl/xps-300-ge">Swisspor XPS 300 GE — karta płyty</a></p><h3>Sprawdź na miejscu</h3><ul><li>Ustal, która warstwa wymaga wyrównania i jaki produkt ekipa będzie wylewać. Zachowaj zdjęcie etykiety.</li><li>Przed układaniem następnej warstwy poproś ekipę o potwierdzenie, że podłoże spełnia warunki z karty.</li></ul></details><details id="etap-03" class="shopping"><summary>03 · Instalacje przed zakryciem</summary><p>Woda, kanalizacja, wentylacja, elektryka i ogrzewanie podłogowe.</p><p><strong>Co sprawdzić</strong> Poproś ekipę o naniesienie przyłączy na szkic i zapis wykonanych prób. Zachowaj zdjęcia tras i nazwę systemu.</p><p><a href="https://mediahub.wavin.com/m/60fc954406eca62c/original/System-Wavin-Tigris_Poradnik-Techniczny.pdf#page=52">Wavin Tigris — poradnik techniczny i rozdział montażu</a></p><h3>Sprawdź na miejscu</h3><ul><li>Poproś o zdjęcie przyłączy z miarką i opisem, do czego prowadzą.</li><li>Zapisz, jaką próbę wykonano i gdzie jest jej wynik.</li></ul></details><details id="etap-04" class="shopping"><summary>04 · Ściany, zabudowa i sufit</summary><p>Tynk, płyty g-k, płyty budowlane, stelaż WC, wnęki i sufit podwieszany.</p><p><strong>Co sprawdzić</strong> Ustal mocowania wyposażenia i dostęp serwisowy. Sprawdź instrukcję całego systemu zabudowy.</p><a href="#duofix" data-show-product>Karta stelaża i instrukcje Geberit</a><p><a href="https://knauf.com/api/download-center/v1/assets/44a31334-1c72-49f2-9eb7-7f4677c30eef?country=pl&amp;download=true#page=3">Knauf HA13 — karta płyty impregnowanej</a></p><h3>Sprawdź na miejscu</h3><ul><li>Zanim zabudowa zniknie, poproś ekipę o zdjęcia wzmocnień pod szafkę i szybę.</li><li>Pokaż na rysunku miejsce dostępu do zaworów i spłuczki.</li></ul></details><details id="etap-05" class="shopping"><summary>05 · Prysznic, spadki i hydroizolacja</summary><p>Odpływ, spadki, narożniki, przejścia rur i połączenie odpływu z uszczelnieniem.</p><p><strong>Co sprawdzić</strong> Zapisz użyty system i sfotografuj detale przed płytkami. W karcie sprawdź wymagane elementy i czas przed układaniem.</p><a href="https://arek699.github.io/moja-strona/hydro/">HYDRO — 10 zdjęć przed płytkami</a> · <a href="https://www.ceresit.pl/produkty/kleje-i-fugi/jednoskladnikowa-hydroizolacja-podplytkowa/produkt.html/ceresit-cl-51/SAP_0201SKC013R0.html">Przykład dokumentacji hydroizolacji Ceresit CL 51</a><h3>Sprawdź na miejscu</h3><ul><li>Zrób zdjęcie całej strefy prysznica i zbliżenia narożników, przejść rur i odpływu.</li><li>Zapisz nazwę hydroizolacji i poproś o wskazanie instrukcji połączenia z odpływem.</li></ul></details><details id="etap-06" class="shopping"><summary>06 · Płytki i wykończenie fug</summary><p>Płytki ścienne i podłogowe, duże formaty, mozaika, jodełka, klej, fuga, dylatacje i uszczelnienia.</p><p><strong>Co sprawdzić</strong> Poproś o pokazanie rozrysowanego układu i ustal, jak ekipa sprawdzi rozprowadzenie kleju. W dokumentacji sprawdź przeznaczenie produktu.</p><a href="https://www.atlas.com.pl/produkt/atlas-geoflex/">Przykład dokumentacji kleju ATLAS GEOFLEX</a><h3>Sprawdź na miejscu</h3><ul><li>Przed klejeniem poproś o rozrysowanie układu przy progu, odpływie i widocznych narożnikach.</li><li>Ustal, jak ekipa pokaże rozprowadzenie kleju oraz gdzie przewiduje fugi i elastyczne uszczelnienia.</li></ul></details><details id="etap-07" class="shopping"><summary>07 · Malowanie i montaż wyposażenia</summary><p>Gładź, grunt, farba, drzwi, szyba, meble, ceramika, armatura i oświetlenie.</p><p><strong>Co sprawdzić</strong> Sprawdź możliwość otwarcia drzwi i szuflad oraz dostęp do serwisu i czyszczenia. Zachowaj instrukcje zamontowanych modeli.</p><a href="https://tikkurila.pl/farby-dekoracyjne/produkty/tikkurila-luja-7">Przykład karty farby Tikkurila Luja 7</a><p><a href="https://esklep-porta.pl/data/kolekcje_zalaczniki/1053/Porta_system_-_oscieznica_regulowana_instrukcja_obslugi.pdf#page=6">PORTA SYSTEM — instrukcja montażu ościeżnicy</a></p><h3>Sprawdź na miejscu</h3><ul><li>Sprawdź otwieranie drzwi, szyby i szuflad bez kolizji z wyposażeniem.</li><li>Zachowaj numery modeli, instrukcje i informacje o dostępie do serwisu.</li></ul></details><details id="etap-08" class="shopping"><summary>08 · Odbiór i usterki</summary><p>Dokumenty, zdjęcia, próby, pęknięcia i przecieki.</p><p><strong>Co sprawdzić</strong> Zapisz miejsce i datę zauważenia usterki. Zbierz zdjęcia, umowę i dokumentację zastosowanych materiałów, żeby wykonawca mógł ocenić przyczynę.</p><h3>Sprawdź na miejscu</h3><ul><li>Zrób zdjęcie całej strefy i zbliżenie z miarką. Zapisz datę oraz warunki, w których widać usterkę.</li><li>Do rozmowy z ekipą dołącz zakres z umowy, zdjęcia sprzed zakrycia oraz instrukcję faktycznie użytego produktu.</li></ul></details></section>
+<footer>Dane produktów sprawdzono 2 grudnia 2026 r.</footer>
+</main>
+<script>
+const search = document.querySelector('#search');
+const category = document.querySelector('#category');
+const brand = document.querySelector('#brand');
+const groups = [...document.querySelectorAll('.group')];
+const cards = [...document.querySelectorAll('article')];
+const status = document.querySelector('#status');
+const normalize = (text) => text.toLocaleLowerCase('pl').normalize('NFD')
+  .replace(/\p{Diacritic}/gu, '').replaceAll('ł', 'l');
+function filterProducts() {
+  const terms = normalize(search.value).trim().split(/\s+/);
+  const visible = cards.filter((card) => {
+    const matchesCategory = !category.value || card.dataset.category === category.value;
+    const productText = normalize(card.textContent);
+    card.hidden = !matchesCategory || (brand.value && !productText.includes(brand.value)) || !terms.every((term) => productText.includes(term));
+    return !card.hidden;
+  }).length;
+  groups.forEach((group) => {
+    group.hidden = !group.querySelector('article:not([hidden])');
+  });
+  status.textContent = visible ? 'Liczba wyników: ' + visible : 'Brak wyników. Spróbuj wpisać nazwę lub numer katalogowy.';
+}
+search.addEventListener('input', filterProducts);
+category.addEventListener('change', filterProducts);
+brand.addEventListener('change', filterProducts);
+document.querySelectorAll('[data-show-product]').forEach((link) => {
+  link.addEventListener('click', () => {
+    search.value = '';
+    category.value = document.querySelector(link.hash).dataset.category;
+    filterProducts();
+  });
+});
+document.querySelectorAll('[data-section]').forEach((link) => {
+  link.addEventListener('click', () => {
+    search.value = '';
+    category.value = link.dataset.section;
+    filterProducts();
+  });
+});
+search.form.addEventListener('submit', (event) => event.preventDefault());
+async function copyText(event) {
+  const {copy, status} = event.currentTarget.dataset;
+  const list = document.getElementById(copy);
+  const message = document.getElementById(status);
+  try {
+    await navigator.clipboard.writeText(list.value);
+    message.textContent = 'Skopiowano.';
+  } catch {
+    list.focus();
+    list.select();
+    message.textContent = 'Tekst zaznaczony. Wybierz „Kopiuj” w menu telefonu lub przeglądarki.';
+  }
+}
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  button.addEventListener('click', copyText);
+});
+
+const guideData = {"umywalka": {"qs": [["Czy masz pomiar wolnego miejsca po wykończeniu ścian?", "Podaj proszę dostępną szerokość i głębokość na umywalkę po wykończeniu ścian."], ["Czy masz dobraną szafkę do umywalki?", "Potwierdź proszę, czy wybrane modele umywalki i szafki do siebie pasują. Mogę przesłać ich numery."], ["Czy wiesz, gdzie wypadnie odpływ względem szuflady?", "Pokaż proszę na rysunku, gdzie wypadnie odpływ i syfon. Czy szuflada otworzy się i domknie?"]], "check": ["Na wycenie jest dokładny numer umywalki i szafki.", "Ustaliliśmy, czy cena obejmuje baterię, odpływ i syfon.", "Ekipa potwierdziła, że syfon zmieści się przy szufladzie."], "link": "#dzial-umywalka"}, "miski": {"qs": [["Czy stelaż jest już zamontowany lub wybrany?", "Daj proszę znać, czy stelaż jest już zamontowany albo wybrany."], ["Czy znasz numer stelaża i masz potwierdzenie zgodności z miską?", "Podaj proszę numer stelaża i potwierdź, czy będzie pasował do wybranej miski."], ["Czy wiesz, czy wycena zawiera pasującą deskę?", "Potwierdź proszę numer pasującej deski i napisz, czy jest w cenie."]], "check": ["Na wycenie jest dokładny numer miski.", "Mam numer pasującej deski i wiem, czy jest w cenie.", "Ekipa potwierdziła zgodność miski ze stelażem."], "link": "#dzial-miski"}, "odplyw": {"qs": [["Czy ekipa podała wysokość jastrychu przy wpuście?", "Podaj proszę wysokość jastrychu przy wpuście w milimetrach i wskaż na rysunku, skąd bierzesz pomiar."], ["Czy wiesz, gdzie rynna wypadnie względem szyby i płytek?", "Pokaż proszę na szkicu, gdzie wypadnie rynna względem szyby i płytek."], ["Czy masz numer zestawu montażowego w wycenie?", "Podaj proszę numer zestawu montażowego dobranego do pomiaru i potwierdź, czy wycena obejmuje go razem z rynną."]], "check": ["Na wycenie jest numer rynny.", "Mam numer zestawu montażowego dobranego do pomiaru przez ekipę.", "Wiem, czy cena obejmuje rynnę i zestaw."], "link": "#dzial-odplyw"}};
+const guideCategory = document.querySelector('#guide-category');
+const guideQuestions = document.querySelector('#guide-questions');
+const guideResult = document.querySelector('#guide-result');
+const guideCopy = document.querySelector('#guide-copy');
+const guideMessage = document.querySelector('#guide-message');
+const guideProgress = document.querySelector('#guide-progress');
+const guideCatalog = document.querySelector('#guide-catalog');
+
+function updateGuide() {
+  const missing = [...guideQuestions.querySelectorAll('select')]
+    .filter((answer) => answer.value === 'unknown')
+    .map((answer) => guideData[guideCategory.value].qs[Number(answer.dataset.index)][1]);
+  const pending = guideQuestions.querySelector('select:invalid');
+  guideCopy.hidden = !missing.length;
+  guideMessage.value = missing.length ? ['Cześć, przed zamówieniem potrzebuję potwierdzenia.', ...missing].join('\n') : '';
+  document.querySelector('#guide-copy-status').textContent = '';
+  if (missing.length) {
+    guideProgress.textContent = 'Do ustalenia: ' + missing.length + '. Skopiuj pytania poniżej.';
+  } else {
+    guideProgress.textContent = pending
+      ? 'Odpowiedz na pytania, żeby zobaczyć, czego brakuje.'
+      : 'Masz odpowiedzi na te trzy pytania. Porównaj numery modeli i zawartość zestawu z wyceną.';
+  }
+}
+
+guideCategory.addEventListener('change', () => {
+  const guide = guideData[guideCategory.value];
+  guideQuestions.replaceChildren();
+  guideResult.hidden = !guide;
+  if (!guide) return;
+  guideCatalog.href = guide.link;
+  guide.qs.forEach(([question], index) => {
+    const label = document.createElement('label');
+    label.textContent = question;
+    const answer = document.createElement('select');
+    answer.required = true;
+    answer.dataset.index = index;
+    answer.add(new Option('Wybierz odpowiedź', ''));
+    answer.add(new Option('Tak, mam ustalone', 'yes'));
+    answer.add(new Option('Nie wiem / do ustalenia', 'unknown'));
+    label.append(answer);
+    guideQuestions.append(label);
+  });
+  updateGuide();
+});
+guideQuestions.addEventListener('change', updateGuide);
+guideCatalog.addEventListener('click', () => {
+  search.value = '';
+  category.value = guideCategory.value;
+  filterProducts();
+});
+document.querySelectorAll('a[href^="#etap-"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    document.querySelector(link.hash).open = true;
+  });
+});
+filterProducts();
+</script>
+</html>
