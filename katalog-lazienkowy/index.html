@@ -14,9 +14,19 @@
 .product-photo{margin:0 0 16px}.product-photo img{display:block;width:100%;height:220px;object-fit:contain;background:#fff}.product-photo figcaption{font-size:.82rem;color:var(--mid)}
 
 header .guide-link{background:var(--gold);color:var(--navy);margin:4px 4px 0 0}.shopping{border-left:3px solid #C9A961}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #987536;outline-offset:3px}input[type=checkbox]{accent-color:var(--navy)}
+.hero-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}.hero-choices>div{border:1px solid #E4CE9766;padding:16px;border-radius:12px}.hero-choices p{margin:4px 0 10px}.hero-guide a{color:var(--gold)}
 </style>
 <main>
-<header><div><a style="color:inherit" href="https://www.xn--azienkanalata-vhc.com/">Łazienka Na Lata™</a></div><h1>Sprawdź przed zakupem</h1><p>Bezpłatny katalog dla osób remontujących łazienkę. Znajdź model z wyceny i zobacz, co zmierzyć oraz o co zapytać ekipę.</p><a class="guide-link" href="#pomoz-wybrac">Pomóż mi wybrać</a> <a class="guide-link" href="#jak-powstaje">Jak powstaje łazienka</a></header>
+<header>
+<div><a style="color:inherit" href="https://www.xn--azienkanalata-vhc.com/">Łazienka Na Lata™</a> · Sprawdź przed zakupem</div>
+<h1>Ładne w sklepie. A czy będzie pasować do Twojej łazienki?</h1>
+<p>W bezpłatnym katalogu masz pod ręką zdjęcia, numery modeli, wymiary, dokumenty producenta i listy do porównania z wyceną. Sprawdź, co pasuje do siebie i co trzeba dokupić, zanim złożysz zamówienie.</p>
+<div class="hero-choices">
+<div><strong>Dopiero wybierasz?</strong><p>Odpowiedz na trzy pytania. Jeśli czegoś brakuje, dostaniesz gotową wiadomość do ekipy.</p><a class="guide-link" href="#pomoz-wybrac">Pomóż mi wybrać</a></div>
+<div><strong>Masz już wycenę albo model?</strong><p>Wpisz nazwę lub numer i sprawdź, co powinno znaleźć się w zamówieniu.</p><a class="guide-link" href="#szukaj-produktu">Sprawdź produkt z wyceny</a></div>
+</div>
+<p class="hero-guide"><a href="#jak-powstaje">Zobacz, co sprawdzić na etapie remontu</a></p>
+</header>
 <section id="pomoz-wybrac" aria-labelledby="guide-title" class="guide">
 <h2 id="guide-title">Pomóż mi wybrać</h2>
 <p>Wybierz, co kupujesz. Przy każdej odpowiedzi „Nie wiem” przygotujemy pytanie do ekipy lub sprzedawcy.</p>
@@ -34,7 +44,7 @@ header .guide-link{background:var(--gold);color:var(--navy);margin:4px 4px 0 0}.
 <p><a id="guide-catalog" href="#dzial-umywalka">Zobacz produkty w katalogu</a></p>
 </div>
 </section>
-<form role="search">
+<form id="szukaj-produktu" role="search">
 <label>Wyszukaj produkt<input id="search" type="search" placeholder="Np. umywalka, Duofix lub 111.320.00.6"></label>
 <label>Kategoria<select id="category"><option value="">Wszystkie produkty</option><option value="umywalka">01 · Umywalki</option><option value="szafki">02 · Szafki i lustra</option><option value="miski">03 · Miski WC i deski</option><option value="wc">04 · Stelaże i przyciski WC</option><option value="odplyw">05 · Odpływy prysznicowe i zestawy montażowe</option></select></label>
 <label>Marka<select id="brand"><option value="">Wszystkie marki</option><option value="geberit">Geberit</option></select></label>
