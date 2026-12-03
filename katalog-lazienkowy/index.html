@@ -15,6 +15,29 @@
 
 header .guide-link{background:var(--gold);color:var(--navy);margin:4px 4px 0 0}.shopping{border-left:3px solid #C9A961}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #987536;outline-offset:3px}input[type=checkbox]{accent-color:var(--navy)}
 .hero-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}.hero-choices>div{border:1px solid #E4CE9766;padding:16px;border-radius:12px}.hero-choices p{margin:4px 0 10px}.hero-guide a{color:var(--gold)}
+#pomoz-wybrac { border-top: 4px solid var(--gold); }
+#pomoz-wybrac h2 { color: var(--navy); margin-top: 0; }
+#guide-variants { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+#guide-variants legend { font-weight: 650; padding: 0; }
+.guide-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 8px; margin-top: 6px; }
+.guide-choices label { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.guide-choices input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--navy); }
+.guide-choices label:has(:checked) { background: var(--soft-gold); border-color: #947338; color: var(--navy); }
+#guide-example { color: var(--mid); margin: 16px 0; padding-left: 12px; border-left: 3px solid var(--gold); }
+#guide-example p { margin: 0 0 4px; }
+#guide-example a { display: inline-block; margin-right: 1em; }
+#guide-questions select { margin-top: 4px; }
+#guide-copy { background: var(--soft-gold); border-radius: 12px; padding: 14px 16px; }
+#guide-copy label { font-weight: 650; margin: 0 0 4px; }
+#guide-recipient-field { margin-bottom: 12px; }
+#guide-progress { color: var(--navy); }
+#guide-copy-status:empty { display: none; }
+#guide-message { color: var(--ink); background: white; }
+#guide-copy button { min-height: 44px; padding-inline: 16px; }
+@media (max-width: 480px) {
+  #pomoz-wybrac { padding: 18px 14px; }
+  #guide-copy { padding: 12px; }
+}
 </style>
 <main>
 <header>
@@ -29,13 +52,32 @@ header .guide-link{background:var(--gold);color:var(--navy);margin:4px 4px 0 0}.
 </header>
 <section id="pomoz-wybrac" aria-labelledby="guide-title" class="guide">
 <h2 id="guide-title">Pomóż mi wybrać</h2>
-<p>Wybierz, co kupujesz. Przy każdej odpowiedzi „Nie wiem” przygotujemy pytanie do ekipy lub sprzedawcy.</p>
+<p>Wybierz, co kupujesz. Jeśli czegoś jeszcze nie wiesz, dostaniesz gotowe pytanie do wykonawcy lub sprzedawcy.</p>
 <label for="guide-category">Co kupujesz?</label>
-<select id="guide-category"><option value="">Wybierz produkt</option><option value="umywalka">Umywalkę i szafkę</option><option value="miski">Miskę WC</option><option value="odplyw">Odpływ liniowy</option></select>
+<select id="guide-category">
+  <option value="">Wybierz produkt</option>
+  <option value="umywalka">Umywalkę i szafkę</option>
+  <option value="szafki">Szafki i lustra</option>
+  <option value="miski">Miskę WC</option>
+  <option value="wc">Stelaże i przyciski WC</option>
+  <option value="odplyw">Odpływ liniowy</option>
+</select>
+<fieldset id="guide-variants" hidden>
+  <legend>Co dokładnie wybierasz?</legend>
+  <div class="guide-choices"></div>
+</fieldset>
+<div id="guide-example" hidden></div>
 <div id="guide-questions"></div>
+<label id="guide-model-field" hidden>Oznaczenie z wyceny lub etykiety (opcjonalnie)
+  <input id="guide-model" type="text" maxlength="160" placeholder="Wpisz oznaczenie, jeśli je masz">
+</label>
 <div id="guide-result" hidden>
 <p id="guide-progress" role="status"></p>
 <div id="guide-copy" hidden>
+<div id="guide-recipient-field" hidden>
+  <label for="guide-recipient">Wybierz wiadomość do skopiowania</label>
+  <select id="guide-recipient"></select>
+</div>
 <label for="guide-message">Gotowa wiadomość</label>
 <textarea id="guide-message" rows="6" readonly></textarea>
 <button type="button" data-copy="guide-message" data-status="guide-copy-status">Skopiuj wiadomość</button>
@@ -202,6 +244,60 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 });
 
 const guideData = {"umywalka": {"qs": [["Czy masz pomiar wolnego miejsca po wykończeniu ścian?", "Podaj proszę dostępną szerokość i głębokość na umywalkę po wykończeniu ścian."], ["Czy masz dobraną szafkę do umywalki?", "Potwierdź proszę, czy wybrane modele umywalki i szafki do siebie pasują. Mogę przesłać ich numery."], ["Czy wiesz, gdzie wypadnie odpływ względem szuflady?", "Pokaż proszę na rysunku, gdzie wypadnie odpływ i syfon. Czy szuflada otworzy się i domknie?"]], "check": ["Na wycenie jest dokładny numer umywalki i szafki.", "Ustaliliśmy, czy cena obejmuje baterię, odpływ i syfon.", "Ekipa potwierdziła, że syfon zmieści się przy szufladzie."], "link": "#dzial-umywalka"}, "miski": {"qs": [["Czy stelaż jest już zamontowany lub wybrany?", "Daj proszę znać, czy stelaż jest już zamontowany albo wybrany."], ["Czy znasz numer stelaża i masz potwierdzenie zgodności z miską?", "Podaj proszę numer stelaża i potwierdź, czy będzie pasował do wybranej miski."], ["Czy wiesz, czy wycena zawiera pasującą deskę?", "Potwierdź proszę numer pasującej deski i napisz, czy jest w cenie."]], "check": ["Na wycenie jest dokładny numer miski.", "Mam numer pasującej deski i wiem, czy jest w cenie.", "Ekipa potwierdziła zgodność miski ze stelażem."], "link": "#dzial-miski"}, "odplyw": {"qs": [["Czy ekipa podała wysokość jastrychu przy wpuście?", "Podaj proszę wysokość jastrychu przy wpuście w milimetrach i wskaż na rysunku, skąd bierzesz pomiar."], ["Czy wiesz, gdzie rynna wypadnie względem szyby i płytek?", "Pokaż proszę na szkicu, gdzie wypadnie rynna względem szyby i płytek."], ["Czy masz numer zestawu montażowego w wycenie?", "Podaj proszę numer zestawu montażowego dobranego do pomiaru i potwierdź, czy wycena obejmuje go razem z rynną."]], "check": ["Na wycenie jest numer rynny.", "Mam numer zestawu montażowego dobranego do pomiaru przez ekipę.", "Wiem, czy cena obejmuje rynnę i zestaw."], "link": "#dzial-odplyw"}};
+const guideVariants = {
+  szafki: {
+    mirror: {
+      label: 'Szafkę z lustrem nad umywalkę',
+      intro: 'wybieram szafkę z lustrem nad umywalkę.',
+      example: 'Szafka z lustrem Selnova Square ma 58,8 cm szerokości i dwoje drzwi. Zaznacz jej obrys nad umywalką i sprawdź, w którą stronę otworzy się każde skrzydło.',
+      sources: [['Selnova Square 501.264.00.1', 'product/PRO_1470739']],
+      qs: [
+        ['Czy po otwarciu drzwi szafki ominą boczną ścianę, baterię i lampę?', 'Proszę sprawdzić na miejscu, na jakiej wysokości powiesić szafkę, żeby oba skrzydła otwierały się swobodnie nad baterią i obok lampy.', 'crew'],
+        ['Czy wykonawca sprawdził, jak zamocuje szafkę do Twojej ściany?', 'Proszę sprawdzić, z czego jest ściana w miejscu zawieszenia, i potwierdzić sposób mocowania tej szafki.', 'crew'],
+        ['Czy wiesz, co obejmuje cena szafki i ile kosztuje oświetlenie, jeśli je planujesz?', 'Proszę podać numer wycenionej szafki, jej wyposażenie i osobno cenę pasującej lampy, jeśli jest dostępna.', 'shop']
+      ],
+      quote: 'Proszę o wycenę ustalonego modelu szafki z lustrem, z numerem artykułu i osobno wyszczególnionymi akcesoriami.'
+    },
+    cabinet: {
+      label: 'Szafkę pod umywalkę',
+      intro: 'dobieram szafkę pod umywalkę.',
+      example: 'W zestawieniu Geberit szafka lava 501.221.00.1 jest przypisana do zestawu 501.253.00.1. Gdy kupujesz sam mebel, podaj sprzedawcy również numer swojej umywalki.',
+      sources: [['Części zestawu Selnova Square', 'spare-part/SPT_1772238'], ['Pełny zestaw 501.253.00.1', 'product/PRO_1470729']],
+      qs: [
+        ['Czy sprzedawca potwierdził po numerach, że szafka pasuje do Twojej umywalki?', 'Proszę podać numery szafki i pasującej umywalki oraz wskazać ich zestawienie w katalogu producenta.', 'shop'],
+        ['Czy po ustawieniu szafki otworzysz drzwi i sięgniesz do syfonu oraz zaworów?', 'Proszę porównać rysunek szafki z miejscem odpływu i zaworów. Czy po montażu otworzę drzwi i wyjmę syfon do czyszczenia?', 'crew'],
+        ['Czy wiesz, czy wycena obejmuje samą szafkę, czy komplet z umywalką?', 'Proszę rozpisać, co dokładnie obejmuje cena, i potwierdzić, czy samą szafkę można zamówić osobno.', 'shop']
+      ],
+      quote: 'Proszę o wycenę ustalonej szafki z numerem artykułu i informacją, które elementy zestawu obejmuje cena.'
+    }
+  },
+  wc: {
+    frame: {
+      label: 'Nowy stelaż z przyciskiem',
+      intro: 'planuję zakup stelaża WC z przyciskiem.',
+      example: 'Duofix 111.320.00.6 ma ramę wysokości 112 cm i spłuczkę Sigma 12 cm. Poproś ekipę, żeby pokazała, gdzie po ułożeniu płytek znajdzie się przód zabudowy.',
+      sources: [['Duofix 111.320.00.6', 'product/PRO_3931873'], ['Przycisk Sigma01', 'product/PRO_100555']],
+      qs: [
+        ['Czy ekipa dobrała stelaż i mocowania do Twojej ściany i podłogi?', 'Proszę potwierdzić numer stelaża i sposób mocowania odpowiedni do naszej zabudowy. Które elementy mocujące trzeba zamówić?', 'crew'],
+        ['Czy ekipa pokazała wysokość miski od gotowej posadzki i miejsce przed nią po ułożeniu płytek?', 'Proszę zaznaczyć poziom gotowej posadzki oraz front zabudowy z płytkami. Na jakiej wysokości wypadnie miska i ile przejścia zostanie przed nią?', 'crew'],
+        ['Czy w wycenie masz numery stelaża i przycisku oraz potwierdzenie, że przycisk pasuje do spłuczki?', 'Proszę podać numery stelaża i przycisku, potwierdzić zgodność przycisku z serią spłuczki i wskazać, czy przycisk jest w cenie.', 'shop']
+      ],
+      quote: 'Proszę o ofertę na uzgodniony stelaż i przycisk z numerami artykułów oraz ceną elementów zamawianych osobno.'
+    },
+    plate: {
+      label: 'Przycisk do istniejącej spłuczki',
+      intro: 'szukam przycisku do spłuczki, która jest już w ścianie.',
+      example: 'Biały Sigma01 115.770.11.5 jest przeznaczony do spłuczek podtynkowych Sigma. Zacznij od oznaczenia swojej spłuczki. Dwa podobne z wyglądu przyciski mogą pasować do różnych modeli.',
+      sources: [['Sigma01 115.770.11.5', 'product/PRO_100555']],
+      qs: [
+        ['Czy znasz oznaczenie swojej spłuczki albo masz zdjęcie jej etykiety?', 'Proszę pomóc rozpoznać spłuczkę i odczytać jej oznaczenie. Które zdjęcie przekazać sprzedawcy, żeby dobrał przycisk?', 'crew'],
+        ['Czy sprzedawca potwierdził, który numer przycisku pasuje do tej spłuczki w wybranym kolorze?', 'Proszę dobrać przycisk po oznaczeniu spłuczki i podać dokładny numer artykułu, kolor oraz wykończenie. Jakich danych potrzeba do potwierdzenia zgodności?', 'shop'],
+        ['Czy po montażu będzie można zdjąć przycisk i dostać się do spłuczki?', 'Proszę sprawdzić przy otworze serwisowym, czy półka lub szafka pozwoli zdjąć wybrany przycisk i dostać się do wnętrza spłuczki.', 'crew']
+      ],
+      quote: 'Proszę o wycenę uzgodnionego przycisku z dokładnym numerem artykułu, kolorem i wykończeniem.'
+    }
+  }
+};
 const guideCategory = document.querySelector('#guide-category');
 const guideQuestions = document.querySelector('#guide-questions');
 const guideResult = document.querySelector('#guide-result');
@@ -209,15 +305,64 @@ const guideCopy = document.querySelector('#guide-copy');
 const guideMessage = document.querySelector('#guide-message');
 const guideProgress = document.querySelector('#guide-progress');
 const guideCatalog = document.querySelector('#guide-catalog');
+const variantField = document.querySelector('#guide-variants');
+const variantChoices = variantField.querySelector('.guide-choices');
+const guideExample = document.querySelector('#guide-example');
+const modelField = document.querySelector('#guide-model-field');
+const modelInput = document.querySelector('#guide-model');
+const recipientField = document.querySelector('#guide-recipient-field');
+const recipient = document.querySelector('#guide-recipient');
+const messageLabel = document.querySelector('label[for="guide-message"]');
+const copyStatus = document.querySelector('#guide-copy-status');
+let activeGuide;
+
+function showVariantMessage() {
+  const answers = [...guideQuestions.querySelectorAll('select')];
+  const complete = answers.filter(answer => answer.value).length;
+  const ready = complete === answers.length;
+  guideCopy.hidden = !ready;
+  guideProgress.textContent = 'Odpowiedzi: ' + complete + ' z ' + answers.length + '.';
+  guideMessage.value = '';
+  if (!ready) return;
+
+  const messages = new Map();
+  answers.forEach((answer, index) => {
+    if (answer.value !== 'unknown') return;
+    const [, request, to] = activeGuide.qs[index];
+    if (!messages.has(to)) messages.set(to, []);
+    messages.get(to).push(request);
+  });
+  if (!messages.size) {
+    messages.set('shop', [activeGuide.quote]);
+    guideProgress.textContent += ' Masz komplet ustaleń. Możesz poprosić o końcową wycenę.';
+  } else {
+    guideProgress.textContent += messages.size === 2
+      ? ' Masz dwie wiadomości. Wybierz odbiorcę i skopiuj jego pytania.'
+      : ' Poniżej znajdziesz pytania do skopiowania.';
+  }
+  const names = {crew: 'Do wykonawcy', shop: 'Do sprzedawcy'};
+  const previous = recipient.value;
+  recipient.replaceChildren(...Array.from(messages.keys(), to => new Option(names[to], to)));
+  if (messages.has(previous)) recipient.value = previous;
+  recipientField.hidden = messages.size < 2;
+  messageLabel.textContent = 'Wiadomość ' + names[recipient.value].toLocaleLowerCase('pl');
+  const model = modelInput.value.trim();
+  const opening = 'Dzień dobry,\n\n' + activeGuide.intro + (model ? '\nOznaczenie: ' + model : '');
+  guideMessage.value = [opening, ...messages.get(recipient.value), 'Dziękuję.'].join('\n\n');
+}
 
 function updateGuide() {
+  copyStatus.textContent = '';
+  if (activeGuide.intro) {
+    showVariantMessage();
+    return;
+  }
   const missing = [...guideQuestions.querySelectorAll('select')]
     .filter((answer) => answer.value === 'unknown')
-    .map((answer) => guideData[guideCategory.value].qs[Number(answer.dataset.index)][1]);
+    .map((answer) => activeGuide.qs[Number(answer.dataset.index)][1]);
   const pending = guideQuestions.querySelector('select:invalid');
   guideCopy.hidden = !missing.length;
   guideMessage.value = missing.length ? ['Cześć, przed zamówieniem potrzebuję potwierdzenia.', ...missing].join('\n') : '';
-  document.querySelector('#guide-copy-status').textContent = '';
   if (missing.length) {
     guideProgress.textContent = 'Do ustalenia: ' + missing.length + '. Skopiuj pytania poniżej.';
   } else {
@@ -227,15 +372,38 @@ function updateGuide() {
   }
 }
 
-guideCategory.addEventListener('change', () => {
-  const guide = guideData[guideCategory.value];
+function renderGuide(guide) {
+  activeGuide = guide;
   guideQuestions.replaceChildren();
+  guideExample.replaceChildren();
+  guideExample.hidden = !guide?.example;
+  modelField.hidden = !guide?.intro;
+  modelInput.value = '';
+  recipient.replaceChildren();
+  recipientField.hidden = true;
+  messageLabel.textContent = 'Gotowa wiadomość';
+  guideMessage.value = '';
+  guideCopy.hidden = true;
+  copyStatus.textContent = '';
   guideResult.hidden = !guide;
   if (!guide) return;
-  guideCatalog.href = guide.link;
+  guideCatalog.href = '#dzial-' + guideCategory.value;
+  if (guide.example) {
+    const description = document.createElement('p');
+    description.textContent = guide.example;
+    guideExample.append(description, 'Dokumentacja Geberit: ');
+    guide.sources.forEach(([name, path]) => {
+      const link = document.createElement('a');
+      link.href = 'https://catalog.geberit.pl/pl-PL/' + path;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = name;
+      guideExample.append(link);
+    });
+  }
   guide.qs.forEach(([question], index) => {
     const label = document.createElement('label');
-    label.textContent = question;
+    label.textContent = guide.intro ? (index + 1) + '. ' + question : question;
     const answer = document.createElement('select');
     answer.required = true;
     answer.dataset.index = index;
@@ -246,8 +414,31 @@ guideCategory.addEventListener('change', () => {
     guideQuestions.append(label);
   });
   updateGuide();
+}
+
+guideCategory.addEventListener('change', () => {
+  const variants = guideVariants[guideCategory.value];
+  variantField.hidden = !variants;
+  variantChoices.replaceChildren();
+  if (variants) {
+    Object.entries(variants).forEach(([key, variant]) => {
+      const choice = document.createElement('input');
+      choice.type = 'radio';
+      choice.name = 'guide-variant';
+      choice.value = key;
+      const label = document.createElement('label');
+      label.append(choice, variant.label);
+      variantChoices.append(label);
+    });
+  }
+  renderGuide(guideData[guideCategory.value]);
+});
+variantField.addEventListener('change', (event) => {
+  renderGuide(guideVariants[guideCategory.value][event.target.value]);
 });
 guideQuestions.addEventListener('change', updateGuide);
+modelInput.addEventListener('input', updateGuide);
+recipient.addEventListener('change', updateGuide);
 guideCatalog.addEventListener('click', () => {
   search.value = '';
   category.value = guideCategory.value;
