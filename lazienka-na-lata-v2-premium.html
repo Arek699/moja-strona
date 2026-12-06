@@ -1351,7 +1351,7 @@ const SCHEMATY = {
   hydroizolacja_warstwy: {
     title: 'Hydroizolacja — dwie warstwy',
     svg: '<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="20" y="30" fill="#c9a861" font-family="Inter" font-size="11" letter-spacing="2">WARSTWY HYDROIZOLACJI</text><rect x="40" y="160" width="300" height="20" fill="#3a3a3a"/><text x="36" y="173" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Jastrych</text><rect x="40" y="140" width="300" height="20" fill="#3d5b8a" opacity="0.85"/><text x="36" y="153" fill="#5b9eff" font-family="Inter" font-size="9" text-anchor="end">W1 (niebieska)</text><rect x="40" y="120" width="300" height="20" fill="#7a7a7a" opacity="0.85"/><text x="36" y="133" fill="#bbb" font-family="Inter" font-size="9" text-anchor="end">W2 (szara)</text><rect x="40" y="100" width="300" height="20" fill="#c9a861" opacity="0.7"/><text x="36" y="113" fill="#c9a861" font-family="Inter" font-size="9" text-anchor="end">Klej</text><rect x="40" y="80" width="300" height="20" fill="#2a2a2a" stroke="#777"/><text x="36" y="93" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Płytki</text><text x="190" y="55" fill="#6aa66a" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✓ Dwa kolory = kontrola pokrycia</text></svg>',
-    caption: 'Pierwsza warstwa niebieska, druga szara. Gdy szara pokryje całą niebieską — masz pewność, że nigdzie nie ma przepuszczeń.'
+    caption: 'Schemat poglądowy. Kolory rozróżniają warstwy na rysunku. Liczbę warstw i grubość określa karta produktu.'
   },
   wywiniecie: {
     title: 'Wywinięcie hydroizolacji',
@@ -1399,7 +1399,7 @@ const DATA = {
         {id:"03-01",title:"Ciśnienie wody zmierzone manometrem",desc:"Powyżej 5 bar — potrzebny reduktor."},
         {id:"03-02",title:"Rozdzielacz w skrytce rewizyjnej",desc:"Dostęp bez kucia ściany za 5 lat."},
         {id:"03-03",title:"Zawory odcinające do każdego punktu",desc:"Umywalka, prysznic, wanna, WC, pralka. Odcinasz jeden bez zamykania wody w całym mieszkaniu."},
-        {id:"03-04",title:"Pisemna próba ciśnieniowa",desc:"Min. 10 bar, min. 24h, spadek zarejestrowany."},
+        {id:"03-04",title:"Protokół próby szczelności instalacji",desc:"Przed zakryciem poproś o protokół z datą i wynikiem próby wykonanej przez instalatora zgodnie z projektem oraz instrukcją zastosowanego systemu."},
         {id:"03-05",title:"Foto/wideo trasy rur przed zabudową",desc:"Każda bruzda, każde połączenie. Zapisane w chmurze."},
         {id:"03-06",title:"Bateria podtynkowa w skrzynce montażowej",desc:"Umożliwia wymianę bez kucia ściany."},
         {id:"03-07",title:"Połączenia rur zaciskane systemowo",desc:"Zgodnie z systemem producenta."}
@@ -1407,23 +1407,23 @@ const DATA = {
     {id:"etap-04",num:"04",name:"Odpływy i spadki",subtitle:"Woda spływa albo stoi. Trzeciej opcji nie ma.",icon:ICONS.etap_04,
       critical:true,critical_message:"Spadki ustala się PRZED położeniem płytek. Po klejeniu kałuża zostanie z Tobą na lata. Test wiadrem wody to 5 minut.",
       intro:"Problem ze spadkiem to jedna z najczęstszych reklamacji. Wiadro wody przed klejeniem płytek pokazuje wszystko.",
-      pytania_do_ekipy:["Jakim narzędziem mierzycie spadek — niwelator laserowy czy poziomica?","Czy robicie test wodą przed klejeniem płytek?","Jakim mankietem uszczelniacie odpływ — systemowym producenta, czy tylko silikonem?","Czy kratka odpływowa zostanie zlicowana z płytką, bez wystającej ramki?","Do jakiej ściany montujecie stelaż WC — nośnej czy działowej?"],
+      pytania_do_ekipy:["Jakim narzędziem mierzycie spadek — niwelator laserowy czy poziomica?","Kiedy i jak sprawdzicie odpływ zgodnie z zastosowanym systemem?","Jakim mankietem uszczelniacie odpływ — systemowym producenta, czy tylko silikonem?","Czy kratka odpływowa zostanie zlicowana z płytką, bez wystającej ramki?","Jaki model stelaża i jaki sposób mocowania przewiduje jego instrukcja?"],
       punkty:[
         {id:"04-01",title:"Spadek pod prysznicem 1,5–2%",desc:"1,5–2 cm na metr. Sprawdzone niwelatorem laserowym.",schemat:"spadek"},
-        {id:"04-02",title:"Test wodą przed położeniem płytek",desc:"Wiadro wody na świeży jastrych płynie pod kratkę bez kałuż."},
+        {id:"04-02",title:"Kontrola spadku i odpływu przed płytkami",desc:"Poproś ekipę o pomiar spadku. Próbę wodą wykonuje ekipa na etapie dopuszczonym przez system, po wymaganym dojrzewaniu warstw."},
         {id:"04-03",title:"Test wodą po położeniu płytek",desc:"Po 30 sekundach brak kałuż większych niż moneta."},
         {id:"04-04",title:"Odpływ uszczelniony mankietem systemowym",desc:"Nie tylko silikonem. Słaby punkt całego systemu."},
         {id:"04-05",title:"Kratka zlicowana z płytką",desc:"Bez wystającej ramki ani wgłębienia, w którym stoi woda."},
         {id:"04-06",title:"Syfon dostępny do czyszczenia",desc:"Przez kratkę. Bez zalewania silikonem."},
-        {id:"04-07",title:"Stelaż WC do ściany nośnej",desc:"Nie do ścianki działowej z kartongipsu."}
+        {id:"04-07",title:"Stelaż WC zamocowany zgodnie z instrukcją modelu",desc:"Sprawdź model, dopuszczoną konstrukcję i punkty mocowania przed zabudową. Ścianka lekka jest możliwa, jeśli dany system ją dopuszcza."}
       ]},
     {id:"etap-05",num:"05",name:"Hydroizolacja",subtitle:"Warstwa, której nie widać, a która decyduje o wszystkim.",icon:ICONS.etap_05,
       critical:true,critical_message:"To ostatnia bariera między Tobą a sąsiadem niżej. Po płytkach nie naprawisz jej bez skuwania całej łazienki.",
       intro:"Najpoważniejsze problemy w łazience są pod płytkami. Hydroizolacja to ostatnia bariera, której później nie naprawisz bez skuwania.",
-      pytania_do_ekipy:["Jakim systemem robicie hydroizolację? Mapei, Sopro, Atlas, Schomburg, Kreisel — który?","Czy nakładacie folię w płynie dwuwarstwowo — pierwsza niebieska, druga szara?","Jak wysoko wywijacie hydroizolację na ściany w strefie mokrej?","Czy hydroizolujecie CAŁĄ podłogę, czy tylko strefę mokrą?","Jakie taśmy systemowe używacie w narożnikach?","Jakie mankiety na rurach — systemowe, czy tylko silikon?","Czy zrobicie foto każdej warstwy z datą?"],
+      pytania_do_ekipy:["Jakim systemem robicie hydroizolację? Mapei, Sopro, Atlas, Schomburg, Kreisel — który?","Ile warstw, jaką grubość i jakie przerwy przewiduje karta techniczna?","Jak wysoko wywijacie hydroizolację na ściany w strefie mokrej?","Czy hydroizolujecie CAŁĄ podłogę, czy tylko strefę mokrą?","Jakie taśmy systemowe używacie w narożnikach?","Jakie mankiety na rurach — systemowe, czy tylko silikon?","Czy zrobicie foto każdej warstwy z datą?"],
       punkty:[
-        {id:"05-01",title:"Folia w płynie dwuwarstwowo, dwa kolory",desc:"Niebieska + szara. Kontrola pokrycia gołym okiem.",schemat:"hydroizolacja_warstwy"},
-        {id:"05-02",title:"Druga warstwa po wyschnięciu pierwszej",desc:"4–6 godzin zgodnie z kartą techniczną producenta."},
+        {id:"05-01",title:"Hydroizolacja zgodna z wybranym systemem",desc:"Sprawdź kartę techniczną, liczbę i grubość warstw oraz wymagane taśmy i mankiety. Poproś o zdjęcia przed zakryciem.",schemat:"hydroizolacja_warstwy"},
+        {id:"05-02",title:"Przerwy technologiczne zgodne z kartą produktu",desc:"Sprawdź wymagany odstęp przed kolejną warstwą i czas do układania płytek w warunkach wykonania."},
         {id:"05-03",title:"Wywinięcie na ściany min. 20–30 cm",desc:"W strefie mokrej. W pełnej kabinie — do dwóch metrów lub do sufitu.",schemat:"wywiniecie"},
         {id:"05-04",title:"Cała podłoga, nie tylko prysznic",desc:"Pełna hydroizolacja podłogi. Pralka i awaria baterii nie znają strefy mokrej."},
         {id:"05-05",title:"Taśmy systemowe w narożnikach",desc:"Wewnętrznych i zewnętrznych. Wklejone w pierwszą warstwę."},
@@ -1433,25 +1433,25 @@ const DATA = {
       ]},
     {id:"etap-06",num:"06",name:"Płytki",subtitle:"Trwałość decyduje się w warstwie, której nikt nie widzi.",icon:ICONS.etap_06,
       intro:"Płytki to widoczna część. To, czy wytrzymają, decyduje się pod nimi — w warstwie kleju.",
-      pytania_do_ekipy:["Jakim klejem klejecie wielkoformat — C1, C2, C2TES1?","Czy klejenie idzie na pełną pacę zębatą, z pokryciem min. 80%?","Czy smarujecie też spód płytki klejem przy 60×60 i większych?","Jakim systemem poziomujecie wielkoformat — kliny, śruby?","Czy zostawiacie dylatacje w narożach ściana-podłoga i ściana-ściana?","Po jakim czasie zrobicie próbę dźwięku?"],
+      pytania_do_ekipy:["Jaki klej przewiduje producent dla tej płytki, podłoża i warunków użytkowania?","Czy klejenie idzie na pełną pacę zębatą, z pokryciem min. 80%?","Czy smarujecie też spód płytki klejem przy 60×60 i większych?","Jakim systemem poziomujecie wielkoformat — kliny, śruby?","Czy zostawiacie dylatacje w narożach ściana-podłoga i ściana-ściana?","Jak sprawdzicie wykonanie okładziny i wyjaśnicie ewentualne różnice odgłosu?"],
       punkty:[
         {id:"06-01",title:"Klejenie na pełną pacę zębatą",desc:"Pokrycie min. 80%, w strefie mokrej 100%.",schemat:"klejenie_wielkoformat"},
         {id:"06-02",title:"Smarowanie spodu płytki przy 60×60+",desc:"Klej na podłoże i na tylną stronę płytki. Zapobiega pustkom pod spodem."},
         {id:"06-03",title:"System poziomujący przy wielkoformatach",desc:"Kliny, śruby. Przy 60×120+ zalecane przez producentów."},
-        {id:"06-04",title:"Klej dobrany do rodzaju płytek",desc:"Gres C1, mrozoodporny C2, wielkoformat C2TES1. Klasa kleju z opakowania."},
+        {id:"06-04",title:"Klej dobrany do rodzaju płytek",desc:"Sprawdź kartę kleju i wymagania dla płytki, podłoża, formatu i warunków użytkowania."},
         {id:"06-05",title:"Dylatacje w narożach",desc:"Ściana-podłoga i ściana-ściana. Zapobiega pęknięciom fug przy zmianach temperatury."},
-        {id:"06-06",title:"Kontrola kątów 90° po pierwszym rzędzie",desc:"5 mm błędu na metrze rośnie do 5 cm na pięciu metrach."},
-        {id:"06-07",title:"Próba dźwięku drugiego dnia",desc:"Klucz lub moneta — opukaj losowo 10 płytek. Głuchy odgłos to pustki. Wyjątek: mata grzewcza na XPS."}
+        {id:"06-06",title:"Kontrola kąta i przebiegu pierwszego rzędu",desc:"Sprawdź kąt kątownikiem lub laserem według układu płytek. Przykład odchylenia od linii: 5 mm na metr przy stałym kierunku daje 25 mm (2,5 cm) po 5 m."},
+        {id:"06-07",title:"Wyjaśnienie nietypowego odgłosu płytek",desc:"Zaznacz miejsca, w których odgłos się różni, i poproś o ocenę wykonania. Sam odgłos nie przesądza o przyczepności."}
       ]},
     {id:"etap-07",num:"07",name:"Wentylacja",subtitle:"Wilgoć, która nie wychodzi, zostaje w ścianach.",icon:ICONS.etap_07,
       intro:"Łazienka to najwilgotniejsze pomieszczenie w mieszkaniu. Słaba wentylacja zwiększa ryzyko pleśni.",
-      pytania_do_ekipy:["Sprawdzicie ciąg wentylacyjny kartką A5 — czy się utrzymuje na kratce?","Czy w łazience bez okna instalujecie wentylator z czujnikiem wilgotności?","Czy drzwi do łazienki mają podcięcie 1,5–2,5 cm albo kratkę nawiewną?","Czy w wentylatorze będzie klapa zwrotna?"],
+      pytania_do_ekipy:["Jaki rodzaj wentylacji jest w budynku i kto sprawdzi jej działanie?","Czy specjalista potwierdził dopuszczalność wentylatora w tej instalacji?","Jak zostanie zapewniony dopływ powietrza do łazienki?","Jak udokumentujecie sprawdzenie wentylacji przy odbiorze?"],
       punkty:[
-        {id:"07-01",title:"Test kartką A5 w kanale",desc:"Test orientacyjny, nie ekspertyza. Kartka przyłożona do kratki powinna się utrzymać. Jeśli odpada — konsultacja z kominiarzem."},
-        {id:"07-02",title:"Wentylator z czujnikiem wilgotności",desc:"Lub z opóźnieniem 3–15 min. W łazience bez okna — zalecane."},
-        {id:"07-03",title:"Drzwi z podcięciem 1,5–2,5 cm",desc:"Albo kratka nawiewna. Powietrze potrzebuje drogi wejścia."},
-        {id:"07-04",title:"Klapa zwrotna w wentylatorze",desc:"Zapobiega cofaniu zimnego powietrza i zapachów."},
-        {id:"07-05",title:"Działa przy zamkniętych drzwiach i oknach",desc:"Test do wykonania na odbiorze."},
+        {id:"07-01",title:"Rozpoznanie wentylacji przed zmianami",desc:"Ustal z administracją lub właściwym specjalistą, jaki system działa w budynku i jak sprawdzić jego działanie."},
+        {id:"07-02",title:"Ocena dopuszczalności wentylatora",desc:"Przed montażem poproś specjalistę o sprawdzenie kanału, nawiewu i urządzeń spalających paliwo. Przy określonych urządzeniach z grawitacyjnym odprowadzeniem spalin wyciąg mechaniczny może być niedopuszczalny."},
+        {id:"07-03",title:"Dopływ powietrza do łazienki",desc:"Potwierdź wymagane otwory w drzwiach lub inne rozwiązanie wynikające z projektu i przepisów."},
+        {id:"07-04",title:"Osprzęt zgodny z rodzajem wentylacji",desc:"Jeśli specjalista dopuści mechaniczny wyciąg, potwierdź z nim również sposób montażu i dobór osprzętu."},
+        {id:"07-05",title:"Sprawdzenie wentylacji przy odbiorze",desc:"Poproś o udokumentowane sprawdzenie działania w warunkach przewidzianych dla zastosowanego systemu."},
         {id:"07-06",title:"Kanał wentylacyjny niezablokowany",desc:"Czasem ekipa zostawia tam folię lub gruz."}
       ]},
     {id:"etap-08",num:"08",name:"Silikon i narożniki",subtitle:"Pięć centymetrów silikonu mówi wszystko o ekipie.",icon:ICONS.etap_08,
@@ -1472,7 +1472,7 @@ const DATA = {
       punkty:[
         {id:"09-01",title:"Test wodą wszystkich punktów po 2 minuty",desc:"Każda umywalka, prysznic, wanna, WC, pralka. Po kolei."},
         {id:"09-02",title:"Druga próba ciśnieniowa pisemnie",desc:"Powtórzona przy Tobie. Parametry potwierdzone na papierze."},
-        {id:"09-03",title:"Próba dźwięku całej powierzchni płytek",desc:"Klucz lub moneta. Każda głucha w różnych miejscach to jedna naprawa."},
+        {id:"09-03",title:"Wyjaśnienie uwag dotyczących okładziny",desc:"Zapisz miejsca z widocznymi nieprawidłowościami lub nietypowym odgłosem i uzgodnij sposób oceny z wykonawcą."},
         {id:"09-04",title:"Test wentylacji kartką A5",desc:"Test orientacyjny przy zamkniętych drzwiach i oknach."},
         {id:"09-05",title:"Pomiar pionu wszystkich ścian",desc:"Łata 2-metrowa, poziomica. Tolerancja ustalona w umowie."},
         {id:"09-06",title:"Pisemny protokół z listą uwag",desc:"Z terminem usunięcia. Bez tego nie podpisujesz."},
@@ -1533,16 +1533,16 @@ const DATA = {
        poprawnie:{label:"JAK POWINNO BYĆ",text:"Folia w płynie dwuwarstwowa na całej podłodze + wywinięcie 20–30 cm na ściany (w pełnej kabinie do 2 m lub do sufitu). Taśmy systemowe w narożnikach."},
        koszt:"6–12 tys. zł",koszt_note:"+ remont u sąsiada poniżej",
        ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><rect x="60" y="60" width="260" height="140" fill="none" stroke="#3a3a3a" stroke-width="2"/><rect x="60" y="180" width="260" height="20" fill="#3d5b8a" opacity="0.6"/><text x="60" y="50" fill="#c84d3e" font-family="Inter" font-size="11" font-weight="700">✗ Tylko podłoga</text><line x1="60" y1="180" x2="60" y2="60" stroke="#c84d3e" stroke-width="2" stroke-dasharray="4,4"/><line x1="320" y1="180" x2="320" y2="60" stroke="#c84d3e" stroke-width="2" stroke-dasharray="4,4"/><text x="40" y="120" fill="#c84d3e" font-family="Inter" font-size="9" text-anchor="end">brak na ścianach</text><path d="M 80 180 Q 70 150 65 130" fill="none" stroke="#5b9eff" stroke-width="2" stroke-dasharray="3,3"/><circle cx="65" cy="125" r="3" fill="#5b9eff"/><text x="80" y="120" fill="#5b9eff" font-family="Inter" font-size="10">woda przesącza</text></svg>'},
-      {id:"g-02",title:"Spadek 0,5% zamiast 1,5–2%",krotki_opis:"Wykonany na oko. Po prysznicu kałuża zostaje.",
+      {id:"g-02",title:"Spadek 0,5% w tym przykładzie",krotki_opis:"Wykonany na oko. Po prysznicu kałuża zostaje.",
        problem:{label:"PROBLEM",text:"Jastrych w strefie prysznica ma spadek około 0,5%. Wykonawca pracował bez niwelatora laserowego, na oko."},
        skutek:{label:"PO KILKU MIESIĄCACH",text:"Stała kałuża po każdym prysznicu. Czarne fugi w 3 miesiące. Płytki w kałuży zaczynają się odklejać."},
-       poprawnie:{label:"JAK POWINNO BYĆ",text:"Spadek 1,5–2% — czyli 1,5–2 cm na metr posadzki. Sprawdzony niwelatorem laserowym. Test wodą przed klejeniem płytek."},
+       poprawnie:{label:"JAK POWINNO BYĆ",text:"Wartość i kierunek spadku sprawdź względem projektu i instrukcji odpływu."},
        koszt:"4–7 tys. zł",koszt_note:"+ 2–3 tygodnie bez łazienki",
-       ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><line x1="40" y1="160" x2="340" y2="167" stroke="#c84d3e" stroke-width="3"/><text x="180" y="50" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ Spadek 0,5%</text><circle cx="340" cy="167" r="6" fill="#c84d3e"/><ellipse cx="170" cy="172" rx="50" ry="6" fill="#5b9eff" opacity="0.6"/><text x="170" y="195" fill="#5b9eff" font-family="Inter" font-size="11" text-anchor="middle">stała kałuża</text><text x="180" y="80" fill="#888" font-family="Inter" font-size="11" text-anchor="middle">7 mm różnicy na 3 m — za mało</text></svg>'},
+       ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><line x1="40" y1="160" x2="340" y2="167" stroke="#c84d3e" stroke-width="3"/><text x="180" y="50" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ Spadek 0,5%</text><circle cx="340" cy="167" r="6" fill="#c84d3e"/><ellipse cx="170" cy="172" rx="50" ry="6" fill="#5b9eff" opacity="0.6"/><text x="170" y="195" fill="#5b9eff" font-family="Inter" font-size="11" text-anchor="middle">stała kałuża</text><text x="180" y="80" fill="#888" font-family="Inter" font-size="11" text-anchor="middle">15 mm różnicy na 3 m przy 0,5%</text></svg>'},
       {id:"g-03",title:"Wielkoformat na pięć plamek",krotki_opis:"Pustki pod płytkami. Pęknie po upadku szczotki.",
        problem:{label:"PROBLEM",text:"Płytki 60×60 i większe klejone wyłącznie kropkami kleju w narożach i środku. Pokrycie kleju pod płytką: 20–30%."},
        skutek:{label:"PO KILKUNASTU MIESIĄCACH",text:"Płytka pękła w środku po upadku lekkiego przedmiotu. Próba dźwięku — głuchy odgłos na sporej części posadzki."},
-       poprawnie:{label:"JAK POWINNO BYĆ",text:"Klejenie na pełną pacę zębatą + smarowanie spodu płytki. Pokrycie min. 80%, w strefie mokrej 100%. Klej klasy C2TES1."},
+       poprawnie:{label:"JAK POWINNO BYĆ",text:"Dobierz klej i sposób jego nakładania zgodnie z wymaganiami producentów dla tej okładziny i miejsca zastosowania."},
        koszt:"3–8 tys. zł",koszt_note:"przy całkowitej wymianie posadzki",
        ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="190" y="40" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ 5 plamek kleju</text><rect x="80" y="70" width="220" height="120" fill="#1f1f1f" stroke="#555"/><circle cx="100" cy="90" r="10" fill="#c9a861" opacity="0.7"/><circle cx="280" cy="90" r="10" fill="#c9a861" opacity="0.7"/><circle cx="190" cy="130" r="10" fill="#c9a861" opacity="0.7"/><circle cx="100" cy="170" r="10" fill="#c9a861" opacity="0.7"/><circle cx="280" cy="170" r="10" fill="#c9a861" opacity="0.7"/><text x="190" y="100" fill="#c84d3e" font-family="Inter" font-size="11" text-anchor="middle">PUSTKA</text><text x="140" y="150" fill="#c84d3e" font-family="Inter" font-size="11" text-anchor="middle">PUSTKA</text><text x="240" y="150" fill="#c84d3e" font-family="Inter" font-size="11" text-anchor="middle">PUSTKA</text></svg>'},
       {id:"g-04",title:"Mankiet odpływu pominięty",krotki_opis:"Producent stracił gwarancję. Mikroprzeciek.",
@@ -1557,12 +1557,12 @@ const DATA = {
        poprawnie:{label:"JAK POWINNO BYĆ",text:"Foto/wideo trasy każdej rury PRZED zabudową, zapisane w chmurze. Każda bruzda, każde połączenie z opisem. Twoja własność, na całe życie łazienki."},
        koszt:"2–5 tys. zł",koszt_note:"przy losowym skuwaniu w poszukiwaniu rury",
        ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="190" y="40" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ Bez foto-dokumentacji</text><rect x="60" y="60" width="260" height="140" fill="none" stroke="#3a3a3a" stroke-width="2"/><path d="M 80 80 Q 120 100 150 90 T 200 110 T 280 100" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="5,3" opacity="0.5"/><path d="M 90 130 Q 130 140 180 150 T 270 160" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="5,3" opacity="0.5"/><text x="190" y="115" fill="#c84d3e" font-family="Inter" font-size="20" text-anchor="middle" font-weight="700">?</text><text x="190" y="145" fill="#c84d3e" font-family="Inter" font-size="11" text-anchor="middle">gdzie są rury?</text></svg>'},
-      {id:"g-06",title:"Stelaż WC do ścianki działowej",krotki_opis:"Karton-gips się ugnie. WC zacznie pracować.",
-       problem:{label:"PROBLEM",text:"Stelaż WC zamontowany do ścianki działowej z karton-gipsu zamiast do ściany nośnej. Brak właściwego podparcia."},
+      {id:"g-06",title:"Stelaż WC bez odpowiedniego mocowania",krotki_opis:"Niewłaściwe mocowanie może spowodować ruch stelaża.",
+       problem:{label:"PROBLEM",text:"Model stelaża lub mocowanie nie są dopasowane do konstrukcji zabudowy."},
        skutek:{label:"PO 1–2 LATACH",text:"Stelaż pracuje pod ciężarem osoby siadającej. Ścianka wokół WC pęka. Spłuczka chodzi w mocowaniu. Wyciek wody za WC."},
-       poprawnie:{label:"JAK POWINNO BYĆ",text:"Stelaż mocowany WYŁĄCZNIE do ściany nośnej lub do specjalnej konstrukcji stalowej posadowionej na posadzce. Karton-gips to wykończenie, nie konstrukcja."},
+       poprawnie:{label:"JAK POWINNO BYĆ",text:"Użyj modelu i mocowań przeznaczonych do danej konstrukcji. Zabudowa lekka jest dopuszczalna zgodnie z instrukcją systemu."},
        koszt:"3–6 tys. zł",koszt_note:"przy demontażu zabudowy i wymianie stelaża",
-       ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="190" y="40" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ Stelaż na karton-gipsie</text><rect x="120" y="60" width="140" height="140" fill="#2a2a2a" stroke="#555"/><text x="280" y="135" fill="#888" font-family="Inter" font-size="10">karton-gips</text><rect x="160" y="80" width="60" height="80" fill="none" stroke="#c84d3e" stroke-width="2"/><rect x="170" y="160" width="40" height="30" fill="#3a3a3a"/><circle cx="190" cy="100" r="3" fill="#c84d3e"/><circle cx="190" cy="140" r="3" fill="#c84d3e"/><text x="105" y="93" fill="#c84d3e" font-family="Inter" font-size="9" text-anchor="end">stelaż pracuje</text></svg>'}
+       ilustracja:'<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="190" y="40" fill="#c84d3e" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✗ Niewłaściwe mocowanie</text><rect x="120" y="60" width="140" height="140" fill="#2a2a2a" stroke="#555"/><text x="280" y="135" fill="#888" font-family="Inter" font-size="10">karton-gips</text><rect x="160" y="80" width="60" height="80" fill="none" stroke="#c84d3e" stroke-width="2"/><rect x="170" y="160" width="40" height="30" fill="#3a3a3a"/><circle cx="190" cy="100" r="3" fill="#c84d3e"/><circle cx="190" cy="140" r="3" fill="#c84d3e"/><text x="105" y="93" fill="#c84d3e" font-family="Inter" font-size="9" text-anchor="end">stelaż pracuje</text></svg>'}
     ]
   },
 
@@ -1581,12 +1581,12 @@ const DATA = {
       {num:"05",title:"Nagranie wideo z omówieniem",desc:"Spokojnie, krok po kroku, dla Twojej sytuacji."}
     ],
     cena:"397 zł", cena_label:"Jednorazowo",
-    termin:"Realizacja po przesłaniu kompletu materiałów.",
+    termin:"Termin potwierdzany przed zamówieniem na podstawie kompletu materiałów.",
     disclaimer:"Audyt online nie zastępuje projektu technicznego, oględzin na miejscu ani opinii osoby z odpowiednimi uprawnieniami.",
     gwarancja:"Jeśli po otrzymaniu analizy uznasz, że nie wniosła wartości — napisz. Sytuacje rozwiązujemy indywidualnie.",
     limitacja:"Realizuję ograniczoną liczbę audytów tygodniowo.",
     cta_main:"Zamów audyt",
-    cta_sub:"Wysyłasz zdjęcia, projekt, wycenę. Otrzymujesz nagranie wideo z analizą.",
+    cta_sub:"Przycisk otwiera wiadomość e-mail. Wysyłasz zdjęcia, projekt, wycenę. Otrzymujesz nagranie wideo z analizą.",
     testimoniale_label:"Co najczęściej słyszę od inwestorów",
     testimoniale:[
       {tekst:"Po analizie dopytaliśmy ekipę o kilka rzeczy, na które wcześniej w ogóle nie zwracaliśmy uwagi."},
@@ -1596,7 +1596,7 @@ const DATA = {
   }
 };
 
-const AUDYT_LINK = "[WSTAW_LINK_DO_GOOGLE_FORMS_LUB_STRIPE]";
+const AUDYT_LINK = "mailto:arkadiuszbunkowski@gmail.com?subject=Audyt%20Wideo%20Przed%20Remontem";
 const STORAGE_KEY = "lazienkaNaLata_v1";
 const FLAGS_KEY = "lazienkaNaLata_flags_v1";
 const NOTES_KEY = "lazienkaNaLata_dziennik_v1";
@@ -2080,8 +2080,6 @@ document.addEventListener('keydown',e=>{
 });
 
 // AUDYT CTA
-function isPlaceholder(l){if(!l||typeof l!=='string')return true;const t=l.trim();if(t==='')return true;if(/^[\[\{<]/.test(t))return true;if(/PLACEHOLDER|TODO|TUTAJ_WSTAW|TU_WKLEJ|WSTAW_LINK/i.test(t))return true;if(!/^(https?:|mailto:)/i.test(t))return true;return false}
-document.addEventListener('click',e=>{const c=e.target.closest('#audyt-cta');if(!c)return;if(isPlaceholder(AUDYT_LINK)){e.preventDefault();showToast('Link zostanie dodany w wersji produkcyjnej.')}});
 
 // TRYB BUDOWA
 const toggleBudowa=$('#toggle-budowa');

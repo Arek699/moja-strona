@@ -650,6 +650,12 @@ html.js .reveal.in{opacity:1;transform:none}
 #test-inwestora input[type=radio] {width:20px;height:20px;flex-shrink:0}
 #test-inwestora input[type=text],#test-inwestora input[type=date],#test-inwestora textarea {display:block;width:100%;box-sizing:border-box;background:#fff;color:#172840;border:1px solid #a58b55;border-radius:8px;padding:12px;font:inherit;margin:8px 0 18px}
 #test-inwestora .ti-rule {border-left:3px solid #b99a57;padding:16px;line-height:1.7}
+/* Audit lists use a light surface in every interaction state. */
+#audyt .checklist { background: var(--papier); border-radius: 12px; }
+#audyt .check:hover, #audyt .check:focus-within { background: #eae3d5; }
+#audyt .check .txt strong, #audyt .check.done .txt strong { color: var(--granat); }
+#audyt .block > .lead { color: var(--krem); }
+.check[role="checkbox"]:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 </style>
 </head>
 <body>
@@ -963,10 +969,14 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Czy robisz hydroizolację dwuwarstwową, na dwa kolory?</p></div>
-            <div class="q"><div class="qm">?</div><p>Jakim klejem kleisz gres na ścianę — C2TE, C2TES1, czy C2TES2? Szczegóły należy dopasować do projektu, systemu producenta, umowy i warunków budynku.</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy robisz pisemną próbę ciśnieniową instalacji wodnej?</p></div>
-            <div class="q"><div class="qm">?</div><p>Co konkretnie obejmuje gwarancja — robocizna, materiały, oba?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy podasz mi swój NIP, żebym sprawdził działalność w CEIDG?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy mogę zobaczyć dwie zakończone realizacje osobiście — nie ze zdjęć?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy wycena ma rozbicie na pozycje (robocizna, materiał, demontaż, hydraulika, elektryka) — czy ryczałt?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakie kary umowne za zwłokę z winy wykonawcy proponujesz w umowie?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zgadzasz się na rozłożenie płatności: 20–30% zaliczki, druga transza po hydroizolacji, reszta po odbiorze?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jaką gwarancję dajesz: 24, 36 miesięcy, czy więcej? Z jaką procedurą zgłoszenia?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobisz foto-dokumentację etapów ukrytych (rury, hydroizolacja, klej) i prześlesz mi do chmury?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy prace dodatkowe wyceniasz wyłącznie pisemnym aneksem przed wykonaniem?</p></div>
           </div>
         </div>
       </div>
@@ -1046,10 +1056,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Czy zabezpieczacie podłogi w korytarzu folią i kartonem?</p></div>
-            <div class="q"><div class="qm">?</div><p>Gdzie wynosicie gruz — na jakie wysypisko, z fakturą?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy pracuje ten sam skład przez cały remont, czy się zmieniacie?</p></div>
-            <div class="q"><div class="qm">?</div><p>Jakie godziny pracy planujecie? Czy w soboty?</p></div>
+            <div class="q"><div class="qm">?</div><p>Kiedy odbieracie materiał i czy będę przy odbiorze, żeby sprawdzić numery partii płytek?</p></div>
+            <div class="q"><div class="qm">?</div><p>Kto odpowiada za wywóz gruzu i jaką dostanę fakturę z wysypiska?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobicie foto-dokumentację stanu przed remontem — z datą?</p></div>
+            <div class="q"><div class="qm">?</div><p>Komu przekazuję klucze — kto formalnie odbiera odpowiedzialność za mieszkanie?</p></div>
           </div>
         </div>
       </div>
@@ -1117,7 +1127,7 @@ html.js .reveal.in{opacity:1;transform:none}
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Ciśnienie wody zmierzone manometrem</strong><span>Powyżej 5 bar = potrzebny reduktor. To podstawa, której większość ekip nie sprawdza.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Rozdzielacz w skrytce z dostępem rewizyjnym</strong><span>Nie zamurowany na amen. Za 5 lat będziesz wdzięczny.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Zawory odcinające do każdego punktu</strong><span>Umywalka, prysznic, wanna, WC, pralka. Możesz odciąć JEDEN bez zamykania całej wody.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Pisemna próba ciśnieniowa</strong><span>Min. 10 bar, min. 24h, spadek zarejestrowany. Bez tego nie idziesz dalej. Szczegóły należy dopasować do projektu, systemu producenta, umowy i warunków budynku.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Protokół próby szczelności instalacji</strong><span>Przed zakryciem poproś o protokół z datą i wynikiem próby wykonanej przez instalatora zgodnie z projektem oraz instrukcją zastosowanego systemu.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Foto/wideo trasy rur PRZED zabudową</strong><span>Każda bruzda, każde połączenie. Zapisz w chmurze.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Bateria podtynkowa w skrzynce montażowej</strong><span>Wymiana w przyszłości bez kucia ściany.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Połączenia rur zaciskane systemowo</strong><span>Nie skręcane teflonem „na siłę".</span></span></li>
@@ -1133,10 +1143,13 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż zdjęcia rur z dwóch ostatnich realizacji.</p></div>
-            <div class="q"><div class="qm">?</div><p>Jakim manometrem mierzyłeś ciśnienie? Jaki wynik?</p></div>
-            <div class="q"><div class="qm">?</div><p>Próba ciśnieniowa: na ile bar, ile godzin, jakie spadki?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy bateria podtynkowa idzie w skrzynce montażowej, czy bezpośrednio w bruździe?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakie ciśnienie wody zmierzyliście manometrem? Czy potrzebny będzie reduktor?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy rozdzielacz montujecie w skrytce rewizyjnej z dostępem bez kucia?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy będą zawory odcinające do każdego punktu osobno?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jak wygląda procedura próby ciśnieniowej? Na ile bar, ile godzin, czy będzie pisemny protokół?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobicie foto/wideo trasy rur przed zabudową i prześlecie mi do chmury?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy bateria podtynkowa idzie w skrzynce montażowej, żeby można ją wymienić bez kucia?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim systemem łączycie rury — zaciskanym, zgrzewanym, lutowanym?</p></div>
           </div>
         </div>
       </div>
@@ -1198,12 +1211,12 @@ html.js .reveal.in{opacity:1;transform:none}
           </div>
           <ul class="checklist">
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Spadek pod prysznicem 1,5–2%</strong><span>1,5–2 cm na każdy metr. Sprawdzone niwelatorem laserowym, nie „na oko".</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Test wodą PRZED położeniem płytek</strong><span>Wiadro wody na świeży jastrych — płynie pod kratkę bez kałuż.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Kontrola spadku i odpływu przed płytkami</strong><span>Poproś ekipę o pomiar spadku. Próbę wodą wykonuje ekipa na etapie dopuszczonym przez system, po wymaganym dojrzewaniu warstw.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Test wodą PO położeniu płytek</strong><span>Drugie wiadro. Po 30 sekundach nie ma kałuż większych niż moneta.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Odpływ uszczelniony mankietem systemowym</strong><span>Nie tylko silikonem. To słaby punkt całego systemu hydroizolacji.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Kratka zlicowana z płytką</strong><span>Bez wystającej ramki, bez wgłębienia, w którym stoi woda.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Syfon dostępny do czyszczenia</strong><span>Przez kratkę. Nie zalany silikonem na amen.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Stelaż WC do nośnej ściany</strong><span>Nie do ścianki działowej z kartongipsu „na luzie".</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Stelaż WC zamocowany zgodnie z instrukcją modelu</strong><span>Sprawdź model, dopuszczoną konstrukcję i punkty mocowania przed zabudową. Ścianka lekka jest możliwa, jeśli dany system ją dopuszcza.</span></span></li>
           </ul>
           <div class="progress-wrap"><span class="progress-txt">0%</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
         </div>
@@ -1216,10 +1229,11 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż mi laserem, gdzie jest najniższy punkt w strefie mokrej.</p></div>
-            <div class="q"><div class="qm">?</div><p>Wylej teraz wiadro wody — pokażmy razem, że nigdzie nie stoi.</p></div>
-            <div class="q"><div class="qm">?</div><p>Jak masz zabezpieczone przejście odpływu — mankietem systemowym?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czym zmierzyłeś spadek — niwelatorem, laserem, czy poziomicą długą?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim narzędziem mierzycie spadek — niwelator laserowy czy poziomica?</p></div>
+            <div class="q"><div class="qm">?</div><p>Kiedy i jak sprawdzicie odpływ zgodnie z zastosowanym systemem?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim mankietem uszczelniacie odpływ — systemowym producenta, czy tylko silikonem?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy kratka odpływowa zostanie zlicowana z płytką, bez wystającej ramki?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jaki model stelaża i jaki sposób mocowania przewiduje jego instrukcja?</p></div>
           </div>
         </div>
       </div>
@@ -1317,8 +1331,8 @@ html.js .reveal.in{opacity:1;transform:none}
             <div><h3>Co sprawdzić.</h3><div class="sub">Punkty kontrolne</div></div>
           </div>
           <ul class="checklist">
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Folia w płynie DWUWARSTWOWO, dwa kolory</strong><span>Niebieska + szara. To nie stylizacja — to kontrola pokrycia gołym okiem.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Druga warstwa po wyschnięciu pierwszej</strong><span>4–6 godzin między warstwami, zgodnie z kartą techniczną producenta.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Hydroizolacja zgodna z wybranym systemem</strong><span>Sprawdź kartę techniczną, liczbę i grubość warstw oraz wymagane taśmy i mankiety. Poproś o zdjęcia przed zakryciem.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Przerwy technologiczne zgodne z kartą produktu</strong><span>Sprawdź wymagany odstęp przed kolejną warstwą i czas do układania płytek w warunkach wykonania.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Wywinięcie na ściany min. 20–30 cm</strong><span>W strefie mokrej. W pełnej kabinie — do dwóch metrów lub do sufitu.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Cała podłoga, nie tylko prysznic</strong><span>Pełna hydroizolacja podłogi w łazience. Pralka, awaria baterii — wody nie obchodzi „strefa mokra".</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Taśmy systemowe w narożnikach</strong><span>Wewnętrznych i zewnętrznych. Wklejone w pierwszą warstwę, przykryte drugą.</span></span></li>
@@ -1337,10 +1351,13 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż mi gołym okiem, gdzie pierwsza warstwa, gdzie druga — chcę zobaczyć różnicę koloru.</p></div>
-            <div class="q"><div class="qm">?</div><p>Jaką taśmę systemową stosujesz w narożnikach? Pokaż etykietę.</p></div>
-            <div class="q"><div class="qm">?</div><p>Kto jest producentem twojej hydroizolacji? Pokaż mi karty techniczne.</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy klej, który położysz na płytki, jest z tej samej linii systemowej?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim systemem robicie hydroizolację? Mapei, Sopro, Atlas, Schomburg, Kreisel — który?</p></div>
+            <div class="q"><div class="qm">?</div><p>Ile warstw, jaką grubość i jakie przerwy przewiduje karta techniczna?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jak wysoko wywijacie hydroizolację na ściany w strefie mokrej?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy hydroizolujecie CAŁĄ podłogę, czy tylko strefę mokrą?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakie taśmy systemowe używacie w narożnikach?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakie mankiety na rurach — systemowe, czy tylko silikon?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobicie foto każdej warstwy z datą?</p></div>
           </div>
         </div>
       </div>
@@ -1370,8 +1387,8 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="seal"></div>
           <div class="lbl">Decyzja zespołu</div>
           <h3>Jeśli zapamiętasz JEDEN punkt — <em>niech to będzie ten.</em></h3>
-          <p><strong>Żądaj dwukolorowej hydroizolacji.</strong></p>
-          <p>Dwa różne kolory są wprost stworzone po to, żeby ty — inwestor — zobaczył gołym okiem, czy druga warstwa pokrywa wszystko. Każdy żółty prześwit zobaczysz z trzech metrów.</p>
+          <p><strong>Poproś o kartę techniczną hydroizolacji.</strong></p>
+          <p>Porównaj liczbę i grubość warstw oraz przerwy z kartą produktu. Różne kolory mogą być cechą konkretnego rozwiązania.</p>
           <p>To tańsze niż jakiekolwiek ubezpieczenie i lepsze niż każda gwarancja.</p>
         </div>
       </div>
@@ -1416,10 +1433,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Klejenie na PEŁNĄ pacę zębatą</strong><span>Nie na cztery placki. Pokrycie min. 80%, w strefie mokrej 100%.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Back-buttering przy płytkach 60×60+</strong><span>Klej i na podłoże, i na tylną stronę płytki. Bez tego — pustki gwarantowane.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>System poziomujący przy wielkoformatach</strong><span>Kliny, śruby. Przy 60×120+ absolutnie obowiązkowy.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Klej dobrany do rodzaju płytek</strong><span>Gres C1, mrozoodporny C2, wielkoformat C2TES1. Pytaj o klasę kleju z opakowania.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Klej dobrany do rodzaju płytek</strong><span>Sprawdź kartę kleju i wymagania dla płytki, podłoża, formatu i warunków użytkowania.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Dylatacje w narożach</strong><span>Na łączeniu ściana-podłoga i ściana-ściana. Bez dylatacji fugi pękną w pierwszym sezonie grzewczym.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Sprawdzenie kątów 90° po pierwszym rzędzie</strong><span>Błąd 5 mm na metrze rośnie do 5 cm na pięciu metrach.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Próba dźwięku drugiego dnia</strong><span>Klucz, moneta. Opukaj losowo 10 płytek. Głuche „buc" = brak przyczepności.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Kontrola kąta i przebiegu pierwszego rzędu</strong><span>Sprawdź kąt kątownikiem lub laserem według układu płytek. Przykład odchylenia od linii: 5 mm na metr przy stałym kierunku daje 25 mm (2,5 cm) po 5 m.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Wyjaśnienie nietypowego odgłosu płytek</strong><span>Zaznacz miejsca, w których odgłos się różni, i poproś o ocenę wykonania. Sam odgłos nie przesądza o przyczepności.</span></span></li>
           </ul>
           <div class="progress-wrap"><span class="progress-txt">0%</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
         </div>
@@ -1432,10 +1449,12 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż mi tylną stronę przyklejonej płytki na innej budowie — chcę zobaczyć pokrycie kleju.</p></div>
-            <div class="q"><div class="qm">?</div><p>Jaka paca zębata — 8, 10, czy 12 mm?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy stosujesz back-buttering przy wielkoformatach?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy mogę przyjść drugiego dnia po klejeniu i opukać kilka płytek?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jaki klej przewiduje producent dla tej płytki, podłoża i warunków użytkowania?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy klejenie idzie na pełną pacę zębatą, z pokryciem min. 80%?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy smarujecie też spód płytki klejem przy 60×60 i większych?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim systemem poziomujecie wielkoformat — kliny, śruby?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zostawiacie dylatacje w narożach ściana-podłoga i ściana-ściana?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jak sprawdzicie wykonanie okładziny i wyjaśnicie ewentualne różnice odgłosu?</p></div>
           </div>
         </div>
       </div>
@@ -1475,7 +1494,7 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="lbl">Decyzja zespołu</div>
           <h3>Idź na budowę DWA razy <em>podczas klejenia płytek.</em></h3>
           <p>Pierwszy raz w trakcie: zobacz pacę zębatą, zobacz rozprowadzanie kleju, zobacz back-buttering.</p>
-          <p>Drugi raz drugiego dnia: weź klucz albo monetę, opukaj losowo 10 płytek. Trzy dają „głuchy" dźwięk? <strong>To nie inwestycja — to katastrofa pod twoim parkietem za pół roku.</strong></p>
+          <p>Nietypowy odgłos zapisz jako uwagę odbiorową i poproś ekipę o wyjaśnienie sposobu wykonania.</p>
         </div>
       </div>
     </section>
@@ -1516,11 +1535,11 @@ html.js .reveal.in{opacity:1;transform:none}
             <div><h3>Co sprawdzić.</h3><div class="sub">Punkty kontrolne</div></div>
           </div>
           <ul class="checklist">
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Test kartką A5 w kanale</strong><span>Kartka musi się utrzymać sama. Jeśli odpada — masz problem konstrukcyjny.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Wentylator z czujnikiem wilgotności</strong><span>Albo z opóźnieniem 3–15 min po wyłączeniu światła. W łazience bez okna — obowiązkowo.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Drzwi z podcięciem 1,5–2,5 cm</strong><span>Albo z kratką nawiewną. Bez tego powietrze nie ma jak wejść do łazienki.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Klapa zwrotna w wentylatorze</strong><span>Żeby z kanału nie wracało zimne powietrze i zapachy.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Działa przy zamkniętych drzwiach i oknach</strong><span>To test, który możesz zrobić na odbiorze. Kartka A5.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Rozpoznanie wentylacji przed zmianami</strong><span>Ustal z administracją lub właściwym specjalistą, jaki system działa w budynku i jak sprawdzić jego działanie.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Ocena dopuszczalności wentylatora</strong><span>Przed montażem poproś specjalistę o sprawdzenie kanału, nawiewu i urządzeń spalających paliwo. Przy określonych urządzeniach z grawitacyjnym odprowadzeniem spalin wyciąg mechaniczny może być niedopuszczalny.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Dopływ powietrza do łazienki</strong><span>Potwierdź wymagane otwory w drzwiach lub inne rozwiązanie wynikające z projektu i przepisów.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Osprzęt zgodny z rodzajem wentylacji</strong><span>Jeśli specjalista dopuści mechaniczny wyciąg, potwierdź z nim również sposób montażu i dobór osprzętu.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Sprawdzenie wentylacji przy odbiorze</strong><span>Poproś o udokumentowane sprawdzenie działania w warunkach przewidzianych dla zastosowanego systemu.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Kanał wentylacyjny niezablokowany</strong><span>Często ekipa upycha tam folię lub gruz i zapomina wyciągnąć.</span></span></li>
           </ul>
           <div class="progress-wrap"><span class="progress-txt">0%</span><div class="progress-bar"><div class="progress-fill"></div></div></div>
@@ -1534,10 +1553,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Jak sprawdzasz ciąg kanału przed montażem wentylatora?</p></div>
-            <div class="q"><div class="qm">?</div><p>Jaki model wentylatora? Czy z czujnikiem wilgotności?</p></div>
-            <div class="q"><div class="qm">?</div><p>Jak rozwiązany jest nawiew — podcięcie drzwi, kratka? Zakres i sposób zapewnienia nawiewu należy dopasować do drzwi, projektu, wentylacji i aktualnych wymagań.</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy testujesz po remoncie, że wentylacja działa przy zamkniętych oknach?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jaki rodzaj wentylacji jest w budynku i kto sprawdzi jej działanie?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy specjalista potwierdził dopuszczalność wentylatora w tej instalacji?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jak zostanie zapewniony dopływ powietrza do łazienki?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jak udokumentujecie sprawdzenie wentylacji przy odbiorze?</p></div>
           </div>
         </div>
       </div>
@@ -1547,7 +1566,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="flags reveal">
           <div class="flag"><div class="fi">⚠</div><div class="ft"><strong>Drzwi bez podcięcia</strong><span>„Pan w salonie nie chce widzieć dziury". To błąd techniczny, nie estetyczny.</span></div></div>
           <div class="flag"><div class="fi">⚠</div><div class="ft"><strong>„Wentylacja jest, bo jest kratka"</strong><span>Kratka to nie wentylacja. Wentylacja to ciąg.</span></div></div>
-          <div class="flag"><div class="fi">⚠</div><div class="ft"><strong>Wentylator na obwodzie lampy bez opóźnienia</strong><span>Wyłączasz światło — kończy się ciąg w momencie największej wilgotności po prysznicu.</span></div></div>
+          <div class="flag"><div class="fi">⚠</div><div class="ft"><strong>Wentylator zamontowany bez oceny instalacji</strong><span>Poproś o ocenę kanału, nawiewu i urządzeń spalających paliwo przed zmianą wentylacji.</span></div></div>
         </div>
       </div>
 
@@ -1555,9 +1574,8 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="decyzja reveal">
           <div class="seal"></div>
           <div class="lbl">Decyzja zespołu</div>
-          <h3>Domowy test kartką. <em>Pięć minut. Decyduje o wszystkim.</em></h3>
-          <p>Kartka A5. Otwórz prysznic na minutę dla wytworzenia pary. Zamknij drzwi i okno. Włącz wentylator. Przyłóż kartkę pionowo do kratki.</p>
-          <p>Kartka musi się utrzymać sama przez pełne 10 sekund. Jeśli odpada — masz albo zablokowany kanał, albo brak nawiewu. Znajdziesz to w 5 minut. <strong>Po wprowadzeniu się — znajdziesz to w grzybie.</strong></p>
+          <h3>Jak odebrać wentylację</h3>
+          <p>Ustal sposób sprawdzenia z właściwym specjalistą. Test kartką może dać orientacyjną informację o kierunku przepływu, ale nie potwierdza wydajności ani bezpieczeństwa instalacji.</p>
         </div>
       </div>
     </section>
@@ -1617,10 +1635,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż mi tubę silikonu — chcę zobaczyć oznaczenie sanitary i fungicide.</p></div>
-            <div class="q"><div class="qm">?</div><p>Czym wygładzasz silikon? Szpachelką czy palcem? Na sucho czy na mokro?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy używasz taśmy malarskiej przed aplikacją?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy w narożnikach ścian dajesz fugę czy silikon?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jakim silikonem fugujecie narożniki — sanitarny z fungicydem?</p></div>
+            <div class="q"><div class="qm">?</div><p>Po jakim czasie od fugowania nakładacie silikon?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy używacie taśmy malarskiej po obu stronach?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy w narożnikach ścian dajecie silikon, czy fugę?</p></div>
           </div>
         </div>
       </div>
@@ -1693,7 +1711,7 @@ html.js .reveal.in{opacity:1;transform:none}
           <ul class="checklist">
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Test wodą wszystkich punktów po 2 minuty</strong><span>Każda umywalka, prysznic, wanna, WC, podłączenie pralki. Po kolei.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Druga próba ciśnieniowa pisemnie</strong><span>Powtórzona przy tobie. Parametry i czas potwierdzone na papierze.</span></span></li>
-            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Próba dźwięku CAŁEJ powierzchni płytek</strong><span>Klucz lub moneta. Każda głucha = jedna naprawa.</span></span></li>
+            <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Wyjaśnienie uwag dotyczących okładziny</strong><span>Zapisz miejsca z widocznymi nieprawidłowościami lub nietypowym odgłosem i uzgodnij sposób oceny z wykonawcą.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Test wentylacji kartką A5</strong><span>Przy zamkniętych drzwiach i oknach.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Pomiar pionu wszystkich ścian</strong><span>Łata 2-metrowa, poziomica. Max 2 mm na metr.</span></span></li>
             <li class="check"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span><span class="txt"><strong>Pisemny protokół z listą uwag</strong><span>I terminem ich usunięcia. Bez tego nie podpisujesz.</span></span></li>
@@ -1711,10 +1729,11 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Pokaż mi pisemny wynik drugiej próby ciśnieniowej.</p></div>
-            <div class="q"><div class="qm">?</div><p>Pokaż mi foto-dokumentację rur, hydroizolacji i kleju pod płytkami.</p></div>
-            <div class="q"><div class="qm">?</div><p>Co dokładnie obejmuje gwarancja przez 24 miesiące?</p></div>
-            <div class="q"><div class="qm">?</div><p>Jaki jest czas reakcji na zgłoszenie awarii w okresie gwarancji?</p></div>
+            <div class="q"><div class="qm">?</div><p>Robimy razem test wodą wszystkich punktów po 2 minuty?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobicie drugą próbę ciśnieniową przy mnie?</p></div>
+            <div class="q"><div class="qm">?</div><p>Czy zrobimy razem próbę dźwięku całej powierzchni płytek?</p></div>
+            <div class="q"><div class="qm">?</div><p>Mam tolerancję pionu ścian na piśmie w umowie?</p></div>
+            <div class="q"><div class="qm">?</div><p>Jaki termin usunięcia uwag z protokołu odbioru proponujecie?</p></div>
           </div>
         </div>
       </div>
@@ -1799,10 +1818,10 @@ html.js .reveal.in{opacity:1;transform:none}
             <h2 class="title">Pytania, które oddzielają <em>fachowca od amatora.</em></h2>
           </div>
           <div class="questions reveal">
-            <div class="q"><div class="qm">?</div><p>Jaki schemat płatności proponujesz w umowie?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy zgadzasz się na kaucję gwarancyjną 5–10% przez 6 miesięcy? Szczegóły należy dopasować do projektu, systemu producenta, umowy i warunków budynku.</p></div>
-            <div class="q"><div class="qm">?</div><p>Jak rozliczane są prace dodatkowe poza wyceną?</p></div>
-            <div class="q"><div class="qm">?</div><p>Czy faktury są wystawiane na każdą transzę?</p></div>
+            <div class="q"><div class="qm">?</div><p>Zgadzasz się na zaliczkę 20–30% i resztę w transzach po etapach?</p></div>
+            <div class="q"><div class="qm">?</div><p>Akceptujesz kaucję gwarancyjną 5–10% wstrzymaną na 6–12 miesięcy?</p></div>
+            <div class="q"><div class="qm">?</div><p>Każdą płatność dokumentujemy fakturą VAT lub rachunkiem?</p></div>
+            <div class="q"><div class="qm">?</div><p>Każda praca dodatkowa wyłącznie pisemnym aneksem?</p></div>
           </div>
         </div>
       </div>
@@ -1852,7 +1871,7 @@ html.js .reveal.in{opacity:1;transform:none}
         <div class="kicker">Wzór do rozmowy</div>
         <h2 class="title">Przykładowy bezpieczny harmonogram płatności.</h2>
         <div class="steps cols2 reveal">
-          <div class="step"><div class="sn">1</div><div class="sc"><strong>Start / rezerwacja terminu</strong><p>10–20%</p></div></div>
+          <div class="step"><div class="sn">1</div><div class="sc"><strong>Start / rezerwacja terminu</strong><p>10% zaliczki wliczonej w całkowitą cenę</p></div></div>
           <div class="step"><div class="sn">2</div><div class="sc"><strong>Po demontażu i przygotowaniu</strong><p>10%</p></div></div>
           <div class="step"><div class="sn">3</div><div class="sc"><strong>Po hydraulice i próbie</strong><p>20%</p></div></div>
           <div class="step"><div class="sn">4</div><div class="sc"><strong>Po hydroizolacji</strong><p>20%</p></div></div>
@@ -1944,23 +1963,13 @@ html.js .reveal.in{opacity:1;transform:none}
           <div class="ec-item"><div class="ec-lbl">Dlaczego to ważne</div><p>Na początku problem może wyglądać niewinnie. W strefie mokrej taki objaw może oznaczać, że woda zaczęła pracować pod płytkami albo w ścianie.</p></div>
           <div class="ec-item"><div class="ec-lbl">Co ma zrobić inwestor</div><p>Nie traktuj tego jak kosmetyki. Zapytaj, dlaczego fuga pęka, dlaczego płytki się wypychają i czy problem nie idzie głębiej niż sama powierzchnia.</p></div>
         </div>
-        <!-- WSTAW_ZDJECIE_GREENFORD_2_TUTAJ -->
-        <figure class="foto-ph reveal" style="margin-bottom:14px">
-          <div class="fi">▣</div>
-          <strong>Zdjęcie 2 — Co wyszło po skuciu</strong>
-          <span>[miejsce na zdjęcie edukacyjne — do podpięcia]</span>
-        </figure>
+        <h3>Co wyszło po skuciu</h3>
         <div class="ec-grid" style="margin-bottom:28px">
           <div class="ec-item"><div class="ec-lbl">Co widać</div><p>Płytki klejone punktowo i brak warstwy hydroizolacji w strefie mokrej.</p></div>
           <div class="ec-item"><div class="ec-lbl">Dlaczego to ważne</div><p>To, co było niewidoczne pod płytkami, zdecydowało o skali naprawy.</p></div>
           <div class="ec-item"><div class="ec-lbl">Co ma zrobić inwestor</div><p>Przed zakryciem prac żądaj zdjęć hydroizolacji, narożników, mankietów i sposobu klejenia płytek.</p></div>
         </div>
-        <!-- WSTAW_ZDJECIE_GREENFORD_3_TUTAJ -->
-        <figure class="foto-ph reveal" style="margin-bottom:14px">
-          <div class="fi">▣</div>
-          <strong>Zdjęcie 3 — Odbudowa ściany</strong>
-          <span>[miejsce na zdjęcie edukacyjne — do podpięcia]</span>
-        </figure>
+        <h3>Odbudowa ściany</h3>
         <div class="ec-grid" style="margin-bottom:28px">
           <div class="ec-item"><div class="ec-lbl">Co widać</div><p>Ściana wykonana od nowa, z kolejnymi etapami: przygotowaniem, hydroizolacją i poprawnym klejeniem płytek.</p></div>
           <div class="ec-item"><div class="ec-lbl">Dlaczego to ważne</div><p>Czasem naprawa dwóch płytek nie rozwiązuje problemu. Trzeba usunąć przyczynę, a nie tylko objaw.</p></div>
@@ -1995,7 +2004,7 @@ html.js .reveal.in{opacity:1;transform:none}
             </div>
             <div class="ec-cost">
               <div><div class="cost-lbl">Szacowany koszt napraw i szkód</div><div class="cost-num">28 000 zł</div></div>
-              <div class="ec-lekcja"><div class="ll">Lekcja</div><p>Dwukolorowa hydroizolacja + foto każdej warstwy z datą + pełna podłoga, nie tylko prysznic.</p></div>
+              <div class="ec-lekcja"><div class="ll">Lekcja</div><p>Sprawdź zakres i wykonanie hydroizolacji zgodnie z zastosowanym systemem. Zrób zdjęcia przed zakryciem.</p></div>
             </div>
           </div>
         </div>
@@ -2075,7 +2084,7 @@ html.js .reveal.in{opacity:1;transform:none}
             </div>
             <div class="ec-cost">
               <div><div class="cost-lbl">Szacowany koszt / strata</div><div class="cost-num">4 500 zł</div></div>
-              <div class="ec-lekcja"><div class="ll">Lekcja</div><p>Test kartką A5 PRZED odbiorem. Podcięcie drzwi 1,5–2,5 cm wpisane w umowę.</p></div>
+              <div class="ec-lekcja"><div class="ll">Lekcja</div><p>Ustal dopływ powietrza i sposób odbioru wentylacji przed rozpoczęciem robót.</p></div>
             </div>
           </div>
         </div>
@@ -2419,7 +2428,7 @@ Pozdrawiam.</div>
             <div class="price-box reveal">
               <div class="pv">397 zł</div>
               <div class="pl">Analiza indywidualna</div>
-              <div class="pr">Realizacja: do 48h od opłaty</div>
+              <div class="pr">Termin potwierdzany przed zamówieniem</div>
             </div>
             <div class="cta-btns">
               <!-- WSTAW_LINK_PLATNOSCI_TUTAJ (np. Stripe). Domyślnie kieruje na e-mail zamówienia. -->
@@ -2450,7 +2459,7 @@ Pozdrawiam.</div>
           <h2 class="title" style="text-align:center;color:var(--krem);margin-bottom:36px">Cztery kroki. <em>Pięć minut pracy.</em></h2>
           <div class="audyt-steps reveal">
             <div class="as"><div class="asn">01</div><div class="asc"><strong>Wysyłasz materiały</strong><p>Zdjęcia, projekt, wycenę, pytania. Email, WhatsApp — jak ci wygodnie.</p></div></div>
-            <div class="as"><div class="asn">02</div><div class="asc"><strong>Ja analizuję</strong><p>Spokojnie, krok po kroku. 2–3 dni robocze.</p></div></div>
+            <div class="as"><div class="asn">02</div><div class="asc"><strong>Ja analizuję</strong><p>Termin realizacji potwierdzam po otrzymaniu kompletu materiałów.</p></div></div>
             <div class="as"><div class="asn">03</div><div class="asc"><strong>Nagrywam wideo</strong><p>15–30 minut. Mówię to, co powiedziałbym własnemu bratu.</p></div></div>
             <div class="as"><div class="asn">04</div><div class="asc"><strong>Dostajesz link</strong><p>Prywatne nagranie. Oglądasz, kiedy chcesz, ile razy chcesz.</p></div></div>
           </div>
@@ -2548,7 +2557,7 @@ Pozdrawiam.</div>
 
       <section class="quote-band" style="background:transparent">
         <div class="block tight">
-          <blockquote>Trzy ekipy. Trzy wyceny. Jedna decyzja, która zostanie z tobą na 20 lat. Daj mi 48 godzin, zanim ją podejmiesz.</blockquote>
+          <blockquote>Trzy ekipy. Trzy wyceny. Jedna decyzja, która zostanie z tobą na 20 lat. Prześlij materiały przed podjęciem decyzji.</blockquote>
           <cite>— Arkadiusz Bunkowski</cite>
         </div>
       </section>
@@ -2556,7 +2565,7 @@ Pozdrawiam.</div>
 <div class="block">
           <div class="kicker center">Co dalej</div>
           <h2 class="title" style="text-align:center;color:var(--krem)">Co dalej?</h2>
-          <p class="audyt-desc" style="text-align:center;max-width:700px;margin:0 auto">Jeśli chcesz tylko sprawdzić jedną konkretną sytuację — wybierz Audyt Wideo Przed Remontem™. Jeśli chcesz przejść cały remont krok po kroku — kolejnym etapem jest pełny System Inwestora Łazienka Na Lata™.</p>
+          <p class="audyt-desc" style="text-align:center;max-width:700px;margin:0 auto">Ten przewodnik jest częścią Twojego Systemu Inwestora. Wróć do etapu, na którym jest remont, i zapisz kwestie do ustalenia z ekipą. Jeśli potrzebujesz indywidualnej analizy materiałów, skorzystaj z Audytu Wideo.</p>
         </div>
 
             <!-- KONTAKT -->
@@ -2571,7 +2580,7 @@ Pozdrawiam.</div>
             <div class="kline"><span class="ka">►</span> <a href="https://arkadiuszbunkowski.online" target="_blank" rel="noopener">arkadiuszbunkowski.online</a></div>
             <div class="kfin">
               <div class="kp">AUDYT WIDEO PRZED REMONTEM ŁAZIENKI™</div>
-              <div class="kpp">397 zł analiza indywidualna / 48h</div>
+              <div class="kpp">397 zł · analiza indywidualna</div>
             </div>
           </div>
           <div class="cta-btns">
@@ -2665,7 +2674,20 @@ document.documentElement.className += ' js';
       if(txt)txt.textContent=pct+'%';
     }
     checks.forEach(function(c){
-      c.addEventListener('click',function(){c.classList.toggle('done');update();});
+      c.tabIndex = 0;
+      c.setAttribute('role','checkbox');
+      c.setAttribute('aria-checked','false');
+      function toggle(){
+        c.setAttribute('aria-checked',String(c.classList.toggle('done')));
+        update();
+      }
+      c.addEventListener('click',toggle);
+      c.addEventListener('keydown',function(event){
+        if(event.key === ' ' || event.key === 'Enter'){
+          event.preventDefault();
+          if(!event.repeat) toggle();
+        }
+      });
     });
   });
 })();
