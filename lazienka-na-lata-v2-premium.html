@@ -1085,7 +1085,7 @@ body.tryb-budowa .search input { font-size: 17px; padding: 16px 44px 16px 44px; 
     <span class="footer-legal-sep" aria-hidden="true">·</span>
     <button type="button" class="footer-legal-link" data-legal="polityka-cookies">Polityka cookies</button>
     <span class="footer-legal-sep" aria-hidden="true">·</span>
-    <a href="mailto:arkadiuszbunkowski@gmail.com" class="footer-legal-link">Kontakt</a>
+    <a href="mailto:kontakt@łazienkanalata.com" class="footer-legal-link">Kontakt</a>
   </nav>
   <p class="footer-meta">Łazienka na Lata™ · System inwestora · 2026</p>
 </footer>
@@ -1349,9 +1349,9 @@ const SCHEMATY = {
     caption: 'Spadek pod prysznicem to 1,5–2 cm różnicy poziomu na każdy metr posadzki. Bez niwelatora laserowego nie da się tego zmierzyć „na oko".'
   },
   hydroizolacja_warstwy: {
-    title: 'Hydroizolacja — dwie warstwy',
-    svg: '<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="20" y="30" fill="#c9a861" font-family="Inter" font-size="11" letter-spacing="2">WARSTWY HYDROIZOLACJI</text><rect x="40" y="160" width="300" height="20" fill="#3a3a3a"/><text x="36" y="173" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Jastrych</text><rect x="40" y="140" width="300" height="20" fill="#3d5b8a" opacity="0.85"/><text x="36" y="153" fill="#5b9eff" font-family="Inter" font-size="9" text-anchor="end">W1 (niebieska)</text><rect x="40" y="120" width="300" height="20" fill="#7a7a7a" opacity="0.85"/><text x="36" y="133" fill="#bbb" font-family="Inter" font-size="9" text-anchor="end">W2 (szara)</text><rect x="40" y="100" width="300" height="20" fill="#c9a861" opacity="0.7"/><text x="36" y="113" fill="#c9a861" font-family="Inter" font-size="9" text-anchor="end">Klej</text><rect x="40" y="80" width="300" height="20" fill="#2a2a2a" stroke="#777"/><text x="36" y="93" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Płytki</text><text x="190" y="55" fill="#6aa66a" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">✓ Dwa kolory = kontrola pokrycia</text></svg>',
-    caption: 'Pierwsza warstwa niebieska, druga szara. Gdy szara pokryje całą niebieską — masz pewność, że nigdzie nie ma przepuszczeń.'
+    title: 'Hydroizolacja — warstwy systemu',
+    svg: '<svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect width="380" height="220" fill="#0a0a0a"/><text x="20" y="30" fill="#c9a861" font-family="Inter" font-size="11" letter-spacing="2">WARSTWY HYDROIZOLACJI</text><rect x="40" y="160" width="300" height="20" fill="#3a3a3a"/><text x="36" y="173" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Jastrych</text><rect x="40" y="140" width="300" height="20" fill="#3d5b8a" opacity="0.85"/><text x="36" y="153" fill="#5b9eff" font-family="Inter" font-size="9" text-anchor="end">W1 (niebieska)</text><rect x="40" y="120" width="300" height="20" fill="#7a7a7a" opacity="0.85"/><text x="36" y="133" fill="#bbb" font-family="Inter" font-size="9" text-anchor="end">W2 (szara)</text><rect x="40" y="100" width="300" height="20" fill="#c9a861" opacity="0.7"/><text x="36" y="113" fill="#c9a861" font-family="Inter" font-size="9" text-anchor="end">Klej</text><rect x="40" y="80" width="300" height="20" fill="#2a2a2a" stroke="#777"/><text x="36" y="93" fill="#888" font-family="Inter" font-size="9" text-anchor="end">Płytki</text><text x="190" y="55" fill="#6aa66a" font-family="Inter" font-size="13" text-anchor="middle" font-weight="700">Warstwy i grubość według instrukcji</text></svg>',
+    caption: 'Schemat poglądowy. Liczba warstw, grubość i przerwy między pracami zgodnie z instrukcją zastosowanego produktu. Kolor nie potwierdza szczelności.'
   },
   wywiniecie: {
     title: 'Wywinięcie hydroizolacji',
@@ -1399,7 +1399,7 @@ const DATA = {
         {id:"03-01",title:"Ciśnienie wody zmierzone manometrem",desc:"Powyżej 5 bar — potrzebny reduktor."},
         {id:"03-02",title:"Rozdzielacz w skrytce rewizyjnej",desc:"Dostęp bez kucia ściany za 5 lat."},
         {id:"03-03",title:"Zawory odcinające do każdego punktu",desc:"Umywalka, prysznic, wanna, WC, pralka. Odcinasz jeden bez zamykania wody w całym mieszkaniu."},
-        {id:"03-04",title:"Pisemna próba ciśnieniowa",desc:"Min. 10 bar, min. 24h, spadek zarejestrowany."},
+        {id:"03-04",title:"Pisemna próba ciśnieniowa",desc:"Procedura systemu: ciśnienie, czas, wynik i wykonawca próby."},
         {id:"03-05",title:"Foto/wideo trasy rur przed zabudową",desc:"Każda bruzda, każde połączenie. Zapisane w chmurze."},
         {id:"03-06",title:"Bateria podtynkowa w skrzynce montażowej",desc:"Umożliwia wymianę bez kucia ściany."},
         {id:"03-07",title:"Połączenia rur zaciskane systemowo",desc:"Zgodnie z systemem producenta."}
@@ -1407,7 +1407,7 @@ const DATA = {
     {id:"etap-04",num:"04",name:"Odpływy i spadki",subtitle:"Woda spływa albo stoi. Trzeciej opcji nie ma.",icon:ICONS.etap_04,
       critical:true,critical_message:"Spadki ustala się PRZED położeniem płytek. Po klejeniu kałuża zostanie z Tobą na lata. Test wiadrem wody to 5 minut.",
       intro:"Problem ze spadkiem to jedna z najczęstszych reklamacji. Wiadro wody przed klejeniem płytek pokazuje wszystko.",
-      pytania_do_ekipy:["Jakim narzędziem mierzycie spadek — niwelator laserowy czy poziomica?","Czy robicie test wodą przed klejeniem płytek?","Jakim mankietem uszczelniacie odpływ — systemowym producenta, czy tylko silikonem?","Czy kratka odpływowa zostanie zlicowana z płytką, bez wystającej ramki?","Do jakiej ściany montujecie stelaż WC — nośnej czy działowej?"],
+      pytania_do_ekipy:["Jakim narzędziem mierzycie spadek — niwelator laserowy czy poziomica?","Czy robicie test wodą przed klejeniem płytek?","Jakim mankietem uszczelniacie odpływ — systemowym producenta, czy tylko silikonem?","Czy kratka odpływowa zostanie zlicowana z płytką, bez wystającej ramki?","Czy model stelaża, konstrukcja i mocowania są zgodne z instrukcją producenta?"],
       punkty:[
         {id:"04-01",title:"Spadek pod prysznicem 1,5–2%",desc:"1,5–2 cm na metr. Sprawdzone niwelatorem laserowym.",schemat:"spadek"},
         {id:"04-02",title:"Test wodą przed położeniem płytek",desc:"Wiadro wody na świeży jastrych płynie pod kratkę bez kałuż."},
@@ -1415,15 +1415,15 @@ const DATA = {
         {id:"04-04",title:"Odpływ uszczelniony mankietem systemowym",desc:"Nie tylko silikonem. Słaby punkt całego systemu."},
         {id:"04-05",title:"Kratka zlicowana z płytką",desc:"Bez wystającej ramki ani wgłębienia, w którym stoi woda."},
         {id:"04-06",title:"Syfon dostępny do czyszczenia",desc:"Przez kratkę. Bez zalewania silikonem."},
-        {id:"04-07",title:"Stelaż WC do ściany nośnej",desc:"Nie do ścianki działowej z kartongipsu."}
+        {id:"04-07",title:"Stelaż WC zgodnie z instrukcją modelu",desc:"Dobór konstrukcji i mocowań; zdjęcia przed zakryciem."}
       ]},
     {id:"etap-05",num:"05",name:"Hydroizolacja",subtitle:"Warstwa, której nie widać, a która decyduje o wszystkim.",icon:ICONS.etap_05,
       critical:true,critical_message:"To ostatnia bariera między Tobą a sąsiadem niżej. Po płytkach nie naprawisz jej bez skuwania całej łazienki.",
       intro:"Najpoważniejsze problemy w łazience są pod płytkami. Hydroizolacja to ostatnia bariera, której później nie naprawisz bez skuwania.",
-      pytania_do_ekipy:["Jakim systemem robicie hydroizolację? Mapei, Sopro, Atlas, Schomburg, Kreisel — który?","Czy nakładacie folię w płynie dwuwarstwowo — pierwsza niebieska, druga szara?","Jak wysoko wywijacie hydroizolację na ściany w strefie mokrej?","Czy hydroizolujecie CAŁĄ podłogę, czy tylko strefę mokrą?","Jakie taśmy systemowe używacie w narożnikach?","Jakie mankiety na rurach — systemowe, czy tylko silikon?","Czy zrobicie foto każdej warstwy z datą?"],
+      pytania_do_ekipy:["Jakim systemem robicie hydroizolację? Mapei, Sopro, Atlas, Schomburg, Kreisel — który?","Jak potwierdzicie liczbę warstw i grubość powłoki wymaganą dla tego produktu?","Jak wysoko wywijacie hydroizolację na ściany w strefie mokrej?","Czy hydroizolujecie CAŁĄ podłogę, czy tylko strefę mokrą?","Jakie taśmy systemowe używacie w narożnikach?","Jakie mankiety na rurach — systemowe, czy tylko silikon?","Czy zrobicie foto każdej warstwy z datą?"],
       punkty:[
-        {id:"05-01",title:"Folia w płynie dwuwarstwowo, dwa kolory",desc:"Niebieska + szara. Kontrola pokrycia gołym okiem.",schemat:"hydroizolacja_warstwy"},
-        {id:"05-02",title:"Druga warstwa po wyschnięciu pierwszej",desc:"4–6 godzin zgodnie z kartą techniczną producenta."},
+        {id:"05-01",title:"Warstwy zgodnie z instrukcją produktu",desc:"Sprawdź wymaganą liczbę warstw i grubość powłoki.",schemat:"hydroizolacja_warstwy"},
+        {id:"05-02",title:"Druga warstwa po wyschnięciu pierwszej",desc:"Czas i warunki zgodnie z kartą zastosowanego produktu."},
         {id:"05-03",title:"Wywinięcie na ściany min. 20–30 cm",desc:"W strefie mokrej. W pełnej kabinie — do dwóch metrów lub do sufitu.",schemat:"wywiniecie"},
         {id:"05-04",title:"Cała podłoga, nie tylko prysznic",desc:"Pełna hydroizolacja podłogi. Pralka i awaria baterii nie znają strefy mokrej."},
         {id:"05-05",title:"Taśmy systemowe w narożnikach",desc:"Wewnętrznych i zewnętrznych. Wklejone w pierwszą warstwę."},
@@ -1581,7 +1581,7 @@ const DATA = {
       {num:"05",title:"Nagranie wideo z omówieniem",desc:"Spokojnie, krok po kroku, dla Twojej sytuacji."}
     ],
     cena:"397 zł", cena_label:"Jednorazowo",
-    termin:"Realizacja po przesłaniu kompletu materiałów.",
+    termin:"Do 3 dni roboczych od otrzymania kompletu materiałów.",
     disclaimer:"Audyt online nie zastępuje projektu technicznego, oględzin na miejscu ani opinii osoby z odpowiednimi uprawnieniami.",
     gwarancja:"Jeśli po otrzymaniu analizy uznasz, że nie wniosła wartości — napisz. Sytuacje rozwiązujemy indywidualnie.",
     limitacja:"Realizuję ograniczoną liczbę audytów tygodniowo.",
@@ -1596,7 +1596,7 @@ const DATA = {
   }
 };
 
-const AUDYT_LINK = "[WSTAW_LINK_DO_GOOGLE_FORMS_LUB_STRIPE]";
+const AUDYT_LINK = "https://www.xn--azienkanalata-vhc.com/product-page/audyt-wideo-lazienki-standard";
 const STORAGE_KEY = "lazienkaNaLata_v1";
 const FLAGS_KEY = "lazienkaNaLata_flags_v1";
 const NOTES_KEY = "lazienkaNaLata_dziennik_v1";
