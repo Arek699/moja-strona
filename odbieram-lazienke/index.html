@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odbieram łazienkę · bezpłatna próbka · Łazienkowe SOS</title>
+<meta name="description" content="Sprawdź, jak zapisać wodę poza prysznicem, dodać zdjęcie i termin poprawki oraz pobrać notatkę z odbioru łazienki.">
+<style>
+:root{color-scheme:light;--ink:#142438;--green:#152638;--paper:#f8f6f0;--line:#ddd8cb;--muted:#536171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,940px);margin:auto;padding:20px 20px 54px}
+header{background:#10263a;color:#fff;border-radius:20px;padding:clamp(24px,6vw,48px)}
+header p{max-width:51ch;margin:12px 0 0;color:#f0f3f5}
+header small{font-weight:700;letter-spacing:.065em;color:#f4d18d}
+h1,h2,h3,p{overflow-wrap:anywhere}
+h1{font:700 clamp(38px,8vw,68px)/1.03 Georgia,serif;margin:14px 0}
+h2{font:700 clamp(25px,5vw,33px)/1.15 Georgia,serif;margin:0 0 12px}
+h3{margin:0 0 5px}
+section,article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,27px);margin-top:16px}
+article{scroll-margin-top:12px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.actions,.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+label{display:block;font-weight:650;margin-top:12px;min-width:0}
+input,textarea,select,button{font:inherit}
+input,select,textarea{width:100%;margin-top:5px;border:1px solid #87939d;border-radius:8px;color:var(--ink);background:#fff;padding:9px 10px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+button,.jump{background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;padding:9px 13px;min-height:44px;cursor:pointer;text-decoration:none}
+button.secondary,button[aria-pressed=false]{background:white;color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #497a83;outline-offset:3px}
+a{color:var(--green)}
+.jump{background:#c9a961;border-color:#c9a961;color:#122133;display:inline-flex;align-items:center;margin-top:15px}
+.chip{display:inline-block;background:#f7f0df;color:#79602c;padding:3px 9px;border-radius:6px;margin:2px 0 10px;font-size:.875rem}
+.progress{padding:10px 12px;background:#f8f4e9;border-radius:8px}
+img{display:block;max-width:100%;max-height:210px;border-radius:8px;margin-top:12px}
+[hidden]{display:none!important}
+#storage{margin-top:12px;font-size:.9rem}
+#notice{min-height:1.5em;margin-top:10px}
+@media(max-width:550px){main{padding:12px 12px 36px}.row{grid-template-columns:1fr;gap:0}}
+</style>
+<main>
+<header>
+  <small>AKADEMIA ŁAZIENKA NA LATA™ · ŁAZIENKOWE SOS</small>
+  <h1>Odbieram łazienkę</h1>
+  <p>Przejdź odbiór z ekipą. Zapisz, co widzisz, co ma zostać poprawione i kiedy sprawdzisz wynik.</p>
+  <p id="edition">Bezpłatna próbka · jedna kontrola</p>
+  <a class="jump" href="#kontrole">Przejdź do kontroli</a>
+</header>
+<section aria-labelledby="info-title">
+  <h2 id="info-title">Twój odbiór</h2>
+  <div class="row">
+    <label>Nazwa łazienki lub remontu <input id="project" maxlength="100" placeholder="Np. łazienka na parterze"></label>
+    <label>Data odbioru <input id="date" type="date"></label>
+  </div>
+  <p id="storage" class="muted" role="status">Wpisy i zdjęcia zapisują się w tej przeglądarce. Pobierz podsumowanie, żeby zachować osobną kopię.</p>
+</section>
+<section id="kontrole" aria-labelledby="checks-title">
+  <h2 id="checks-title">Kontrole odbioru</h2>
+  <p id="progress" class="progress" role="status"></p>
+  <div id="filters" class="filters" aria-label="Filtr kontroli">
+    <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+    <button type="button" data-filter="open" aria-pressed="false">Otwarte sprawy</button>
+  </div>
+  <p id="empty" hidden>Nie ma otwartych spraw. Pojawią się tu po wybraniu „Do poprawy” albo „Brak potwierdzenia”.</p>
+</section>
+<div id="cards"></div>
+<section aria-labelledby="export-title">
+  <h2 id="export-title">Podsumowanie odbioru</h2>
+  <p>Plik zawiera wszystkie kontrole, wyniki, ustalenia i dodane zdjęcia. Po otwarciu pliku możesz go wydrukować lub zapisać jako PDF z menu przeglądarki.</p>
+  <button id="export" type="button">Pobierz podsumowanie</button>
+  <p id="notice" role="status"></p>
+</section>
+<footer>
+  <p class="muted">Układ kontroli powstał na podstawie tematów z raportu Muse „Problemy po remoncie łazienki” z 12 grudnia 2026 r. Próbka pokazuje, jak zapisać jedną obserwację z odbioru łazienki i ustalenia z ekipą.</p>
+</footer>
+</main>
+<template id="card">
+  <article>
+    <h3></h3>
+    <span class="chip"></span>
+    <p class="guide"></p>
+    <p class="proof muted"></p>
+    <label>Wynik
+      <select data-field="status" aria-label="Wynik">
+        <option value="">Jeszcze do sprawdzenia</option>
+        <option value="ok">W porządku</option>
+        <option value="fix">Do poprawy</option>
+        <option value="missing">Brak potwierdzenia</option>
+        <option value="na">Nie dotyczy</option>
+      </select>
+    </label>
+    <label>Co widzę lub czego brakuje <textarea data-field="observation" maxlength="1000"></textarea></label>
+    <label>Co ustaliliśmy <textarea data-field="action" maxlength="1000" placeholder="Np. ekipa sprawdzi przeciek przy dolnym profilu"></textarea></label>
+    <div class="row">
+      <label>Kto odpowiada <input data-field="owner" maxlength="100"></label>
+      <label>Termin <input data-field="due" type="date"></label>
+    </div>
+    <label>Zdjęcie do tej kontroli <input class="photo-input" type="file" accept="image/*"></label>
+    <img hidden alt="Zdjęcie dodane do kontroli">
+    <div class="actions"><button type="button" class="remove secondary" hidden>Usuń zdjęcie</button></div>
+    <p class="photo-note muted" role="status"></p>
+    <details class="message">
+      <summary>Wiadomość do ekipy</summary>
+      <label>Tekst do skopiowania <textarea readonly></textarea></label>
+    </details>
+    <div class="follow-up" hidden>
+      <div class="row">
+        <label>Data ponownego sprawdzenia <input data-field="recheckDate" type="date"></label>
+        <label>Wynik ponownego sprawdzenia
+          <select data-field="recheck" aria-label="Wynik ponownego sprawdzenia">
+            <option value="">Do ponownego sprawdzenia</option>
+            <option value="resolved">Sprawdzone i zamknięte</option>
+            <option value="pending">Nadal otwarte</option>
+          </select>
+        </label>
+      </div>
+      <label>Co stwierdziłem po poprawce <textarea data-field="recheckNote" maxlength="1000"></textarea></label>
+    </div>
+  </article>
+</template>
+<script>
+const checks = [
+  {id:'shower', title:'Woda poza prysznicem', group:'Prysznic',
+    guide:'Przy zwykłym użyciu prysznica zobacz, czy woda pojawia się poza strefą natrysku. Zapisz, gdzie zauważyłeś ją po raz pierwszy i co wtedy było używane.',
+    proof:'Zdjęcie. Pokaż miejsce, w którym pojawiła się woda, oraz szerszy kadr kabiny. Zapisz objaw bez przypisywania przyczyny.'},
+];
+const demo = true;
+const activeChecks = demo ? checks.slice(0,1) : checks;
+const key = 'lazienka-na-lata-odbior-v1' + (demo ? '-demo' : '');
+const statusNames = {'':'Jeszcze do sprawdzenia',ok:'W porządku',fix:'Do poprawy',missing:'Brak potwierdzenia',na:'Nie dotyczy'};
+const recheckNames = {resolved:'Sprawdzone i zamknięte',pending:'Nadal otwarte'};
+const get = id => document.getElementById(id);
+let state = {project:'', date:'', items:{}};
+let filter = 'all';
+try {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved && saved.items) state = saved;
+} catch {
+  get('storage').textContent = 'Zapis w tej przeglądarce jest niedostępny. Przed zamknięciem pobierz podsumowanie.';
+}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    get('storage').textContent = 'Zapisano w tej przeglądarce. Pobierz podsumowanie, żeby zachować osobną kopię.';
+  } catch {
+    get('storage').textContent = 'Ostatnie zmiany są tylko w otwartej karcie. Pobierz podsumowanie, zanim ją zamkniesz.';
+  }
+}
+function needsFollowUp(item) {
+  return item.status === 'fix' || item.status === 'missing';
+}
+function isOpen(item) {
+  return needsFollowUp(item) && item.recheck !== 'resolved';
+}
+function paintSummary() {
+  const items = activeChecks.map(check => state.items[check.id]);
+  const reviewed = items.filter(item => item.status).length;
+  const open = items.filter(isOpen).length;
+  get('progress').textContent = 'Z wynikiem: ' + reviewed + ' z ' + items.length + ' · Otwarte sprawy: ' + open;
+  get('empty').hidden = filter !== 'open' || open > 0;
+  activeChecks.forEach(check => {
+    get(check.id).hidden = filter === 'open' && !isOpen(state.items[check.id]);
+  });
+}
+function readPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const scale = Math.min(1, 960 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',0.72));
+      } catch (error) { reject(error); }
+      finally { URL.revokeObjectURL(url); }
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Format zdjęcia jest niedostępny.'));
+    };
+    image.src = url;
+  });
+}
+function showPhoto(card, item) {
+  const image = card.querySelector('img');
+  const valid = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.photo || '');
+  if (valid) image.src = item.photo;
+  else image.removeAttribute('src');
+  image.hidden = !valid;
+  card.querySelector('.remove').hidden = !valid;
+}
+function makeCard(check) {
+  const item = state.items[check.id] ||= {};
+  const fragment = get('card').content.cloneNode(true);
+  const card = fragment.querySelector('article');
+  card.id = check.id;
+  card.querySelector('h3').textContent = check.title;
+  card.querySelector('.chip').textContent = check.group;
+  card.querySelector('.guide').textContent = check.guide;
+  card.querySelector('.proof').textContent = check.proof;
+  const followUp = card.querySelector('.follow-up');
+  const message = card.querySelector('.message');
+  message.addEventListener('toggle', () => {
+    if (!message.open) return;
+    const lines = [
+      'Dzień dobry, proszę o odniesienie się do tej pozycji z odbioru łazienki — ' + check.title + '.',
+      item.observation && 'Obserwacja: ' + item.observation.trim(),
+      item.action && 'Ustalenie: ' + item.action.trim(),
+      item.owner && 'Osoba odpowiedzialna: ' + item.owner.trim(),
+      item.due ? 'Termin: ' + item.due + '.' : 'Proszę o potwierdzenie kolejnego kroku i terminu.'
+    ];
+    message.querySelector('textarea').value = lines.filter(Boolean).join('\n');
+  });
+  followUp.hidden = !needsFollowUp(item);
+  card.querySelectorAll('[data-field]').forEach(field => {
+    const name = field.dataset.field;
+    field.value = item[name] || '';
+    field.addEventListener(field.tagName === 'SELECT' ? 'change' : 'input', () => {
+      if (name === 'status' && item.status !== field.value) {
+        item.recheck = '';
+        item.recheckDate = '';
+        item.recheckNote = '';
+        followUp.querySelectorAll('[data-field]').forEach(control => { control.value = ''; });
+      }
+      item[name] = field.value;
+      followUp.hidden = !needsFollowUp(item);
+      save();
+      if (name === 'status' || name === 'recheck') {
+        paintSummary();
+        if (card.hidden) get('filters').querySelector('[aria-pressed=true]').focus();
+      }
+    });
+  });
+  const input = card.querySelector('.photo-input');
+  const remove = card.querySelector('.remove');
+  const note = card.querySelector('.photo-note');
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    remove.disabled = input.disabled = true;
+    try {
+      item.photo = await readPhoto(file);
+      save();
+      showPhoto(card,item);
+      note.textContent = 'Dodano zdjęcie. Możesz je zastąpić, wybierając inny plik.';
+    } catch {
+      note.textContent = 'Nie udało się otworzyć zdjęcia. Wybierz JPG lub PNG.';
+    } finally {
+      input.value = '';
+      remove.disabled = input.disabled = false;
+    }
+  });
+  remove.addEventListener('click', () => {
+    delete item.photo;
+    save();
+    showPhoto(card,item);
+    input.focus();
+    note.textContent = 'Zdjęcie usunięte z tej kontroli.';
+  });
+  showPhoto(card,item);
+  get('cards').append(fragment);
+}
+function escapeHtml(value = '') {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+}
+function reportLine(label,value) {
+  return value ? '<p><b>' + label + '</b> · ' + escapeHtml(value) + '</p>' : '';
+}
+function exportReport() {
+  const sections = activeChecks.map(check => {
+    const item = state.items[check.id];
+    const photo = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.photo || '')
+      ? '<img alt="Zdjęcie z odbioru" src="' + item.photo + '">' : '';
+    return '<section><h2>' + escapeHtml(check.title) + '</h2>' +
+      reportLine('Wynik',statusNames[item.status || '']) +
+      reportLine('Obserwacja',item.observation) +
+      reportLine('Ustalenie',item.action) +
+      reportLine('Kto odpowiada',item.owner) +
+      reportLine('Termin',item.due) +
+      reportLine('Ponowne sprawdzenie',item.recheckDate) +
+      reportLine('Wynik po poprawce',recheckNames[item.recheck]) +
+      reportLine('Notatka po poprawce',item.recheckNote) + photo + '</section>';
+  }).join('');
+  const report = '<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Podsumowanie odbioru łazienki</title><style>body{font:16px/1.5 system-ui;margin:24px auto;padding:0 16px;max-width:760px;color:#142438}section{border-top:1px solid #ddd8cb;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;max-height:300px}</style>' +
+    '<h1>Podsumowanie odbioru łazienki</h1>' + reportLine('Zakres',demo ? 'Demonstracja · jedna kontrola' : 'Łazienkowe SOS') +
+    reportLine('Remont',state.project) + reportLine('Data odbioru',state.date) + sections + '</html>';
+  const file = new Blob([report],{type:'text/html;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'podsumowanie-odbioru-lazienki.html';
+  document.body.append(link);
+  link.click();
+  const url = link.href;
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  get('notice').textContent = 'Przygotowano plik podsumowania.';
+}
+if (demo) {
+  get('edition').textContent = 'Bezpłatna próbka · jedna kontrola';
+  get('filters').hidden = true;
+}
+['project','date'].forEach(name => {
+  get(name).value = state[name] || '';
+  get(name).addEventListener('input', () => {
+    state[name] = get(name).value;
+    save();
+  });
+});
+activeChecks.forEach(makeCard);
+get('filters').querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    get('filters').querySelectorAll('button').forEach(option => {
+      option.setAttribute('aria-pressed',String(option === button));
+    });
+    paintSummary();
+  });
+});
+get('export').addEventListener('click',exportReport);
+paintSummary();
+</script>
+</html>
