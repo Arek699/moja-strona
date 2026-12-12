@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rozpocznij audyt | Łazienka Na Lata</title><link rel="stylesheet" href="audyt-materialy.css"></head>
+<body><main>
+<header><a href="https://www.xn--azienkanalata-vhc.com/">ŁAZIENKA NA LATA™</a><p class="eyebrow">INSTRUKCJA PO ZAKUPIE</p><h1>Zacznijmy od Twojej łazienki.</h1><p class="muted">Przejdź kroki, przygotuj materiały i napisz do Arka. Indywidualne nagranie i raport powstaną po analizie uzgodnionych materiałów.</p></header>
+<section class="panel"><h2>Wybierz zakupiony wariant</h2><label>Twój audyt<select id="variant"><option value="standard">Standard · 397 zł · 40 minut nagrania</option><option value="rozszerzony">Rozszerzony · 597 zł · 60 minut nagrania</option></select></label><p id="scope" aria-live="polite"></p><a id="pdf" class="button secondary" href="audyt-materialy/Audyt-Standard-Start-20261212.pdf">Pobierz instrukcję PDF</a></section>
+<details open><summary>Napisz pierwszą wiadomość</summary><p>Podaj numer zamówienia, zakupiony wariant, etap remontu i swoje pytania. Napisz, kiedy ekipa chce kontynuować lub zakrywać prace. Jeśli zakres był ustalony przed zakupem, przypomnij go w wiadomości.</p><p><a href="mailto:kontakt@xn--azienkanalata-vhc.com?subject=Audyt%20-%20rozpoczecie">kontakt@łazienkanalata.com</a></p><p>W odpowiedzi ustalimy potrzebne materiały i sposób przekazania większych plików.</p></details>
+<details><summary>Przygotuj zdjęcia i film</summary><p>Pokaż miejsce z szerszej perspektywy, potem zbliżenie szczegółu. Zadbaj o światło i ostrość. W filmie przesuwaj telefon powoli i zatrzymuj kadr na omawianym miejscu.</p><p>Dopisz, co już zrobiono, co Cię niepokoi i co wyjaśnił wykonawca. Wspomnij o zdjęciach wcześniejszych etapów i nazwach użytych produktów, jeśli je masz.</p></details>
+<details><summary>Prześlij uzgodniony komplet</summary><p>Termin realizacji to 3 dni robocze od otrzymania kompletu materiałów do uzgodnionego zakresu. Jeśli czegoś brakuje lub nie możesz pokazać danego miejsca, zaznacz to od razu. Pilny termin prac opisz w pierwszej wiadomości.</p></details>
+<details><summary>Odbierz nagranie i raport PDF</summary><p>Na e-mail podany przy zamówieniu otrzymasz informację o gotowym audycie, raport PDF i link do pobrania nagrania. Raport obejmuje omawiane miejsca, uzasadnione oceny OK / UWAGA / STOP i pytania do ekipy.</p><p>Pobierz film i zachowaj własną kopię. Możesz do niej wracać bez kolejnych opłat i bez zależności od działania linku.</p></details>
+<details><summary>Jeśli potrzebujesz wyjaśnienia</summary><p>W ciągu 7 dni kalendarzowych od otrzymania materiałów prześlij jedną wiadomość z zebranymi pytaniami na kontakt@łazienkanalata.com. Odpowiedź otrzymasz e-mailem w ciągu 3 dni roboczych. Wyjaśnienie dotyczy otrzymanej analizy. Nowe zdjęcia, kolejne etapy i ponowną ocenę ustalamy osobno.</p></details>
+<section class="panel"><h2>Przygotuj wiadomość</h2><p class="small muted">Dane wpisujesz na swoim urządzeniu. Strona niczego nie wysyła automatycznie. Po odświeżeniu wpisy znikają. Przed wysłaniem możesz skopiować gotowy tekst lub pobrać go do pliku.</p>
+<label>Numer zamówienia<input id="order" autocomplete="off" maxlength="80"></label><label>Etap remontu<input id="stage" maxlength="300"></label><label>Co chcesz wyjaśnić?<textarea id="question" maxlength="6000"></textarea></label><label>Kiedy ekipa planuje dalsze prace?<input id="deadline" maxlength="300"></label>
+<h3>Sprawdź przygotowanie</h3><label class="check"><input type="checkbox" data-ready><span>Podaję numer zamówienia i wybrany wariant.</span></label><label class="check"><input type="checkbox" data-ready><span>Opisuję etap, pytania i termin kolejnych prac.</span></label><label class="check"><input type="checkbox" data-ready><span>Mam uzgodnione zdjęcia i film albo opisuję, czego brakuje.</span></label><p id="progress" class="status" aria-live="polite">Przygotowane elementy · 0 z 3</p>
+<div class="actions"><button id="copy" type="button">Kopiuj wiadomość</button><button id="download" type="button" class="secondary">Pobierz tekst wiadomości</button><a id="email" class="button secondary" href="mailto:kontakt@xn--azienkanalata-vhc.com">Otwórz pocztę</a></div><p id="feedback" class="status" role="status"></p><details id="messageDetails"><summary>Pokaż gotowy tekst</summary><textarea id="message" readonly aria-label="Gotowy tekst wiadomości"></textarea></details></section>
+<p class="notice">Ocena dotyczy uzgodnionego zakresu i elementów widocznych w materiałach. Część kwestii może wymagać dodatkowych informacji, pomiarów albo sprawdzenia na miejscu.</p><footer><a href="audyt-wideo.html">Oferta audytów</a> · <a href="https://www.xn--azienkanalata-vhc.com/dokumenty-prawne">Regulamin i prywatność</a></footer>
+</main><script>
+const variant = document.getElementById('variant');
+const fields = ['order', 'stage', 'question', 'deadline'];
+const preset = new URLSearchParams(location.search).get('wariant');
+if (preset === 'rozszerzony') variant.value = preset;
+function update() {
+ const extended = variant.value === 'rozszerzony';
+ const name = extended ? 'Rozszerzony' : 'Standard';
+ document.getElementById('scope').textContent = extended ? 'Szerszy uzgodniony zakres wykraczający poza jeden etap. Nagranie 60 minut i raport PDF.' : 'Jeden uzgodniony etap wraz z jego powiązanymi detalami. Nagranie 40 minut i raport PDF.';
+ document.getElementById('pdf').href = 'audyt-materialy/Audyt-' + name + '-Start-20261212.pdf';
+ const value = id => document.getElementById(id).value.trim();
+ const text = 'Dzień dobry,\nproszę o rozpoczęcie audytu.\n\nWariant: ' + name + '\nNumer zamówienia: ' + value('order') + '\nEtap remontu: ' + value('stage') + '\nMoje pytania: ' + value('question') + '\nTermin kolejnych prac: ' + value('deadline') + '\n\nProszę o potwierdzenie zakresu i ustalenie sposobu przekazania materiałów.';
+ document.getElementById('message').value = text;
+ document.getElementById('email').href = 'mailto:kontakt@xn--azienkanalata-vhc.com?subject=' + encodeURIComponent('Audyt ' + name + ' - zamówienie ' + value('order')) + '&body=' + encodeURIComponent(text);
+ document.getElementById('progress').textContent = 'Przygotowane elementy · ' + document.querySelectorAll('[data-ready]:checked').length + ' z 3';
+}
+document.querySelectorAll('input,textarea:not([readonly]),select').forEach(field => field.addEventListener('input', update));
+document.getElementById('copy').addEventListener('click', async () => {
+ try { await navigator.clipboard.writeText(document.getElementById('message').value); document.getElementById('feedback').textContent = 'Skopiowano. Wklej tekst do swojej wiadomości i sprawdź go przed wysłaniem.'; }
+ catch { document.getElementById('messageDetails').open = true; document.getElementById('message').focus(); document.getElementById('message').select(); document.getElementById('feedback').textContent = 'Skopiuj zaznaczony tekst ręcznie.'; }
+});
+document.getElementById('download').addEventListener('click', () => {
+ const url = URL.createObjectURL(new Blob([document.getElementById('message').value], {type:'text/plain;charset=utf-8'}));
+ const link = document.createElement('a'); link.href = url; link.download = 'Wiadomosc-do-audytu.txt'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+update();
+</script></body></html>

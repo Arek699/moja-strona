@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Przygotuj raport audytu | Łazienka Na Lata</title><link rel="stylesheet" href="audyt-materialy.css"></head>
+<body><main><header><a href="https://www.xn--azienkanalata-vhc.com/">ŁAZIENKA NA LATA™</a><p class="eyebrow">NARZĘDZIE DO UZUPEŁNIENIA PRZEZ AUTORA AUDYTU</p><h1>Raport z Twojej analizy.</h1><p class="muted">Wpisz ustalenia poparte konkretnym zdjęciem, filmem lub dokumentem. Każdy punkt zaczyna się od „Do oceny”.</p></header>
+<p class="notice">To pusty szablon. Uzupełnione dane pozostają w tej karcie do jej zamknięcia lub odświeżenia. Pobierz kopię JSON, aby kontynuować później. Gotowy raport HTML pobierasz na swoje urządzenie i samodzielnie przekazujesz klientowi.</p>
+<section class="panel"><h2>Dane audytu</h2><div class="grid"><label>Numer zamówienia<input id="order" data-meta maxlength="100"></label><label>Data raportu<input id="date" type="date" data-meta></label><label>Odbiorca lub oznaczenie remontu<input id="client" data-meta maxlength="250"></label><label>Wariant<select id="variant" data-meta><option>Standard · 397 zł</option><option>Rozszerzony · 597 zł</option></select></label></div><label>Uzgodniony zakres<textarea id="scope" data-meta maxlength="8000"></textarea></label><label>Materiały, na których opiera się analiza<textarea id="materials" data-meta maxlength="8000" placeholder="Nazwy zdjęć, filmów i dokumentów oraz daty, jeśli są znane"></textarea></label><label>Link do nagrania, jeśli jest gotowe<input id="video" type="url" data-meta placeholder="https://..." maxlength="2000"></label><label>Ograniczenia i sprawy wymagające sprawdzenia na miejscu<textarea id="limits" data-meta maxlength="8000"></textarea></label></section>
+<section><h2>Omawiane miejsca</h2><div id="findings"></div><button type="button" id="add">Dodaj punkt raportu</button></section>
+<section class="panel"><h2>Podsumowanie i dalsze kroki</h2><label>Co klient powinien wyjaśnić przed kontynuowaniem prac?<textarea id="next" data-meta maxlength="12000"></textarea></label><p class="small muted">Przed wydaniem sprawdź każde uzasadnienie, źródło oceny i listę pytań. Uwzględnij wyłącznie uzgodniony zakres.</p><div class="actions"><button type="button" id="print">Otwórz wersję do PDF</button><button type="button" id="html">Pobierz interaktywny raport HTML</button><a class="button secondary" href="audyt-materialy/Raport-Audytu-Szablon.pdf">Pobierz pusty szablon PDF</a></div><div class="actions"><button type="button" id="save" class="secondary">Zapisz kopię JSON</button><label class="button secondary" style="margin:0">Wczytaj kopię JSON<input id="import" type="file" accept="application/json,.json" hidden></label></div><p id="feedback" class="status" role="status"></p></section>
+<template id="findingTemplate"><article class="panel finding"><h3>Punkt raportu</h3><div class="grid"><label>Miejsce lub element<input data-field="place" maxlength="300"></label><label>Ocena<select data-field="status"><option value="pending">Do oceny</option><option value="ok">OK</option><option value="uwaga">UWAGA</option><option value="stop">STOP</option><option value="unknown">Brak podstaw do oceny</option></select></label></div><label>Podstawa oceny<textarea data-field="source" maxlength="6000" placeholder="Zdjęcie, dokument, fragment filmu i znacznik czasu"></textarea></label><label>Co rzeczywiście widać?<textarea data-field="observation" maxlength="8000"></textarea></label><label>Uzasadnienie i czego brakuje do oceny<textarea data-field="reason" maxlength="8000"></textarea></label><label>Pytania do ekipy<textarea data-field="questions" maxlength="8000"></textarea></label><label>Zalecany następny krok<textarea data-field="action" maxlength="8000"></textarea></label><button type="button" class="secondary remove">Usuń ten punkt</button><p class="small remove-hint" hidden>Kliknij ponownie, aby potwierdzić usunięcie tego punktu.</p></article></template>
+<footer><p class="small muted">Szablon umożliwia przygotowanie raportu w obu wariantach. Format i treść gotowego raportu wynikają z rzeczywistej analizy.</p><a href="audyt-start.html">Instrukcja rozpoczęcia</a> · <a href="audyt-wideo.html">Oferta</a></footer>
+</main><script>
+const metaKeys = ['order','date','client','variant','scope','materials','video','limits','next'];
+const findingKeys = ['place','status','source','observation','reason','questions','action'];
+const statusNames = {pending:'Do oceny',ok:'OK',uwaga:'UWAGA',stop:'STOP',unknown:'Brak podstaw do oceny'};
+const container = document.getElementById('findings');
+const feedback = document.getElementById('feedback');
+function addFinding(data = {}) {
+ const article = document.getElementById('findingTemplate').content.firstElementChild.cloneNode(true);
+ findingKeys.forEach(key => { if (typeof data[key] === 'string') article.querySelector('[data-field="' + key + '"]').value = data[key]; });
+ const remove = article.querySelector('.remove');
+ let confirmed = false;
+ remove.addEventListener('click', () => {
+  if (!confirmed) { confirmed = true; article.querySelector('.remove-hint').hidden = false; remove.textContent = 'Potwierdź usunięcie'; return; }
+  article.remove(); renumber();
+ });
+ container.append(article); renumber();
+}
+function renumber() { container.querySelectorAll('article').forEach((article,index) => article.querySelector('h3').textContent = 'Punkt ' + (index + 1)); }
+function collect() {
+ const meta = Object.fromEntries(metaKeys.map(key => [key,document.getElementById(key).value.trim()]));
+ const findings = [...container.children].map(article => Object.fromEntries(findingKeys.map(key => [key,article.querySelector('[data-field="' + key + '"]').value.trim()])));
+ return {version:1,meta,findings};
+}
+function download(content, type, filename) {
+ const url = URL.createObjectURL(new Blob([content],{type})); const link = document.createElement('a'); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function escapeText(value) { return String(value || '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character])); }
+function paragraph(label, value) { return '<h3>' + escapeText(label) + '</h3><p>' + escapeText(value || 'Nie wpisano') + '</p>'; }
+function renderReport() {
+ const data = collect();
+ const meta = data.meta;
+ const pending = data.findings.filter(f => f.status === 'pending').length;
+ const video = /^https:\/\//i.test(meta.video) ? '<a href="' + escapeText(meta.video) + '" rel="noopener noreferrer" target="_blank">Otwórz nagranie audytu</a>' : '';
+ const articles = data.findings.map((finding,index) => '<article data-status="' + escapeText(finding.status) + '"><h2>Punkt ' + (index+1) + ' · ' + escapeText(finding.place || 'Nie wpisano miejsca') + '</h2><p class="badge">' + escapeText(statusNames[finding.status] || statusNames.pending) + '</p>' + paragraph('Podstawa oceny',finding.source) + paragraph('Co widać',finding.observation) + paragraph('Uzasadnienie i brakujące informacje',finding.reason) + paragraph('Pytania do ekipy',finding.questions) + paragraph('Następny krok',finding.action) + '</article>').join('');
+ const title = meta.order ? 'Raport audytu · ' + meta.order : 'Raport audytu';
+ const filters = Object.entries(statusNames).map(([key,label]) => '<option value="' + key + '">' + label + '</option>').join('');
+ const clientScript = 'document.getElementById("filter").addEventListener("change",function(){const value=this.value;document.querySelectorAll("article[data-status]").forEach(function(article){article.hidden=value!=="all"&&article.dataset.status!==value;});});document.getElementById("print").addEventListener("click",function(){window.print();});';
+ return '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeText(title) + '</title><style>body{margin:0;background:#0c1425;color:#f6f7fb;font:17px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 20px}h1{font-size:38px;line-height:1.15}h2{font-size:25px}h3{font-size:17px;color:#e5bc66;margin-bottom:6px}p{white-space:pre-wrap;overflow-wrap:anywhere}article,section{background:#17263d;border:1px solid #40516b;border-radius:16px;padding:24px;margin:20px 0;break-inside:avoid}a{color:#e5bc66;overflow-wrap:anywhere}.badge{color:#e5bc66;font-weight:bold}button,select{font:inherit;padding:12px;border-radius:8px;max-width:100%}.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.controls label{display:flex;flex-wrap:wrap;gap:10px}[hidden]{display:none!important}@media print{body{background:white;color:#101b30;font-size:11pt}article,section{background:white;border-color:#aaa}h3,a,.badge{color:#101b30}.controls{display:none!important}article[hidden]{display:block!important}main{padding:0}}</style></head><body><main><p>AKADEMIA ŁAZIENKA NA LATA™</p><h1>' + escapeText(title) + '</h1><p>' + escapeText(meta.variant) + ' · ' + escapeText(meta.date || 'Data nieuzupełniona') + '</p>' + (pending ? '<p class="badge">Wersja robocza · punkty do oceny: ' + pending + '</p>' : '') + '<section>' + paragraph('Odbiorca lub oznaczenie remontu',meta.client) + paragraph('Uzgodniony zakres',meta.scope) + paragraph('Materiały źródłowe',meta.materials) + paragraph('Ograniczenia analizy',meta.limits) + video + '</section><div class="controls"><label>Filtr ocen<select id="filter"><option value="all">Wszystkie punkty</option>' + filters + '</select></label><button id="print">Drukuj / zapisz PDF</button></div>' + articles + '<section>' + paragraph('Dalsze kroki',meta.next) + '<p>Oceny dotyczą wskazanego zakresu i podstawy analizy. Jeśli nie rozumiesz uwagi, w ciągu 7 dni kalendarzowych od odbioru prześlij jedną wiadomość z pytaniami na kontakt@łazienkanalata.com. Odpowiedź w ciągu 3 dni roboczych. Nowe materiały i ponowną ocenę ustalamy osobno.</p></section><p>Raport przygotował Arkadiusz Bunkowski.</p></main><script>' + clientScript + '<' + '/script></body></html>';
+}
+document.getElementById('add').addEventListener('click',() => addFinding());
+document.getElementById('save').addEventListener('click',() => {download(JSON.stringify(collect(),null,2),'application/json;charset=utf-8','Raport-Audytu-Kopia.json');feedback.textContent='Pobrano kopię do ponownego wczytania.';});
+document.getElementById('html').addEventListener('click',() => {download(renderReport(),'text/html;charset=utf-8','Raport-Audytu.html');feedback.textContent='Pobrano raport. Otwórz go i sprawdź przed przekazaniem klientowi.';});
+document.getElementById('print').addEventListener('click',() => {
+ const popup = window.open('','_blank');
+ if (!popup) {feedback.textContent='Przeglądarka zablokowała nowe okno. Pobierz raport HTML, otwórz go i wybierz „Drukuj / zapisz PDF”.';return;}
+ popup.document.open();popup.document.write(renderReport());popup.document.close();feedback.textContent='W nowym oknie wybierz „Drukuj / zapisz PDF”. Wydruk obejmuje wszystkie punkty.';
+});
+document.getElementById('import').addEventListener('change',async event => {
+ const file = event.target.files[0]; if (!file) return;
+ try {
+  if (file.size > 2000000) throw new Error('Zbyt duży plik');
+  const data = JSON.parse(await file.text());
+  if (data.version !== 1 || !data.meta || !Array.isArray(data.findings) || data.findings.length > 200) throw new Error('Nieprawidłowa kopia');
+  if (!metaKeys.every(key => typeof data.meta[key] === 'string' && data.meta[key].length <= 12000)) throw new Error('Nieprawidłowe dane');
+  if (!data.findings.every(finding => finding && findingKeys.every(key => typeof finding[key] === 'string' && finding[key].length <= 8000) && Object.hasOwn(statusNames,finding.status))) throw new Error('Nieprawidłowe punkty');
+  if (document.getElementById('scope').value || [...container.querySelectorAll('textarea,input')].some(field => field.value)) {
+   if (!window.confirm('Wczytanie kopii zastąpi dane w tej karcie. Czy kontynuować?')) return;
+  }
+  metaKeys.forEach(key => document.getElementById(key).value = data.meta[key]);container.replaceChildren();data.findings.forEach(addFinding);feedback.textContent='Wczytano kopię raportu.';
+ } catch { feedback.textContent='Nie udało się wczytać pliku. Użyj kopii JSON zapisanej w tym narzędziu.'; }
+ event.target.value='';
+});
+addFinding();
+</script></body></html>
