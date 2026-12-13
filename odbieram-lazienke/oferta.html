@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odbieram łazienkę · 7 kontroli i rejestr poprawek · Łazienkowe SOS</title>
+<meta name="description" content="Odbiór łazienki krok po kroku. Siedem kontroli, zdjęcia, ustalenia z ekipą i powrót po poprawkach. Formularz online i PDF do druku za 39 zł.">
+<style>
+:root{--navy:#10263a;--ink:#172b3c;--gold:#c9a961;--cream:#f8f6f0;--line:#ded9cc;--muted:#526272}
+*{box-sizing:border-box} .hero-grid>*,.flow>*,.offer>*{min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+a{color:inherit}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+.wrap{width:min(1140px,100%);margin:auto;padding-inline:28px}.top{background:var(--navy);color:#fff;border-bottom:1px solid #ffffff24}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:74px}.logo{font-size:13px;font-weight:750;letter-spacing:.08em;text-decoration:none}.top nav{display:flex;gap:20px;font-size:14px}.top nav a{text-decoration:none}
+.hero{background:var(--navy);color:white;padding-block:65px 72px}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#e5c688}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.03em}h1{font-size:clamp(43px,5.1vw,68px);margin:18px 0 25px}h2{font-size:clamp(32px,3.8vw,46px);margin:0 0 20px}h3{font-size:21px;line-height:1.35;margin:0 0 12px}p{margin:0 0 18px}.hero p{color:#e0e8ed}.hero .price{color:white;font-size:21px}.hero img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid #8a9ba652}.caption{font-size:12px;margin:12px 0 0!important;color:#c7d4df!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:13px 20px;min-height:48px;border-radius:7px;border:1px solid var(--navy);background:var(--navy);color:white;text-decoration:none;font-weight:700}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.outline{background:transparent;border-color:#96a7b6;color:white}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:23px 0}.fine{font-size:14px;color:var(--muted)}.hero .fine{color:#cbd7df}
+section{padding-block:70px}.section-intro{max-width:730px;margin-bottom:32px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}.card p{color:var(--muted);font-size:16px;margin-bottom:0}
+.flow{display:grid;grid-template-columns:1.1fr 1fr;gap:38px;align-items:start}.steps{padding:0;list-style:none;margin:0}.steps li{border-top:1px solid var(--line);padding:19px 0}.steps strong{display:block;font-size:19px;margin-bottom:5px}.steps p{margin:0;color:var(--muted)}
+.white{background:white}.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.checks details{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:18px 20px}.checks p{margin:12px 0 0;font-size:16px;color:var(--muted)}
+summary{cursor:pointer;font-weight:700;line-height:1.4;padding-right:15px}details[open] summary{color:#80622d}
+.demo{background:#eae5da}.demo-box{background:white;border:1px solid #d1c9b8;border-radius:18px;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line);gap:0;overflow:auto;background:#f9f8f4}.tabs button{flex:1;min-width:110px;padding:17px 9px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-size:15px;font-weight:700}.tabs button[aria-selected=true]{border-bottom-color:#96732e;color:var(--navy);background:#fff}.panel{padding:27px}.panel h3{margin-top:0}.label{font-size:13px;font-weight:750;color:#80622d;letter-spacing:.05em}
+label{display:block;font-size:15px;font-weight:650;margin:15px 0 0}textarea{width:100%;padding:12px;border:1px solid #8c9ca8;border-radius:8px;color:var(--ink);background:white;min-height:98px;margin-top:6px;resize:vertical}.example{padding:18px;border-left:3px solid var(--gold);background:var(--cream);margin:20px 0;font-size:16px}.demo-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#demoNotice{min-height:23px;margin-top:14px}.compact{font-size:14px;color:var(--muted)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.offer-card{background:var(--navy);color:white;border-radius:20px;padding:35px;position:sticky;top:24px}.offer-card h3{font-size:24px}.amount{font:55px/1.2 Georgia,serif;margin:23px 0 12px}.offer-card ul{padding-left:22px;color:#e2ebf0}.offer-card li{margin:12px 0}.offer-card .btn{width:100%}.offer-card .fine{color:#d0dde4}.delivery{padding-left:23px}.delivery li{margin-bottom:20px}
+.compare{width:100%;border-collapse:collapse;font-size:15px}.compare th,.compare td{padding:16px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.compare th{font-weight:750}.compare td:last-child{font-weight:650}
+.faq{max-width:830px}.faq details{border-top:1px solid var(--line);padding:20px 0}.faq p{margin:13px 0 0;color:var(--muted);font-size:16px}.legal{background:#eae5da;font-size:14px;padding-block:30px}.legal .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}.legal a{text-decoration:underline} .sticky-mobile{display:none}
+:focus-visible{outline:3px solid #658f99;outline-offset:4px}[hidden]{display:none!important}
+@media(max-width:760px){.wrap{padding-inline:20px}.top .wrap{min-height:66px}.top nav a:first-child{display:none}.top nav{gap:12px}.hero{padding-block:36px 40px}.hero-grid,.flow,.offer{grid-template-columns:1fr;gap:25px}.hero img{max-width:570px;margin:auto}.grid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}section{padding-block:43px}.offer-card{position:static;padding:25px}.actions .btn{flex:1}.sticky-mobile{display:flex;position:sticky;bottom:0;background:#10263af5;color:white;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;border-top:1px solid #ad9662}.sticky-mobile .btn{font-size:14px;padding:10px 14px}.sticky-mobile span{font-size:14px;line-height:1.3}.compare th,.compare td{padding-inline:5px;font-size:13px}.panel{padding:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a class="logo" href="https://www.xn--azienkanalata-vhc.com/">ŁAZIENKA NA LATA™</a><nav aria-label="Nawigacja oferty"><a href="#zawartosc">Co zawiera pakiet</a><a href="#przyklad">Zobacz przykład</a><a href="#zakup">Cena i dostęp</a></nav></div></div>
+<header class="hero"><div class="wrap hero-grid">
+<div><span class="kicker">Łazienkowe SOS · Odbiór po remoncie</span><h1>Odbierz łazienkę.<br>Zapisz, co wymaga poprawy.</h1><p>Przejdź siedem kontroli z wykonawcą. Zbierz obserwacje, zdjęcia i ustalenia w jednym formularzu. Po poprawkach wróć do otwartych spraw.</p><p class="price"><strong>39 zł</strong> · formularz online + PDF do wydruku</p><div class="actions"><a class="btn gold" href="#zakup">Zobacz zakup i dostęp</a><a class="btn outline" href="#przyklad">Przećwicz przykład</a></div><p class="fine">Otwierasz narzędzie przyciskiem z PDF na telefonie lub komputerze.</p></div>
+<div><img width="1254" height="1254" fetchpriority="high" src="https://static.wixstatic.com/media/8a030f_a67fc4fd29054d19b7b2662d187d5a40~mv2.jpg" alt="Fotorealistyczna wizualizacja laptopa z formularzem Odbieram łazienkę"><p class="caption">Wizualizacja produktu z przykładowym wpisem szkoleniowym.</p></div>
+</div></header>
+<main>
+<section><div class="wrap">
+<div class="section-intro"><h2>Ekipa kończy prace.<br>Co warto zapisać przy odbiorze?</h2><p>Gdy oglądasz całą łazienkę naraz, łatwo skończyć na ogólnym „tu trzeba poprawić”. Pakiet pomaga przejść po kolei od zauważonej sprawy do uzgodnionego terminu.</p></div>
+<div class="grid"><article class="card"><h3>Widzisz wodę przy kabinie</h3><p>Zapisujesz, gdzie pojawiła się po raz pierwszy, przy jakim użyciu i które zdjęcie pokazuje to miejsce.</p></article><article class="card"><h3>Brakuje dokumentów</h3><p>Wybierasz „Brak potwierdzenia”. Dopisujesz nazwę brakującego dokumentu i ustalasz, kto go dostarczy.</p></article><article class="card"><h3>Ekipa wraca na poprawki</h3><p>Otwierasz listę spraw do wyjaśnienia. Po sprawdzeniu wpisujesz wynik i pobierasz aktualne podsumowanie.</p></article></div>
+</div></section>
+<section class="white" id="zawartosc"><div class="wrap">
+<div class="section-intro"><h2>Siedem kontroli,<br>do których możesz wrócić</h2><p>Każda ma krótką instrukcję obserwacji, pole wyniku, notatkę, zdjęcie, ustalenie i termin. Rozwiń temat, żeby zobaczyć jego zakres.</p></div>
+<div class="checks">
+<details><summary>Woda poza prysznicem</summary><p>Wskazujesz, gdzie pojawił się mokry ślad. Zapisujesz okoliczności i ustalenia do wspólnego sprawdzenia z ekipą.</p></details>
+<details><summary>Woda zostaje na podłodze prysznica</summary><p>Zaznaczasz miejsce kałuży, moment obserwacji i robisz zdjęcie obejmujące odpływ.</p></details>
+<details><summary>Widoczne wycieki przy umywalce i WC</summary><p>Obserwujesz dostępne miejsca przy normalnym użyciu. Opisujesz kroplę lub zaciek, który udało się zobaczyć.</p></details>
+<details><summary>Zdjęcia warstw zakrytych i protokoły</summary><p>Porządkujesz materiały przekazane przez wykonawcę i listę brakujących potwierdzeń.</p></details>
+<details><summary>Płytki, spoiny i wykończenie</summary><p>Rejestrujesz zauważone rysy, ubytki i odstające fragmenty, z opisem położenia oraz zdjęciem.</p></details>
+<details><summary>Dostęp serwisowy, drzwi i szuflady</summary><p>Zapisujesz kolizje przy zwykłym otwieraniu. Prosisz ekipę o pokazanie dostępnych zaworów i miejsc serwisowych.</p></details>
+<details><summary>Instrukcje i dokumenty przekazania</summary><p>Zbierasz oznaczenia modeli, instrukcje i dokumenty uzgodnione dla zakresu robót. Dopisujesz termin przekazania brakujących pozycji.</p></details>
+</div></div></section>
+<section><div class="wrap flow">
+<div><h2>Od obserwacji<br>do zamknięcia sprawy</h2><p>Pełny formularz przechowuje wpisy w przeglądarce. Możesz dołączyć po jednym zdjęciu do kontroli, przygotować wiadomość i pobrać podsumowanie HTML.</p><p class="fine">Pobrana kopia pozwala zachować opis ustaleń poza otwartą stroną.</p></div>
+<ol class="steps"><li><strong>Sprawdzasz i wybierasz wynik</strong><p>„W porządku”, „Do poprawy”, „Brak potwierdzenia” lub „Nie dotyczy”.</p></li><li><strong>Uzgadniasz konkretny krok</strong><p>Co zostanie zrobione, kto odpowiada i do kiedy.</p></li><li><strong>Wracasz po poprawce</strong><p>Zapisujesz datę i wynik ponownego sprawdzenia. Rozstrzygnięte pozycje zamykasz.</p></li></ol>
+</div></section>
+<section class="demo" id="przyklad"><div class="wrap flow">
+<div><span class="label">PRZYKŁAD SZKOLENIOWY</span><h2>Zobacz, co zapiszesz<br>po rozmowie z ekipą</h2><p>Przejdź trzy kroki na przykładzie wody przy drzwiach kabiny. Możesz zmienić tekst i zobaczyć wiadomość z własnymi ustaleniami.</p><p class="compact">Wpisy w tej demonstracji pozostają w otwartej karcie.</p><a class="btn" href="./probka.html">Otwórz pełną darmową kontrolę</a></div>
+<div class="demo-box">
+<div class="tabs" role="tablist" aria-label="Przykład zapisu odbioru"><button id="tab-observation" role="tab" aria-selected="true" aria-controls="panel-observation" tabindex="0" data-tab="observation">Obserwacja</button><button id="tab-agreement" role="tab" aria-selected="false" aria-controls="panel-agreement" tabindex="-1" data-tab="agreement">Ustalenie</button><button id="tab-message" role="tab" aria-selected="false" aria-controls="panel-message" tabindex="-1" data-tab="message">Wiadomość</button></div>
+<div class="panel" id="panel-observation" role="tabpanel" aria-labelledby="tab-observation"><h3>Co widzisz?</h3><label for="observation">Opisz miejsce i okoliczności<textarea id="observation" maxlength="700">Po prysznicu woda pojawia się obok dolnego rogu drzwi kabiny.</textarea></label><p class="compact">W rzeczywistym odbiorze dodasz zdjęcie pokazujące to miejsce.</p><button class="btn" type="button" data-next="agreement">Zapisz ustalenie z ekipą</button></div>
+<div class="panel" id="panel-agreement" role="tabpanel" aria-labelledby="tab-agreement" hidden><h3>Jaki będzie kolejny krok?</h3><label for="agreement">Co ustaliliście<textarea id="agreement" maxlength="700">Wykonawca obejrzy to miejsce razem ze mną podczas odbioru. Termin ustalimy w odpowiedzi.</textarea></label><p class="compact">Pełny formularz ma osobne pola osoby odpowiedzialnej i terminu.</p><button class="btn" type="button" data-next="message">Zobacz wiadomość</button></div>
+<div class="panel" id="panel-message" role="tabpanel" aria-labelledby="tab-message" hidden><h3>Gotowy zapis rozmowy</h3><div class="example demo-output" id="output"></div><button class="btn" id="copy" type="button">Kopiuj wiadomość</button><p class="compact" id="demoNotice" role="status"></p></div>
+</div></div></section>
+<section class="white"><div class="wrap">
+<div class="section-intro"><h2>Wybierz zakres pomocy</h2></div>
+<table class="compare"><thead><tr><th scope="col">Co otrzymujesz</th><th scope="col">Darmowa próbka</th><th scope="col">Pakiet za 39 zł</th></tr></thead><tbody><tr><th scope="row">Kontrole</th><td>Woda poza prysznicem</td><td>7 tematów odbioru</td></tr><tr><th scope="row">Zdjęcie i notatka</th><td>Przy jednej kontroli</td><td>Przy każdej kontroli</td></tr><tr><th scope="row">Powrót po poprawce</th><td>Jedna sprawa</td><td>Wspólna lista otwartych spraw</td></tr><tr><th scope="row">Materiały</th><td>Kontrola w przeglądarce</td><td>Formularz online i PDF z checklistą</td></tr></tbody></table>
+</div></section>
+<section id="zakup"><div class="wrap offer">
+<div><h2>Jeden zakup.<br>Formularz i PDF.</h2><p>Pakiet jest dla Ciebie, jeśli odbierasz łazienkę i chcesz mieć zapis obserwacji oraz ustaleń dotyczących poprawek.</p><h3>Jak otrzymasz dostęp?</h3><ol class="delivery"><li>Przycisk zakupu otwiera kartę tego pakietu w sklepie Wix. Cena wynosi 39 zł.</li><li>Po opłaceniu zamówienia Wix udostępnia PDF do pobrania. Link jest przekazywany w wiadomości dotyczącej zakupu.</li><li>W PDF stukasz „Otwórz pełny formularz online”. Narzędzie uruchamia się w przeglądarce na telefonie lub komputerze.</li><li>W tym samym pliku znajdziesz cztery strony checklisty do wydruku. Formularz i PDF są w cenie pakietu.</li></ol><p class="fine">Do otwarcia narzędzia wystarcza pełny link z otrzymanego PDF. Wpisy zapisują się w tej samej przeglądarce. Zachowuj pobrane podsumowania i własną kopię PDF.</p></div>
+<aside class="offer-card"><h3>Łazienkowe SOS<br>Odbieram łazienkę</h3><p class="amount">39 zł</p><p>Jednorazowy zakup pakietu</p><ul><li>Siedem kontroli z instrukcjami</li><li>Zdjęcia, ustalenia i terminy</li><li>Wiadomość do skopiowania</li><li>Lista otwartych spraw</li><li>Ponowne sprawdzenie poprawek</li><li>PDF z dostępem i checklistą</li></ul><a class="btn gold purchase" href="https://www.xn--azienkanalata-vhc.com/product-page/sos-odbieram-lazienke">Przejdź do zakupu · 39 zł</a><p class="fine">Zakup i płatność w sklepie Akademii na Wix.</p></aside>
+</div></section>
+<section class="white"><div class="wrap faq">
+<h2>Przed zakupem</h2>
+<details><summary>Czy narzędzie działa na telefonie?</summary><p>Formularz ma układ dostosowujący się do szerokości ekranu. Otwierasz go przyciskiem z PDF w przeglądarce telefonu lub komputera. Zapis danych pozostaje związany z tą przeglądarką.</p></details>
+<details><summary>Czy potrzebuję konta ChatGPT?</summary><p>Otwierasz narzędzie pełnym linkiem otrzymanym w PDF. Dostęp jest przygotowany do uruchomienia bez konta ChatGPT.</p></details>
+<details><summary>Co dostaję do wydruku?</summary><p>PDF zawiera stronę otwierającą formularz oraz cztery strony checklisty. W karcie papierowej zapiszesz wynik, obserwację, ustalenie, osobę, termin i wynik sprawdzenia po poprawce.</p></details>
+<details><summary>Czy moje notatki trafią do Arka?</summary><p>Formularz zapisuje dane w Twojej przeglądarce. Wiadomość kopiujesz i wysyłasz samodzielnie. Możesz też pobrać podsumowanie wraz z dodanymi zdjęciami.</p></details>
+<details><summary>Co zrobić z pracami zakrytymi płytkami?</summary><p>Poproś o dokumentację i protokoły odpowiednie do zakresu robót. Gdy brakuje potwierdzenia, zapisz to w formularzu. Oględziny dostępnych powierzchni nie rozstrzygają o stanie ukrytych warstw.</p></details>
+<details><summary>Czy to obejmuje ocenę techniczną mojej łazienki?</summary><p>Pakiet pomaga uporządkować Twoje obserwacje i rozmowę z ekipą. Ocenę konkretnego wykonania oraz potrzebne pomiary powierz właściwemu specjaliście na miejscu. Indywidualny audyt ma osobną ofertę i zakres.</p></details>
+<details><summary>Gdzie zgłosić problem z dostępem?</summary><p>Napisz na <a href="mailto:kontakt@xn--azienkanalata-vhc.com">kontakt@łazienkanalata.com</a> i podaj numer zamówienia oraz opis problemu. Regulamin i pozostałe dokumenty są dostępne pod linkiem w stopce.</p></details>
+</div></section>
+</main>
+<footer class="legal"><div class="wrap"><span>Akademia Łazienka Na Lata™ · Arkadiusz Bunkowski</span><a href="https://www.xn--azienkanalata-vhc.com/dokumenty-prawne">Regulamin, prywatność i dokumenty Akademii</a><a href="./">Wróć do darmowej próbki</a></div></footer>
+<div class="sticky-mobile"><span>Odbieram łazienkę<br><strong>39 zł · online + PDF</strong></span><a class="btn gold" href="#zakup">Zobacz dostęp</a></div>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function show(name,focus){
+ tabs.forEach(tab=>{
+  const selected=tab.dataset.tab===name;
+  tab.setAttribute('aria-selected',String(selected));
+  tab.tabIndex=selected?0:-1;
+  document.getElementById('panel-'+tab.dataset.tab).hidden=!selected;
+  if(selected&&focus)tab.focus();
+ });
+ if(name==='message'){
+  const observation=document.getElementById('observation').value.trim()||'Obserwacja do uzupełnienia';
+  const agreement=document.getElementById('agreement').value.trim()||'Ustalenie do uzupełnienia';
+  document.getElementById('output').textContent='Dzień dobry, wracam do sprawy z odbioru łazienki.\n\nObserwacja — '+observation+'\n\nUstalenie — '+agreement+'\n\nProszę o potwierdzenie kolejnego kroku i terminu.';
+  document.getElementById('demoNotice').textContent='';
+ }
+}
+tabs.forEach((tab,index)=>{
+ tab.addEventListener('click',()=>show(tab.dataset.tab,false));
+ tab.addEventListener('keydown',event=>{
+  let next;
+  if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+  if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+  if(event.key==='Home')next=0;
+  if(event.key==='End')next=tabs.length-1;
+  if(next!==undefined){event.preventDefault();show(tabs[next].dataset.tab,true);}
+ });
+});
+document.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.next,true)));
+document.getElementById('copy').addEventListener('click',async()=>{
+ const output=document.getElementById('output');
+ try{await navigator.clipboard.writeText(output.textContent);document.getElementById('demoNotice').textContent='Wiadomość skopiowana.';}
+ catch{const range=document.createRange();range.selectNodeContents(output);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);document.getElementById('demoNotice').textContent='Zaznaczono wiadomość. Wybierz Kopiuj w menu urządzenia.';}
+});
+</script>
+</body></html>
