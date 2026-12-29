@@ -1,178 +1,50 @@
-<!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Przegląd przed pierwszą płytką · Łazienka Na Lata™</title>
-<meta name="description" content="Pisemny przegląd wyceny jednej łazienki za 97 zł. Dowiedz się, co jest ustalone i jakie pytania zadać ekipie przed remontem.">
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Przegląd przed pierwszą płytką • Łazienka Na Lata™</title>
 <style>
-:root{--navy:#0F1B2D;--gold:#C9A24D;--cream:#F7F4EE;--ink:#1C1C1C;--white:#FFF;--line:#ded7c9}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;letter-spacing:-.035em}h1{font-size:clamp(2.65rem,6.1vw,5.25rem);max-width:12ch}h2{font-size:clamp(2rem,4vw,3.55rem)}h3{line-height:1.3}a{color:inherit}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #9a6f17;outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.dark{background:var(--navy);color:var(--white)}.top{padding:21px 0;border-bottom:1px solid #ffffff24}.brand{font-weight:750;letter-spacing:.14em;font-size:.81rem}.brand span,.accent{color:#e1bf76}.hero{padding:clamp(38px,7vw,100px) 0}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,82px);align-items:center}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;margin-bottom:12px}.lead{max-width:46ch;margin-top:22px;color:#e5e6e9}.buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}.price{font:2rem Georgia,serif;white-space:nowrap}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid transparent;border-radius:8px;min-height:48px;padding:10px 16px;font-weight:750;line-height:1.25}.gold{background:var(--gold);color:var(--navy)}.ghost{color:var(--white);text-underline-offset:4px;display:inline-block;margin-top:18px}.sheet{background:var(--white);color:var(--navy);padding:clamp(20px,4vw,34px);border-radius:16px;border-top:4px solid var(--gold);box-shadow:0 15px 40px #0003}.sheet h2{font-size:clamp(1.65rem,3vw,2.4rem);margin-bottom:20px}.row{display:grid;gap:5px;border-top:1px solid var(--line);padding:12px 0}.row:last-child{padding-bottom:0}.row strong{font-size:.85rem}.row p{font-size:.95rem}.section{padding:clamp(42px,7vw,86px) 0}.muted{color:#454b52}.intro{margin-top:13px;max-width:65ch}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0 14px}.tabs button{padding:9px 14px;min-height:44px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--navy);font-weight:700}.tabs button[aria-pressed=true]{background:var(--navy);color:white}.card{padding:clamp(18px,4vw,34px);background:white;border:1px solid var(--line);border-radius:16px}.case-grid,.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.case-grid>div{background:var(--cream);padding:15px;border-radius:8px}.case-grid h3{margin-bottom:5px}.case-grid{margin:15px 0}.copy{border:1px solid var(--navy);border-radius:7px;background:var(--navy);color:white;padding:8px 13px;min-height:44px;margin-top:8px}.message{width:100%;min-height:9em;resize:vertical;font:inherit;color:var(--ink);padding:12px;border:1px solid #9e9c94;border-radius:8px;background:#fff;margin-top:8px}.status{font-size:.9rem;min-height:1.5em;margin-top:4px}.check{margin-top:14px;border-left:3px solid var(--gold);padding-left:12px}.band{background:#eee8dc}.two{margin-top:22px}.two ul{padding-left:20px;margin:9px 0 0}.steps{padding-left:23px;margin:20px 0 0}.steps li{padding-left:5px;margin-bottom:10px}.faq{margin-top:24px}.faq details,.follow{border-top:1px solid var(--line);padding:13px 0}.faq details p{margin:9px 0 0}summary{cursor:pointer;font-weight:750;padding:4px 0}.closing{padding:42px 0}.closing p{margin:12px 0 0}.foot{padding:18px 0;border-top:1px solid #ffffff30;font-size:.85rem}.mobile{display:none}.mobile .btn{width:100%}.contact-status{margin-top:10px}.contact-status:empty{display:none}[hidden]{display:none!important}
-.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.outcomes>div{border-top:3px solid var(--gold);padding:12px 0}.outcomes h3{margin-bottom:5px}.case-grid>div:first-child{box-shadow:inset 3px 0 var(--gold)}.case-grid>div:first-child p{font-family:Georgia,serif;font-size:1.13rem}.buy small{color:#e5e6e9}.hero .price{white-space:nowrap}
-@media(max-width:720px){.grid,.case-grid,.two,.outcomes{grid-template-columns:1fr}.hero h1{max-width:16ch;font-size:clamp(2rem,8vw,3rem)}.hero .lead{margin-top:14px}.hero .buy{margin-top:16px;gap:8px 12px}.hero .buy .btn{padding-inline:12px}.hero .lead{max-width:38ch}.tabs button{text-align:left}.wrap{width:calc(100% - 32px)}.hero{padding-top:32px}.sheet{box-shadow:none}.mobile{display:block;position:fixed;inset:auto 0 0;background:var(--navy);padding:9px 16px calc(9px + env(safe-area-inset-bottom));z-index:2}body{padding-bottom:calc(67px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.checklist{border:0;border-left:3px solid var(--gold);padding:8px 12px;min-width:0}.checklist legend{font-weight:750}.checklist label{display:flex;align-items:center;gap:10px;min-height:44px}.checklist input{flex:none;width:20px;height:20px;accent-color:var(--navy)}.checklist p{margin-top:8px}.checklist [role=status]{font-weight:700}
+@font-face{font-family:L;src:url(lato.ttf)}@font-face{font-family:L;font-weight:700;src:url(lato-bold.ttf)}@font-face{font-family:P;src:url(playfair.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#102c42;font:18px/1.53 L,Arial;background:#fffefa;--g:#f3c665;--n:#102c42;--m:#476071}html{scroll-padding-top:14px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(34px,4vw,54px)/1.14 P,Georgia;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(44px,4.6vw,67px)}h3{font-size:22px;line-height:1.25}p{margin-top:14px;color:var(--m)}a,button{font:inherit;color:inherit;cursor:pointer;text-underline-offset:4px}button{background:none;border:none;padding:0}button:hover,a:hover{filter:brightness(.91)}.w{width:min(1120px,90%);margin:auto}.dark{background:#0d283d;color:white}.dark p{color:#d5e0e7}.row,nav,.logo,.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{padding:21px 0;border-bottom:1px solid #ffffff29;font-size:15px}nav a{text-decoration:none}.logo{gap:12px;font-size:14px;letter-spacing:1.4px;font-weight:bold}.mark{width:24px;height:24px;background:conic-gradient(white 25%,var(--g) 0 50%,white 0 75%,var(--g) 0);clip-path:polygon(0 0,45% 0,45% 100%,0 100%,0 55%,100% 55%,100% 100%,55% 100%,55% 0,100% 0,100% 45%,0 45%)}.gold,.dark .tag{color:var(--g)}.tag{font:bold 12px/1.5 L;letter-spacing:1.9px;text-transform:uppercase;color:#885410;margin-bottom:17px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}.grid>*{min-width:0}section{padding:82px 0}.hero{padding:62px 0 70px}.hero p{font-size:20px;max-width:530px;margin:22px 0 28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--g);color:#0a2335;border-radius:8px;font-weight:bold;text-decoration:none;padding:15px 22px;line-height:1.3}.btn:after{content:'↗︎';font-family:Arial}.sub{font-size:15px;margin-top:16px}.price{font:normal 36px P;white-space:nowrap}.art{position:relative;display:grid;place-items:center;padding:16px;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:39px 39px}.art img{width:76%;transform:rotate(4deg);box-shadow:0 20px 50px #0005,-12px 8px #dce5e7,-22px 16px #b1bbc2}.art span{position:absolute;bottom:7%;left:0;padding:13px 20px;background:var(--g);color:var(--n);font-weight:bold;border-radius:7px;box-shadow:0 6px 24px #0002}.tint{background:#eef3f4}.lead{max-width:720px;font-size:19px}.tabs{display:flex;gap:8px;margin:29px 0 17px}.tabs button,.outline{padding:11px 18px;font-size:16px;border:1px solid #aebec4;border-radius:7px;font-weight:bold}.tabs [aria-pressed=true],.solid{background:var(--n);color:white}.panel{padding:35px;background:white;border:1px solid #d5dfe2;border-radius:14px}.panel .grid{align-items:start;gap:5%}.quote{padding:14px 0;border-bottom:1px solid #d5dfe2;display:flex;justify-content:space-between;gap:10px;font-size:16px}.quote b{white-space:nowrap}.msg{border-left:3px solid var(--g);padding-left:17px;margin:16px 0;font-size:17px}.checks{margin-top:24px;padding-top:24px;border-top:1px solid #d5dfe2}.checks label{display:flex;align-items:flex-start;gap:11px;padding:7px 0;cursor:pointer;font-size:17px}input{width:20px;height:20px;flex:none;accent-color:#096851;margin:3px 0 0}.state{color:#006852;font-weight:bold;font-size:16px}details{border-bottom:1px solid #c8d6db;padding:18px 0}summary{cursor:pointer;font-weight:bold;list-style:none;padding-right:25px;position:relative}summary:after{content:'+';position:absolute;right:2px;top:-4px;font-size:24px}details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:36px 0}.pages button{text-align:left;font-weight:bold}.pages img{display:block;width:100%;margin-bottom:20px;box-shadow:0 6px 24px #112c4220;border:1px solid #dde4e7}.pages button:hover img{outline:3px solid var(--g)}.pages small{display:block;margin-top:6px;color:var(--m);font-weight:normal}.steps{counter-reset:num}.steps div{padding:22px 0 22px 58px;border-bottom:1px solid #ffffff35;position:relative}.steps div:before{counter-increment:num;content:'0' counter(num);position:absolute;left:0;color:var(--g);font:22px P}.steps p{margin:6px 0 0;font-size:16px}.by{margin-top:32px;border-top:1px solid #ffffff40;padding-top:24px}.by b{color:var(--g)}.faq{max-width:835px}.faq h2{margin-bottom:25px}.last{text-align:center}.last .actions{justify-content:center;margin:26px 0 20px}footer{font-size:14px;padding:26px 0;border-top:1px solid #ffffff33}dialog{border:none;background:#eef3f4;color:var(--n);padding:0;width:min(95vw,850px);max-height:94dvh;border-radius:10px}dialog::backdrop{background:#061523dd}dialog .row{position:sticky;top:0;padding:12px;background:var(--n);color:white;font-size:15px;gap:6px}dialog button{padding:6px}#view{overflow:auto;max-height:78dvh}#view img{width:100%;display:block}#view.zoom img{width:1190px}.stick{display:none}[hidden]{display:none!important}
+@media(max-width:800px){body{font-size:17px}section,.hero{padding:46px 0}.grid{grid-template-columns:1fr;gap:30px}.art{max-width:450px;margin:auto}.art img{width:79%}.hero p,.lead{font-size:18px}.pages{grid-template-columns:1fr;gap:32px}.pages button{max-width:420px;margin:auto}.panel{padding:20px}.actions{gap:14px}.tabs button{padding:11px 12px}.logo{font-size:11px;gap:8px;letter-spacing:1px}nav{font-size:14px;gap:6px}nav .wide{display:none}h1{font-size:clamp(35px,10.4vw,48px)}.tag{font-size:11px}.price{font-size:29px}.btn{font-size:16px;padding:15px 14px}.stick:not([hidden]){display:flex;position:fixed;bottom:0;left:0;right:0;padding:8px 4% calc(8px + env(safe-area-inset-bottom));background:#0d283d;justify-content:space-between;align-items:center;box-shadow:0 -4px 16px #0002;color:white}.stick .btn{padding:13px}.stick .price{font: bold 20px L}.checks .row{gap:5px}.art span{font-size:15px}footer{padding-bottom:88px}#pdf .actions{align-items:start;flex-direction:column}.sub{line-height:1.65}dialog .row{font-size:13px}.last h2{font-size:32px}}
 </style>
-</head>
-<body>
-<header class="top dark"><div class="wrap brand">ŁAZIENKA <span>NA LATA™</span></div></header>
-<main>
-<section class="hero dark">
-<div class="wrap grid">
-<div>
-<p class="eyebrow accent">Przegląd wyceny łazienki</p>
-<h1>„Wszystko jest w cenie”. Co dokładnie?</h1>
-<p class="lead">Sprawdzę wycenę jednej łazienki i do pięciu zdjęć. Dostaniesz pisemny wynik i gotowe pytania do ekipy.</p>
-<div class="buy" id="hero-order"><span class="price">97 zł</span><button class="btn gold" type="button" data-contact>Napisz WYCENA w Messengerze</button></div>
-<p class="lead" style="margin-top:8px"><small>Cena końcowa. Termin potwierdzę przed płatnością.</small></p>
-<a class="ghost" href="#przyklady">Zobacz przykładowy wynik ↓</a>
-</div>
-<aside class="sheet" aria-label="Przykład wyniku przeglądu">
-<p class="eyebrow">Przykład z rzeczywistej wyceny</p>
-<h2>Dwie ekipy, jeden sufit</h2>
-<div class="row"><strong>Konstrukcja i przykręcenie płyt</strong><p>Ekipa 1</p></div>
-<div class="row"><strong>Wykończenie sufitu i skosu</strong><p>Ekipa 2</p></div>
-<div class="row"><strong>Sprawdzenie przed wykończeniem i ewentualne poprawki</strong><p>Do ustalenia</p></div>
-
-</aside>
-</div>
-</section>
-<section class="section" id="przyklady">
-<div class="wrap">
-<h2>Z zapisu w wycenie do ustalenia z ekipą</h2>
-<p class="intro muted">Wybierz przykład, skopiuj pytanie i sprawdź, czy odpowiedź ekipy daje konkret.</p>
-<div class="tabs" role="group" aria-label="Wybierz przykład">
-<button type="button" data-case="poddasze" aria-controls="poddasze" aria-pressed="true">Poddasze — rzeczywista wycena</button>
-<button type="button" data-case="prysznic" aria-controls="prysznic" aria-pressed="false">Prysznic — przykład szkoleniowy</button>
-</div>
-<article class="card" id="poddasze">
-<p class="eyebrow">Zanonimizowana wycena Arka</p>
-<h3>Kto przejmuje sufit od drugiej ekipy?</h3>
-<div class="case-grid"><div><h3>Co zapisano</h3><p>Jedna ekipa robi konstrukcję i przykręca płyty. Druga wykańcza sufit i skos.</p></div><div><h3>Co ustalić</h3><p>Kto i kiedy sprawdzi gotowość do wykończenia oraz jak zostaną rozliczone ewentualne poprawki.</p></div></div>
-<label for="msg-roof"><strong>Gotowa wiadomość do ekipy</strong></label>
-<textarea class="message" id="msg-roof" readonly>Dzień dobry, proszę o krótkie potwierdzenie na piśmie przed rozpoczęciem prac. Kto i kiedy sprawdzi, czy sufit i skos są gotowe do wykończenia? Jeśli okaże się, że coś trzeba poprawić, kto to zrobi i jak ustalimy ewentualny koszt?</textarea>
-<button type="button" class="copy" data-copy="msg-roof">Kopiuj wiadomość</button><p class="status" role="status"></p>
-<fieldset class="check checklist">
-<legend>Sprawdź odpowiedź ekipy</legend>
-<label><input type="checkbox"> Wiem, kto i kiedy sprawdzi sufit oraz skos.</label>
-<label><input type="checkbox"> Wiem, kto wykona ewentualne poprawki i jak będą rozliczone.</label>
-<label><input type="checkbox"> Mam te ustalenia na piśmie.</label>
-<p role="status">Ustalenia potwierdzone: 0 z 3.</p>
-</fieldset>
-</article>
-<article class="card" id="prysznic" hidden>
-<p class="eyebrow">Przykład szkoleniowy</p>
-<h3>Co obejmuje „kompleksowe wykonanie prysznica”?</h3>
-<div class="case-grid"><div><h3>Co zapisano</h3><p>„Kompleksowe wykonanie prysznica”.</p></div><div><h3>Co ustalić</h3><p>Czy cena obejmuje montaż i podłączenie odpływu, wykonanie spadku oraz uszczelnienie podłogi i naroży.</p></div></div>
-<label for="msg-shower"><strong>Gotowa wiadomość do ekipy</strong></label>
-<textarea class="message" id="msg-shower" readonly>Dzień dobry, czy w ustalonej cenie są montaż i podłączenie odpływu, wykonanie spadku oraz uszczelnienie podłogi i naroży w strefie prysznica? Proszę potwierdzić każdą pracę osobno. Jeśli któraś jest dodatkowo płatna, proszę podać jej cenę przed zatwierdzeniem oferty.</textarea>
-<button type="button" class="copy" data-copy="msg-shower">Kopiuj wiadomość</button><p class="status" role="status"></p>
-<details class="follow"><summary>Ekipa odpisała: wszystko jest w cenie. Co teraz?</summary>
-<textarea class="message" id="msg-follow" aria-label="Prośba o dopisanie prac do wyceny" readonly>Dziękuję za potwierdzenie. Proszę dopisać do wyceny trzy pozycje jako ujęte w uzgodnionej cenie: montaż i podłączenie odpływu, wykonanie spadku oraz uszczelnienie podłogi i naroży w strefie prysznica. Chcę mieć je zapisane przed zatwierdzeniem oferty.</textarea>
-<button type="button" class="copy" data-copy="msg-follow">Kopiuj odpowiedź</button><p class="status" role="status"></p>
-</details>
-<fieldset class="check checklist">
-<legend>Sprawdź odpowiedź ekipy</legend>
-<label><input type="checkbox"> Mam na piśmie, czy cena obejmuje montaż i podłączenie odpływu.</label>
-<label><input type="checkbox"> Mam na piśmie, czy cena obejmuje wykonanie spadku.</label>
-<label><input type="checkbox"> Mam na piśmie, czy cena obejmuje uszczelnienie podłogi i naroży.</label>
-<p role="status">Ustalenia potwierdzone: 0 z 3.</p><p>Przy dopłacie poproś o nową łączną kwotę przed zatwierdzeniem oferty.</p>
-</fieldset>
-</article>
-</div>
-</section>
-<section class="section band">
-<div class="wrap">
-<h2>Co dostajesz za 97 zł</h2>
-<p class="intro muted">Ręcznie sprawdzam wycenę jednej łazienki i przesłane zdjęcia. Wynik dostajesz na piśmie, w terminie potwierdzonym przed płatnością.</p>
-<div class="outcomes"><div><h3>Jasno zapisane</h3><p>Pokazuję, gdzie wycena opisuje daną pracę.</p></div><div><h3>Do doprecyzowania</h3><p>Przy ogólnym zapisie dostajesz gotowe pytanie do ekipy.</p></div><div><h3>Nie znalazłem w wycenie</h3><p>Dostajesz gotowe pytanie do ekipy. Brak zapisu sam w sobie nie przesądza, czy dana praca jest w cenie.</p></div></div>
-<div class="two">
-<div class="card"><h3>Wysyłasz</h3><ul><li>Wycenę jednej łazienki.</li><li>Do pięciu zdjęć.</li><li>Informację, co budzi największą wątpliwość i do kiedy potrzebujesz odpowiedzi.</li></ul></div>
-<div class="card"><h3>Możesz od razu użyć wyniku</h3><p>Skopiuj wiadomość, wyślij ją ekipie i sprawdź, czy odpowiedź pozwala Ci potwierdzić zakres na piśmie.</p></div>
-</div>
-</div>
-</section>
-<section class="section" id="zamowienie">
-<div class="wrap">
-<h2>Jak zamówić przegląd</h2>
-<ol class="steps"><li>Napisz <strong>WYCENA</strong> w Messengerze.</li><li>Prześlij wycenę jednej łazienki i do pięciu zdjęć. Potwierdzę zakres i termin odpowiedzi.</li><li>W Messengerze dostaniesz link do płatności Stripe. <strong>97 zł to końcowa cena jednorazowa.</strong> Po płatności otrzymasz pisemny wynik w ustalonym terminie.</li></ol>
-<div class="faq">
-<h3>Najczęstsze pytania</h3>
-<details><summary>Co dostanę, jeśli wycena jest dobrze rozpisana?</summary><p>Wskażę, gdzie zapisano prace, o które pytasz. Jeśli któryś zapis jest ogólny, dostaniesz konkretne pytanie do ekipy.</p></details>
-<details><summary>Czy to jest ekspertyza albo nadzór?</summary><p>Usługa obejmuje pisemny przegląd wyceny i przesłanych materiałów. Projekt, ekspertyza, nadzór budowlany i oględziny wykonanych prac wykraczają poza ten zakres.</p></details>
-<details><summary>Czy zdążę przed wejściem ekipy?</summary><p>Napisz, kiedy wchodzi ekipa. Po otrzymaniu materiałów powiem, czy zdążę, i potwierdzę konkretny termin przed płatnością.</p></details>
-</div>
-</div>
-</section>
-<section class="closing dark" id="kontakt">
-<div class="wrap">
-<h2>Przegląd przed pierwszą płytką</h2>
-<p>Jedna łazienka, pisemna odpowiedź i gotowe pytania do ekipy.</p>
-<div class="buy"><span class="price">97 zł</span><button class="btn gold" type="button" data-contact>Napisz WYCENA w Messengerze</button></div>
-<p class="contact-status" id="contact-status" tabindex="-1" role="status"></p>
-</div>
-</section>
-</main>
-<footer class="foot dark"><div class="wrap">Łazienka Na Lata™ · Arkadiusz Bunkowski</div></footer>
-<div class="mobile" id="mobile-order" hidden><button class="btn gold" type="button" data-contact>Napisz WYCENA w Messengerze</button></div>
+<body><header class="dark"><nav class="w"><div class="logo"><i class="mark"></i>ŁAZIENKA NA LATA™</div><div class="actions"><a class="wide" href="#przyklad">Przykłady</a><a href="#pdf" class="gold">Zobacz PDF ↓</a><a class="wide" href="#jak">Jak zamówić</a><a class="wide" href="#faq">Pytania</a></div></nav></header>
+<main><section class="dark hero"><div class="w grid"><div><div class="tag">Przegląd przed pierwszą płytką</div><h1>„Wszystko jest w cenie”. <span class="gold">Ale czy masz to na piśmie?</span></h1>
+<p>Sprawdzę wycenę Twojej łazienki. Pokażę, co obejmuje cena, gdzie może pojawić się dopłata i o co zapytać ekipę przed rozpoczęciem prac.</p>
+<div class="actions" id="start"><b class="price">97 zł</b><a class="btn" href="https://m.me/1083111551556748">Napisz WYCENA w Messengerze</a></div>
+<div class="sub">Cena końcowa za jeden przegląd. Termin potwierdzę przed płatnością.</div><div class="sub"><a href="mailto:kontakt@xn--azienkanalata-vhc.com?subject=WYCENA">Wolę napisać e-mail</a> &nbsp; · &nbsp; <a href="#pdf">Zobacz przykładowy wynik ↓</a></div></div>
+<button class="art" onclick="showPage(0)" aria-label="Powiększ pierwszą stronę przykładu"><img alt="Przykładowy wynik przeglądu" src="wynik.png"><span>⊕ &nbsp; Obejrzyj wzór PDF · 3 strony</span></button></div></section>
+<section class="tint" id="przyklad"><div class="w"><div class="tag">Sprawdź na przykładzie</div><h2>Za co właściwie płacisz?</h2><p class="lead">W wycenie widzisz jedną kwotę za prysznic. Kilka wierszy niżej pojawia się osobno odpływ. Zanim zaakceptujesz ofertę, ustal z ekipą, co obejmuje każda kwota.</p>
+<div class="tabs"><button aria-pressed="true">Prysznic</button><button aria-pressed="false">Sufit na poddaszu</button></div>
+<article class="panel"><div class="grid"><div><div class="tag">Fragment fikcyjnej wyceny z PDF-u</div><div class="quote">Strefa prysznicowa<b>3 500 zł</b></div><div class="quote">Montaż odpływu liniowego<b>600 zł</b></div><div class="quote">Płytki · 25 m² × 180 zł/m²<b>4 500 zł</b></div><p>Sam zapis nie przesądza, że płacisz dwa razy. Brakuje informacji, czy w 25 m² jest też prysznic i jakie prace obejmuje 3 500 zł.</p></div>
+<div><h3>Zapytaj wykonawcę</h3><p class="msg">Dzień dobry, co obejmuje 3 500 zł za prysznic? Czy w 25 m² płytek jest już strefa prysznica? Proszę wskazać, gdzie uwzględniono przygotowanie podłoża, spadek, montaż i podłączenie odpływu oraz uszczelnienie. Ile wyniesie całość po doprecyzowaniu zakresu?</p><button class="outline copy">Kopiuj wiadomość</button><details><summary>Ekipa odpisała „wszystko w cenie”?</summary><p class="msg">Dziękuję. Proszę dopisać te prace do konkretnych pozycji wyceny i potwierdzić końcową kwotę za robociznę. Jeśli coś wymaga dopłaty, proszę o podanie kosztu przed rozpoczęciem pracy.</p><button class="outline copy">Kopiuj odpowiedź</button></details></div></div>
+<div class="checks"><div class="row"><h3>Co masz już na piśmie?</h3><span class="state" role="status"></span></div>
+<label><input type="checkbox">Wiem, kto przygotuje podłoże i za ile.</label><label><input type="checkbox">Wiem, gdzie w wycenie ujęto spadek do odpływu.</label><label><input type="checkbox">Znam zakres montażu i podłączenia odpływu.</label><label><input type="checkbox">Wiem, kto wykona uszczelnienie i kto kupi materiały.</label><label><input type="checkbox">Wiem, czy w 25 m² uwzględniono płytki pod prysznicem.</label></div></article>
+<article class="panel" hidden><div class="tag">Zanonimizowany przykład z mojej wyceny</div><h3>Kto sprawdzi sufit między etapami?</h3><p>Jedna ekipa robi konstrukcję i przykręca płyty. Druga wykańcza sufit i skos. Do ustalenia pozostaje odpowiedzialność za ewentualne poprawki.</p><p class="msg">Dzień dobry, kto i kiedy sprawdzi, czy sufit i skos są gotowe do wykończenia? Jeśli coś wymaga poprawy, kto to zrobi i jak ustalimy koszt? Proszę o potwierdzenie na piśmie.</p><button class="outline copy">Kopiuj wiadomość</button><div class="checks"><div class="row"><h3>Sprawdź odpowiedź</h3><span class="state" role="status"></span></div><label><input type="checkbox">Znam osobę i termin sprawdzenia.</label><label><input type="checkbox">Ustaliliśmy odpowiedzialność i koszt poprawek.</label><label><input type="checkbox">Mam potwierdzenie na piśmie.</label></div></article></div></section>
+<section id="pdf"><div class="w"><div class="tag">Przykładowy dokument</div><h2>Zobacz, co dostaniesz za 97 zł</h2><p class="lead">Przygotuję dla Ciebie indywidualny PDF i krótkie podsumowanie w wiadomości. Poniżej możesz obejrzeć cały wzór na fikcyjnych danych. Kwoty w przykładzie nie są cennikiem rynkowym.</p>
+<div class="pages"><button onclick="showPage(0)"><img alt="Powiększ wnioski" src="wynik.png">01 &nbsp; Najważniejsze wnioski<small>Co ustalić przed zgodą na prace?</small></button><button onclick="showPage(1)"><img alt="Powiększ analizę" src="kwoty.png">02 &nbsp; Zakres i kwoty<small>Co zapisano, a gdzie brakuje szczegółów?</small></button><button onclick="showPage(2)"><img alt="Powiększ wiadomość" src="wiadomosc.png">03 &nbsp; Wiadomość do ekipy<small>Gotowy tekst do wysłania i lista ustaleń.</small></button></div>
+<div class="actions"><a class="outline solid" download="Przeglad-przed-pierwsza-plytka-97-zl-WZOR.pdf" href="Przeglad-przed-pierwsza-plytka-97-zl-WZOR.pdf">↓ &nbsp; Pobierz bezpłatny wzór PDF</a><button onclick="showPage(0)"><u>Powiększ dokument</u></button></div></div></section>
+<section class="dark" id="jak"><div class="w grid"><div><div class="tag">Jedna łazienka • jedna wycena</div><h2>Najpierw ustalamy zakres i termin</h2><p>Masz ofertę od jednego wykonawcy i chcesz wiedzieć, o co zapytać przed zgodą? Zacznij od krótkiej wiadomości. Sam kontakt do niczego Cię nie zobowiązuje.</p><div class="by"><b>Arkadiusz Bunkowski</b><p>Od 20 lat pracuję w branży budowlanej. Osobiście czytam Twoją wycenę i przekładam techniczne zapisy na pytania, które możesz zadać ekipie.</p></div></div>
+<div class="steps"><div><h3>Napisz „WYCENA”</h3><p>W Messengerze lub e-mailem podaj miejscowość, metraż łazienki, planowany start prac i termin, do którego potrzebujesz odpowiedzi.</p></div>
+<div><h3>Prześlij materiały</h3><p>Jedna czytelna wycena do 5 stron w PDF, na zrzutach ekranu lub w tekście. Możesz dołączyć do 5 zdjęć i zadać do 3 pytań. Zasłoń nazwiska, adresy i dane kontaktowe na dokumentach oraz zdjęciach.</p></div>
+<div><h3>Potwierdź zamówienie</h3><p>Przed płatnością prześlę zakres, termin, sposób dostarczenia wyniku i warunki usługi. Po akceptacji otrzymasz link Stripe. Płacisz jednorazowo 97 zł brutto.</p></div>
+<div><h3>Odbierz wynik i zapytaj ekipę</h3><p>E-mailem dostaniesz potwierdzenie zamówienia, a w ustalonym terminie PDF i podsumowanie. W ciągu 3 dni roboczych od otrzymania wyniku możesz zadać jedno krótkie pytanie o jego treść.</p></div></div></div></section>
+<section id="faq"><div class="w faq"><div class="tag">Przed decyzją</div><h2>Najczęstsze pytania</h2>
+<details><summary>Czy dowiem się, czy ekipa policzyła za dużo?</summary><p>Sprawdzę sumy, ilości i stawki podane w dokumencie. Zwrócę uwagę na kwoty, które przy opisanym zakresie wydają się nietypowo wysokie lub niskie, i na możliwe powtórzenia. Bez szczegółów nie przesądzę, że przepłacasz. Nie potwierdzam stawek rynkowych ani nie gwarantuję oszczędności.</p></details>
+<details><summary>Które prace sprawdzisz?</summary><p>Zależnie od zakresu remontu sprawdzę zapisy o rozbiórce, wywozie gruzu, podłożu, instalacjach wodnych, kanalizacyjnych i elektrycznych, uszczelnieniu, odpływie, spadkach, zabudowie, płytkach, fugach, silikonie, montażu wyposażenia i wykończeniu. Zwrócę uwagę na materiały i dopłaty.</p></details>
+<details><summary>Co jeśli mam tylko jedną kwotę albo bardzo dokładną wycenę?</summary><p>Przy jednej kwocie najpierw ustalimy, czy mam wystarczająco dużo informacji, żeby Ci pomóc. Przy dokładnej ofercie pokażę, które zapisy odpowiadają na Twoje pytania. Nie będę szukał błędów na siłę.</p></details>
+<details><summary>Czy potrzebuję zdjęć? Co z dłuższą wyceną?</summary><p>Zdjęcia są opcjonalne. Jeśli oferta przekracza 5 stron, napisz przed wysyłką. Ustalimy, czy można wybrać do przeglądu konkretny fragment.</p></details>
+<details><summary>Kiedy dostanę wynik?</summary><p>Konkretny termin potwierdzę przed płatnością, po zapoznaniu się z materiałami. Jeśli ekipa zaczyna jutro, podaj to w pierwszej wiadomości.</p></details>
+<details><summary>Czego nie obejmuje 97 zł?</summary><p>Nie sporządzam nowego kosztorysu, nie porównuję kilku ofert i nie weryfikuję ponownie zmienionej wyceny. Usługa jest pisemna. Nie obejmuje rozmowy na żywo, wizyty, negocjacji, projektu, nadzoru, oceny technicznej wykonania ani opinii prawnej.</p></details>
+<details><summary>Czym to się różni od Łazienkowego SOS za 39 zł?</summary><p>Z <a href="https://www.xn--azienkanalata-vhc.com/product-page/sos-05-mam-wycene">SOS 05 za 39 zł</a> samodzielnie sprawdzasz ofertę. W Przeglądzie za 97 zł osobiście analizuję Twoją wycenę i układam pytania do Twojej ekipy.</p></details></div></section>
+<section class="dark last" id="koniec"><div class="w"><div class="tag">Przegląd przed pierwszą płytką</div><h2>Masz już wycenę łazienki?</h2><p>Napisz „WYCENA” i podaj, kiedy ekipa ma zacząć prace.</p><div class="actions"><b class="price">97 zł</b><a class="btn" href="https://m.me/1083111551556748">Napisz WYCENA w Messengerze</a></div><a href="mailto:kontakt@xn--azienkanalata-vhc.com?subject=WYCENA">kontakt@łazienkanalata.com</a></div></section></main>
+<footer class="dark"><div class="w row"><a href="https://www.xn--azienkanalata-vhc.com/">Akademia Łazienka Na Lata™</a><a href="https://www.xn--azienkanalata-vhc.com/dokumenty-prawne">Regulamin, prywatność i cookies</a></div></footer>
+<div class="stick" hidden><span class="price">97 zł</span><a class="btn" href="https://m.me/1083111551556748">Napisz WYCENA</a></div>
+<dialog aria-label="Podgląd wzoru"><div class="row"><button onclick="showPage(idx-1)" aria-label="Wstecz">◀</button><b id="num"></b><button onclick="showPage(idx+1)" aria-label="Dalej">▶</button><button onclick="zoomDoc()" id="z">Powiększ</button><button onclick="dlg.close()">Zamknij ×</button></div><div id="view"><img alt="Strona wzoru"></div></dialog>
 <script>
-const heroOrder = document.getElementById('hero-order');
-const mobileOrder = document.getElementById('mobile-order');
-if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-        mobileOrder.hidden = entry.isIntersecting || entry.boundingClientRect.top >= 0;
-    });
-    observer.observe(heroOrder);
-} else {
-    mobileOrder.hidden = false;
-}
-
-const links = {
-    messenger: 'https://m.me/1083111551556748',
-};
-document.addEventListener('click', async (event) => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.dataset.case) {
-        for (const option of document.querySelectorAll('button[data-case]')) {
-            const selected = option === button;
-            option.setAttribute('aria-pressed', String(selected));
-            document.getElementById(option.dataset.case).hidden = !selected;
-        }
-    }
-    if (button.dataset.copy) {
-        const field = document.getElementById(button.dataset.copy);
-        const status = button.nextElementSibling;
-        try {
-            await navigator.clipboard.writeText(field.value);
-            status.textContent = 'Wiadomość skopiowana.';
-        } catch {
-            field.focus();
-            field.select();
-            field.setSelectionRange(0, field.value.length);
-            status.textContent = 'Tekst jest zaznaczony. Wybierz „Kopiuj” na swoim urządzeniu.';
-        }
-    }
-    if (button.hasAttribute('data-contact')) {
-        if (links.messenger) {
-            window.location.assign(links.messenger);
-            return;
-        }
-        const status = document.getElementById('contact-status');
-        status.textContent = 'Podgląd strony. Przycisk otworzy Messenger po podpięciu adresu Akademii.';
-        status.focus({preventScroll: true});
-        status.scrollIntoView({block: 'center'});
-    }
-});
-document.addEventListener('change', (event) => {
-    const list = event.target.closest('.checklist');
-    if (!list) return;
-    const boxes = Array.from(list.querySelectorAll('input[type="checkbox"]'));
-    const checked = boxes.filter(box => box.checked).length;
-    list.querySelector('[role="status"]').textContent = checked === boxes.length
-        ? 'Masz komplet odpowiedzi do tego przykładu.'
-        : 'Ustalenia potwierdzone: ' + checked + ' z ' + boxes.length + '.';
-});
-</script>
-</body>
-</html>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],dlg=q('dialog'),v=q('#view');let idx=0
+function showPage(n){idx=(n+3)%3;v.firstChild.src=all('.pages img')[idx].src;q('#num').textContent=(idx+1)+' / 3';v.classList.remove('zoom');q('#z').textContent='Powiększ';if(!dlg.open)dlg.showModal();v.scrollTo(0,0)}
+function zoomDoc(){q('#z').textContent=v.classList.toggle('zoom')?'Zmniejsz':'Powiększ'}
+dlg.onkeydown=e=>{if(e.key=='ArrowRight')showPage(idx+1);if(e.key=='ArrowLeft')showPage(idx-1)}
+all('.tabs button').forEach((b,i)=>b.onclick=()=>{all('article').forEach((a,j)=>{a.hidden=i!=j;all('.tabs button')[j].setAttribute('aria-pressed',i==j)})})
+all('.checks').forEach(a=>{a.onchange=()=>a.querySelector('.state').textContent='Potwierdzone: '+a.querySelectorAll(':checked').length+' z '+a.querySelectorAll('input').length;a.onchange()})
+all('.copy').forEach(b=>b.onclick=async()=>{let m=b.previousElementSibling;try{await navigator.clipboard.writeText(m.innerText);b.textContent='Skopiowano ✓'}catch{let r=document.createRange();r.selectNodeContents(m);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Zaznaczono tekst. Wybierz Kopiuj.'}})
+function stick(){q('.stick').hidden=q('#start').getBoundingClientRect().bottom>=0||q('#koniec').getBoundingClientRect().top<=innerHeight}
+addEventListener('scroll',stick);addEventListener('resize',stick);stick()
+</script></body></html>
